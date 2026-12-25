@@ -1,0 +1,61 @@
+(1, 1, 0.57) against waist-tau/trials/check_1_1_0.57_output.txt (check_tau.py):
+    II boxes proved, discarded, depth: identical ('504260', '27104', '6')
+    II bounds T, d_u tau, k: identical ('-2.8475e-04', '0.3055', '2.0001e-03')
+    II bounds wholly in D: identical ('-2.8475e-04', '2.0001e-03')
+    II worst box: identical ('-0.013671875', '1.720703125', '0.00390625')
+    II per level: identical [(0, 824, 0, 3272), (1, 2564, 1824, 8700), (2, 4932, 9076, 20792), (3, 4620, 31872, 46676), (4, 5216, 103728, 77760), (5, 5160, 287324, 18556), (6, 3788, 70436, 0)]
+    ring max tau.hi: identical 0.069458
+    C13, C23 positions: identical ('2.1233869006434882', '2.123386900643584', '-2.123386900643584', '-2.1233869006434882')
+    I chart C12: identical ('1.5', '0', '3172', '924', '0')
+    I chart C13: identical ('1.5', '11422', '3824', '6100', '5')
+    I chart C23: identical ('1.5', '11422', '3824', '6100', '5')
+    I total, min Q.lo: identical ('22844', '2.064e-05')
+(1, 1, 0.6) against waist-tau/trials/check_1_1_0.6_output.txt (check_tau.py):
+    II boxes proved, discarded, depth: identical ('268652', '18164', '5')
+    II bounds T, d_u tau, k: identical ('-2.0787e-04', '0.2900', '3.0024e-03')
+    II bounds wholly in D: identical ('-2.0787e-04', '3.0024e-03')
+    II worst box: identical ('-0.63671875', '-0.79296875', '0.0078125')
+    II per level: identical [(0, 952, 72, 3072), (1, 2884, 1652, 7752), (2, 3476, 8188, 19344), (3, 3328, 36680, 37368), (4, 3824, 118944, 26704), (5, 3700, 103116, 0)]
+    ring max tau.hi: identical 0.329099
+    C13, C23 positions: identical ('2.081665999466089', '2.081665999466177', '-2.081665999466177', '-2.081665999466089')
+    I chart C12: identical ('1.5', '0', '3180', '916', '0')
+    I chart C13: identical ('1.5', '12040', '3850', '6086', '5')
+    I chart C23: identical ('1.5', '12040', '3850', '6086', '5')
+    I total, min Q.lo: identical ('24080', '3.196e-05')
+(1, 1, 2) against waist-tau/check_tau_output.txt (check_tau.py):
+    II boxes proved, discarded, depth: identical ('1440344', '71744', '7')
+    II bounds T, d_u tau, k: identical ('-1.2345e-03', '0.2989', '1.0000e-02')
+    II bounds wholly in D: identical ('-1.2414e-03', '1.0000e-02')
+    II worst box: identical ('-0.5298706054687501', '-0.99515380859375', '0.0003173828124999334')
+    II per level: identical [(0, 712, 900, 2484), (1, 1992, 1764, 6180), (2, 4296, 5564, 14860), (3, 9920, 15500, 34020), (4, 13196, 44824, 78060), (5, 14396, 145804, 152040), (6, 13652, 379488, 215020), (7, 13580, 846500, 0)]
+    ring max tau.hi: identical -5.248616
+    C13, C23 positions: identical ('1.4142135623730745', '1.4142135623731158', '-1.4142135623731158', '-1.4142135623730745')
+    I chart C12: identical ('1.5', '0', '3428', '956', '2')
+    I chart C13: identical ('1.5', '416802', '5758', '33156', '8')
+    I chart C23: identical ('1.5', '416802', '5758', '33156', '8')
+    I total, min Q.lo: identical ('833604', '1.781e-07')
+(1, 0.5, 0.45) against waist-tau/trials/check_1_0.5_0.45_output.txt (check_tau.py):
+    II boxes proved, discarded, depth: identical ('12130', '2514', '2')
+    II bounds T, d_u tau, k: identical ('-6.4328e-02', '1.0000', '5.0204e-02')
+    II bounds wholly in D: identical ('-6.4328e-02', '5.0204e-02')
+    II worst box: identical ('-0.459375', '-0.328125', '0.043749999999999956')
+    II per level: identical [(0, 1776, 850, 1470), (1, 386, 3448, 2046), (2, 352, 7832, 0)]
+    ring max tau.hi: identical -1.141423
+    C13, C23 positions: identical ('2.9439202887758484', '2.9439202887760474', '-1.471960144387996', '-1.4719601443879533')
+    I chart C12: identical ('1.5', '0', '3186', '910', '0')
+    I chart C13: identical ('1.5', '209292', '5120', '7718', '8')
+    I chart C23: identical ('1.5', '383838', '7108', '8190', '9')
+    I total, min Q.lo: identical ('593130', '2.828e-08')
+(1, 0.2, 0.19) against waist-tau2/check_1_0.2_0.19_output.txt (check_tau2.py):
+    II boxes proved, discarded, depth: identical ('874204', '24996', '7')
+    II bounds T, d_u tau, k: identical ('-1.4335e-02', '0.7218', '1.0000e-01')
+    II bounds wholly in D: not in the source output
+    II worst box: identical ('0.33105468750000006', '-0.592578125', '0.023984375000000058')
+    II per level: identical [(0, 1056, 84, 2956), (1, 2538, 1140, 8146), (2, 3948, 6178, 22458), (3, 3536, 31194, 55102), (4, 4268, 104146, 111994), (5, 5690, 353296, 88990), (6, 3358, 343880, 8722), (7, 602, 34286, 0)]
+    ring max tau.hi: identical -1.271027
+    C13, C23 positions: identical ('6.048053188292372', '6.0480531882936095', '-1.2096106376586124', '-1.2096106376585851')
+    I chart C12: identical ('1.5', '0', '3122', '974', '0')
+    I chart C13: identical ('1.5', '144048', '4868', '17018', '8')
+    I chart C23: identical ('1.5', '1083222', '10818', '18922', '9')
+    I total, min Q.lo: identical ('1227270', '1.183e-10')
+ALL IDENTICAL

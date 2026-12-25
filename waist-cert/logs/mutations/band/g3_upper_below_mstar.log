@@ -1,0 +1,24 @@
+mutation g3_upper_below_mstar: mass interval [0.5663, 0.56639], whose upper end is below m*; must fail the (c1) gate
+$ python verify/waist_band_check.py logs/mutations/band/certificates/g3_upper_below_mstar
+stage G, the band [m*, 0.567] of the family (1, 1, m): python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\logs\mutations\band\certificates\g3_upper_below_mstar
+STAGE G0: inputs; checker waist_band_check.py md5 dabc553b821cbc48cc7e2e82b369ba30 sha256 abd46bfa1c30540c49c3532a4c481b9b424dbd739a1f8f72553ae46f8a1e01bc; source md5 of the proof functions b114ff01de858b975eaf526fbf6fb321; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}, (c3) {'mindepth': 4, 'maxdepth': 10, 'max_rest': 20000}
+  header logs\mutations\band\certificates\g3_upper_below_mstar\HEADER.json: md5 a9fd2ea934f3829f8061252f65e3c7ba, sha256 806f861ca9f357f4d5fd280a0855ec3432588c466e5a1f5b776931a48ba487e3, 2 files
+    B1.json (tau): md5 2d880d2e84fbbb2ed461256e09e8b6df, sha256 a9761005535b222b117b5b0336ea29dce2c763b9df2903832f6797b057c5f4d3 = header
+    manifest.json (manifest): md5 963d12f6af823d67c27bef88419c01d3, sha256 51686bab2abf34acf99e83668a947fcf5abc520f440d9101d4cbe372b985a836 = header
+    tau B1.json: 10 monomials [[0, 0], [0, 2], [0, 4], [0, 6], [2, 0], [2, 2], [2, 4], [4, 0], [4, 2], [6, 0]], t0 = -0.9420131447249447
+  manifest manifest.json: masses (m1, m2) = (1, 1), m3 in [0.5663, 0.56639], kreq 0, rectangle [-1.6, 1.6, -2.0, 2.0], I_split 1, centre root cells i in [31, 33), j in [31, 33); claimed range [m*, 0.56639]
+STAGE G0 PASS (0.8 s)
+  m3 in [0.5663, 0.56639] (exact decimals) is enclosed by the floats [0.5662999999999999, 0.5663900000000001]; G3, G4 and G5 are certified on the whole float interval
+STAGE G1: (c1) T(0, m) <= 0, exact rational algebra, no floating point; source md5 2c1d7af0db34a1baba0bac499cb2a8a9
+  T(0, m) is computed by centre_T0_exact, a separate exact rational re-implementation of eq:T at zeta = 0, not by the checker's interval formulas (coeffs, chart_w_V, T_formula are not used here): it re-derives the pair constants c, a, b0 from m1, m2, m as rational functions of m (B^2 written as m_j^2/(M12^2 mu12)) and evaluates eq:T at r2 = 0, w0 = -1, w1 = 0, where tau_u = 1, tau_chi = 0, H_chichi = 0, so T = p_u = -Psi/(2F); with m1 = 1, m2 = 1: numerator ['0', '0', '16', '16', '-60', '-32'], denominator ['0', '0', '16', '16', '4'] (coefficients of 1, m, m^2, ...)
+  checked against the closed form T(0, m) = -(8 m^2 - m - 2)/(m + 2) (BAND.md; re-derived independently by sympy from the physical body positions in the stage G review, waist-greview/c1_identity.py), as the identity T(0, m) (m + 2) = -(8 m^2 - m - 2) of polynomials over Q: True; G3 also checks that the checker's interval T at zeta = 0 contains this exact value at both float mass ends
+  q(m) = 8 m^2 - m - 2 has q(0) = -2 < 0 < 8 = leading coefficient, so exactly one positive root m* = (1 + sqrt 65)/16, and for rational m > 0: T(0, m) <= 0 <=> q(m) >= 0 <=> m >= m*: True; q(0.56639) < 0 < q(0.566392), so 0.56639 < m* < 0.566392: True
+  at the ends of the mass interval: q(5663/10000) = -9181/12500000 (< 0), q(56639/100000) = -11179/1250000000 (< 0); T(0, 5663/10000) = 9181/32078750, T(0, 56639/100000) = 11179/3207987500 (exact)
+STAGE G1 FAIL (0.2 s)
+STAGE G2: (c2) grad T(0, m) = 0 by symmetry, checked on the input data; source md5 c67c011be7ac7d417b83a5105e8386e2
+  m1 = m2 (exact rationals 1, 1): True; every xi-exponent of P even: True; every eta-exponent even: True; the checker's enclosures of the pairs 13 and 23 have equal c, a, b0 and opposite b1 (bit for bit): True
+  hence V depends on zeta only through r2 = |zeta|^2 and w1 = -2 xi/(1 + r2), and xi -> -xi exchanges the two pair terms: V and P are even in xi and in eta, both reflections are isometries of g fixing tau, T is even in xi and in eta, and grad_zeta T(0, m) = 0 for every m
+STAGE G2 PASS (0.0 s)
+  FAIL G1: (c1) gate: T(0, m) <= 0 holds for no m in [0.5663, 0.56639] (the upper end is below m* = (1 + sqrt 65)/16), or the identity failed
+CHECK G FAIL stage G1: G1: (c1) gate: T(0, m) <= 0 holds for no m in [0.5663, 0.56639] (the upper end is below m* = (1 + sqrt 65)/16), or the identity failed (1.1 s)
+exit code 1 (2 s); a mutation is rejected when the exit code is 1 and the last line is CHECK G FAIL

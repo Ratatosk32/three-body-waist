@@ -1,0 +1,13 @@
+{
+ "m1": "barrier_1_0.5_0.45.json: coefficient 0 (monomial [0, 0]) -0.16593764028984553 -> 0.13406235971015446; header re-hashed",
+ "m2": "barrier_1_0.5_0.45.json: t0 -0.7469887888826556 -> -0.44698878888265564 (sigma_0 moves inwards into the K >= 0 region); header re-hashed",
+ "m3": "barrier_1_0.5_0.45.json: Q [-1.4, 1.4, -1.4, 1.4] -> [-0.9, 0.9, -1.4, 1.4]; header re-hashed",
+ "m4": "barrier_1_0.5_0.45.json: masses [1.0, 0.5, 0.45] -> [1.0, 0.5, 0.46]; header re-hashed",
+ "m5": "HEADER.json: sha256 of barrier_1_1_2.json ac0cf1ff5c06852121e9f32cdd05004bea43cc9296a60177e0442e140bb3d0b9 -> 0c0cf1ff5c06852121e9f32cdd05004bea43cc9296a60177e0442e140bb3d0b9 (certificate unchanged)",
+ "m6": "barrier_1_0.2_0.19.json: pole term xi^0 eta^2 s^1 (coefficient 0.5600630111531022) removed; header re-hashed",
+ "m7": "stutter_1_1_2.json: arc 1 replaced by the circles through C12 and the equator point at tan 0.15 beyond C13; header re-hashed",
+ "m7b": "stutter_1_1_2.json: arc 1 replaced by the circles C12-C13 measured from the long way round; header re-hashed",
+ "m9": "barrier_1_1_0.6.json: Q [-2.0, 2.0, -2.0, 2.0] -> [-2.2, 2.2, -2.2, 2.2]; header re-hashed",
+ "m8": "run dir logs/mutations/run_m8: cover_1_0.5_0.45.npz of the reference run with leaf 3162 removed (a proved box, depth 1, [-0.568750, -0.546875] x [-0.787500, -0.765625]); certificates unchanged",
+ "m10": "checker copy logs/mutations/checker_m10/verify/waist_check.py: in stage C (check_I) the root box (i, j) = (32, 32) of the 64 x 64 grid of each chart square is dropped before the search, so it is never examined; certificates unchanged"
+}

@@ -1,0 +1,10 @@
+mutation g6_hash_corrupted: B1.json: coefficient of eta^2 changed in the last digit after hashing, header not re-hashed; must fail G0
+$ python verify/waist_band_check.py logs/mutations/band/certificates/g6_hash_corrupted
+stage G, the band [m*, 0.567] of the family (1, 1, m): python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\logs\mutations\band\certificates\g6_hash_corrupted
+STAGE G0: inputs; checker waist_band_check.py md5 dabc553b821cbc48cc7e2e82b369ba30 sha256 abd46bfa1c30540c49c3532a4c481b9b424dbd739a1f8f72553ae46f8a1e01bc; source md5 of the proof functions b114ff01de858b975eaf526fbf6fb321; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}, (c3) {'mindepth': 4, 'maxdepth': 10, 'max_rest': 20000}
+  header logs\mutations\band\certificates\g6_hash_corrupted\HEADER.json: md5 72a3d5d87e7908ae0e131c456082dcb0, sha256 a2495a662088f4c685814080265bd0fea1794d2635d5df7a53663f466bbc0690, 2 files
+    B1.json (tau): md5 e6311b5ef4e015b112c0068d28af604c, sha256 a12c18d4ef15ab57484fab3af8e1e8d8bc964f84ef2bda9c4af4255c0a1285f3 != header a9761005535b222b117b5b0336ea29dce2c763b9df2903832f6797b057c5f4d3
+    manifest.json (manifest): md5 15d9f628a118fe54247d08d33c3028a4, sha256 4ce0b483289302cd9a503f223e78628db85f07be197ffcaa960d727491940880 = header
+  FAIL G0: sha256 of B1.json is a12c18d4ef15ab57484fab3af8e1e8d8bc964f84ef2bda9c4af4255c0a1285f3, header says a9761005535b222b117b5b0336ea29dce2c763b9df2903832f6797b057c5f4d3
+CHECK G FAIL stage G0: G0: sha256 of B1.json is a12c18d4ef15ab57484fab3af8e1e8d8bc964f84ef2bda9c4af4255c0a1285f3, header says a9761005535b222b117b5b0336ea29dce2c763b9df2903832f6797b057c5f4d3 (0.6 s)
+exit code 1 (1 s); a mutation is rejected when the exit code is 1 and the last line is CHECK G FAIL

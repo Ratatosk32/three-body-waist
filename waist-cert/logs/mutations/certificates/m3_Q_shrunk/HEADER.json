@@ -1,0 +1,116 @@
+{
+ "paper": "waist-arxiv/main.tex, section 'The converse': conditions (I), (II'), (III)",
+ "checker": "verify/waist_check.py",
+ "files": [
+  {
+   "file": "barrier_1_1_0.57.json",
+   "kind": "barrier",
+   "triple": [
+    "1",
+    "1",
+    "0.57"
+   ],
+   "source": "waist-tau/trials/tau_1_1_0.57.json",
+   "sha256": "f22fd9167ccd9ae681f3f2d87094e60f96c64b2e879c5e51ca13ee72b1c6902a"
+  },
+  {
+   "file": "stutter_1_1_0.57.json",
+   "kind": "stutter",
+   "triple": [
+    "1",
+    "1",
+    "0.57"
+   ],
+   "source": "waist-stutter/other_triples/tau_1_1_0.57.json",
+   "sha256": "e1542916f72b515fa20963fb1e5e0644613d527e3ee3eb022d3c555550243af8"
+  },
+  {
+   "file": "barrier_1_1_0.6.json",
+   "kind": "barrier",
+   "triple": [
+    "1",
+    "1",
+    "0.6"
+   ],
+   "source": "waist-tau/trials/tau_1_1_0.6.json",
+   "sha256": "af41e680641f55e60d5ff7b680ff04083c8b091dc7ea2bafb89b4db3cab989b1"
+  },
+  {
+   "file": "stutter_1_1_0.6.json",
+   "kind": "stutter",
+   "triple": [
+    "1",
+    "1",
+    "0.6"
+   ],
+   "source": "waist-stutter/other_triples/tau_1_1_0.6.json",
+   "sha256": "8bb554abfa76b1e9fdc42e24da5ac0feba55bcd87c1a4e3e00bf8f26314cf7d6"
+  },
+  {
+   "file": "barrier_1_1_2.json",
+   "kind": "barrier",
+   "triple": [
+    "1",
+    "1",
+    "2"
+   ],
+   "source": "waist-tau/tau_1_1_2.json",
+   "sha256": "ac0cf1ff5c06852121e9f32cdd05004bea43cc9296a60177e0442e140bb3d0b9"
+  },
+  {
+   "file": "stutter_1_1_2.json",
+   "kind": "stutter",
+   "triple": [
+    "1",
+    "1",
+    "2"
+   ],
+   "source": "waist-stutter/tau_1_1_2.json",
+   "sha256": "e1bc1ec96fd11e0dfe05258c526adcf523c406249fc369f2cb59eb30953e96f4"
+  },
+  {
+   "file": "barrier_1_0.5_0.45.json",
+   "kind": "barrier",
+   "triple": [
+    "1",
+    "0.5",
+    "0.45"
+   ],
+   "source": "waist-tau/trials/tau_1_0.5_0.45.json",
+   "sha256": "c087dd2f834b5ffc7f6a0eed18bef5c044002cc4a46f58dc7177e604432e6635"
+  },
+  {
+   "file": "stutter_1_0.5_0.45.json",
+   "kind": "stutter",
+   "triple": [
+    "1",
+    "0.5",
+    "0.45"
+   ],
+   "source": "waist-stutter/other_triples/tau_1_0.5_0.45.json",
+   "sha256": "0bf2d25bcab740702c84a94c87a76ac2d10c39c8c8889f3e32cc8bc2b4b070ad"
+  },
+  {
+   "file": "barrier_1_0.2_0.19.json",
+   "kind": "barrier",
+   "triple": [
+    "1",
+    "0.2",
+    "0.19"
+   ],
+   "source": "waist-tau2/tau_1_0.2_0.19.json",
+   "sha256": "73ab7a4b8beccf76a8bad3e32a4c42aa6439a661d74a7e67f3756e3ab495c78e"
+  },
+  {
+   "file": "stutter_1_0.2_0.19.json",
+   "kind": "stutter",
+   "triple": [
+    "1",
+    "0.2",
+    "0.19"
+   ],
+   "source": "waist-stutter/other_triples/tau_1_0.2_0.19.json",
+   "sha256": "de7d3dc8aee5c6af4828bdaf758e1c4244056ee0ddd28ad2ac62e6f707d884c0"
+  }
+ ]
+}

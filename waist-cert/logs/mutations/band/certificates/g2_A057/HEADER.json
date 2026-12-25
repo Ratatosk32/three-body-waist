@@ -1,0 +1,18 @@
+{
+ "claim": "stage G: the band [m*, 0.567] of the family (1, 1, m), Lemma 13' with a degenerate centre",
+ "checker": "verify/waist_band_check.py",
+ "files": [
+  {
+   "file": "A057.json",
+   "kind": "tau",
+   "source": "..\\waist-band\\A057.json",
+   "sha256": "a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a"
+  },
+  {
+   "file": "manifest.json",
+   "kind": "manifest",
+   "source": "tools/make_band_certificates.py",
+   "sha256": "6bd2f7468146342907bae7ba4d1339067c37c4768e0fa3345862b71bb1faa7a6"
+  }
+ ]
+}

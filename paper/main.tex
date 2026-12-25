@@ -1,6 +1,8 @@
+\pdfoutput=1
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1.1in]{geometry}
 \usepackage{hyperref}
@@ -13,42 +15,46 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newcommand{\ThmA}{\hyperlink{thmA}{Theorem~A}}
+\newcommand{\ThmB}{\hyperlink{thmB}{Theorem~B}}
+\newcommand{\ThmC}{\hyperlink{thmC}{Theorem~C}}
+\newcommand{\taub}{\tau_{\mathrm{band}}}
 
-\title{A waist at the binary collision: two-letter syzygy orbits\\ of the strong-force three-body problem}
-\author{Oleksii Stavriianov\thanks{Independent researcher. ORCID \href{https://orcid.org/0009-0002-8504-3626}{0009-0002-8504-3626}, \texttt{oleksii.stavriianov@gmail.com}}}
-\date{Version 1, November 2026}
+
+\title{Waists at binary collisions and a mass threshold for two-letter orbits of the strong-force three-body problem}
+\author{Oleksii Stavriianov\thanks{Independent researcher. ORCID \href{https://orcid.org/0009-0002-8504-3626}{0009-0002-8504-3626}.}}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Consider the planar three-body problem with the strong-force potential $U=\sum m_im_j/r_{ij}^2$ at zero energy and
-zero angular momentum. Modulo symmetries its solutions are the geodesics of Montgomery's Jacobi-Maupertuis metric on
-the shape sphere minus the three binary collisions, a pair of pants whose ends are asymptotic to cylinders. For equal
-masses the two-letter syzygy classes $\dots ijij\dots$, the loops around a single binary collision, carry no
-solution. We show that the Gaussian curvature at a binary collision is, to leading order, $K=\kappa_2\rho^2$ with
-\[
-  \kappa_2=-\frac{(m_i+m_j)\bigl[m_k^2(m_i+m_j)^3-m_i^2m_j^2M\bigr]}{4M\,m_i^4m_j^4},\qquad M=m_1+m_2+m_3,
-\]
-the leading coefficient of Montgomery's curvature formula at the collision. When $\kappa_2>0$, that is
-$m_k^2(m_i+m_j)^3<m_i^2m_j^2M$, the end has a \emph{waist}, a loop shorter than the asymptotic cylinder, and the class
-$(ij)$ is realised by a collision-free solution, periodic up to rotation, whose action lies below the cylinder's
-circumference. At most one end can have a waist, that of the two heaviest bodies; for masses $(1,1,m)$ the condition
-is $m<m^*=(1+\sqrt{65})/16\approx0.5664$. We compute these orbits at nine mass triples (all hyperbolic) and show that
-the class is born from the cylinder at $m^*$: the action of the minimiser satisfies
-$2\pi-S\ge35.12\,(m^*-m)^2(1+o(1))$, and the computed actions approach this rate. We give a short
-Gauss-Bonnet proof that no two-letter orbit exists for equal masses, and, for masses without a waist at any end, reduce
-the non-existence to three conditions on families of curves; we prove the first by interval arithmetic at five mass
-triples and on the family $(1,1,m)$, $0.567\le m\le1.07$, and check the other two numerically at five triples. A map
-of the whole mass triangle agrees with the waist criterion at all $741$ grid points. The orbits, the search, the threshold and the converse checks come with independent verification scripts.
+For the planar three-body problem with the strong-force potential $\sum m_im_j/r_{ij}^2$, Montgomery showed that the
+solutions with zero energy, zero angular momentum and constant moment of inertia are the geodesics of a complete
+metric on the shape sphere minus the three binary collisions, and that for equal masses the two-letter syzygy classes
+$\dots ijij\dots$, the loops around a single binary collision, are not realised. We show that for unequal masses they
+can be. The curvature at a binary collision is $K=\kappa_2\rho^2+O(\rho^3)$ with $\kappa_2$ in closed form. When
+$\kappa_2>0$ the end has a \emph{waist}: the loops close to the collision are shorter than its asymptotic cylinder,
+and minimisation gives a collision-free solution, periodic up to rotation, with syzygy sequence exactly
+$\dots ijij\dots$. At most one end, that of the two heaviest bodies, can have a waist. For masses $(1,1,m)$,
+$0<m\le3$, the class $(12)$ is realised if and only if $m<m^*=(1+\sqrt{65})/16\approx0.5664$; the part $m\ge m^*$ is
+computer-assisted, by interval arithmetic with the mass as a parameter. We also prove that for all masses no
+geodesic other than the collinear ones has stutters (repeated syzygy letters), by a maximum principle for the circles
+through two collisions. Certificates, checkers and an Arb cross-check are supplied.
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
 Montgomery \cite{M05} showed that for the planar three-body problem with an attractive $1/r^2$ potential, zero energy
-and zero angular momentum, the solutions are, after reduction by rotations, translations and scaling, the geodesics of
+and zero angular momentum, the bounded solutions (equivalently, those with constant moment of inertia $I$) are, after
+reduction by rotations, translations and scaling, the geodesics of
 a complete Riemannian metric on the shape sphere with the three binary collision points removed: a pair of pants whose
 three ends are asymptotic to cylinders. For equal masses this metric has negative curvature except at the two Lagrange
 points; as a consequence every free homotopy class of loops contains at most one closed geodesic, the syzygy sequences
@@ -59,36 +65,149 @@ takes both signs near the Lagrange points \cite[Thm.~6]{M05}. (We use the number
 
 The two-letter classes are the untied classes in the sense of Montgomery \cite{Mon98} (after Gordon
 \cite{Gor75,Gor77}). In the realisation results for the strong force they are the exceptions: every other class is
-realised, and the two-letter classes are stated not to be, without a restriction on the masses \cite[\S 2.1]{M05},
-\cite[\S 1]{MM15}. Near each end the curvature is negative whenever $\kappa_2<0$ (Lemma~\ref{lem:K}), in particular for
-equal masses, and the end then approaches its cylinder monotonically \cite[remark after (3.18)]{M05}; the proof of
-non-existence for equal masses \cite[\S 6.3]{M05} uses this monotone approach together with the isosceles reflections,
-which are isometries for equal masses. For the Newtonian problem, \cite[open question 6]{MM15} names planetary and
-earth-moon-sun type configurations as realising the two-letter classes. Problem 4 of the list \cite{ACS12}
-(Montgomery's) asks which syzygy sequences are realised in the Newtonian problem; its comment records, for the strong
-force with equal masses, the correspondence of the bounded collision-free orbits with the sequences in which no letter
-repeats and no pair of letters repeats forever \cite{M05}. With a waist the periodic sequence $\dots ijij\dots$ is
-realised (Theorem~\ref{thm:exist}), so that description fails whenever an end has a waist; whether it holds when no
-end has one is open (Section~\ref{sec:converse}).
+realised \cite[\S 2.1]{M05}, \cite[\S 1]{MM15}. For equal masses the two-letter classes, the unrealizable classes of
+\cite[\S 2.1]{M05}, are not realised by any solution \cite[Thm.~3]{M05}. For the Newtonian problem,
+\cite[open question 6]{MM15} names planetary and earth-moon-sun type configurations as realising the two-letter
+classes. Montgomery's Problem~4 in the list of Albouy, Cabral and Santos \cite{ACS12} asks whether all syzygy sequences
+are realised in the Newtonian problem with zero angular momentum and negative energy; its comment records, for the
+strong force with equal masses, the correspondence of the bounded collision-free orbits with the sequences in which no
+letter repeats and no pair of letters repeats forever \cite{M05}. In this paper a free homotopy class of loops in the
+shape sphere minus the collisions is \emph{realised} if it contains a closed geodesic of Montgomery's metric, that is,
+if some collision-free solution with zero energy, zero angular momentum and constant moment of inertia, periodic up to
+rotation, has its shape curve in the class. Montgomery's equal-mass theorem also excludes the non-periodic bounded
+solutions; for unequal masses we do not address those.
 
-The present note studies the two-letter classes for unequal masses. The curvature tends to zero at each end; the
-question is the sign of the next term. We compute its leading coefficient $\kappa_2$ in closed form
-(Lemma~\ref{lem:K}). Its sign is the limit at the collision of Montgomery's sign function \cite[(7.13)]{M05}, a fact
-the supplement checks symbolically, and it has a direct geometric meaning: $\kappa_2>0$, i.e.\
-$m_k^2(m_i+m_j)^3<m_i^2m_j^2M$, exactly when the end has a waist, a loop shorter than its asymptotic cylinder, so that
-the approach of the end to its cylinder is not monotone. In that case the class $(ij)$ is realised
-(Theorem~\ref{thm:exist}). For equal masses $\kappa_2=-5/6$, in accordance with \cite{M05}. We describe the orbits
-numerically, show how they are born from the cylinder as the masses cross the threshold, and treat the converse:
-without a waist, the non-existence reduces to three conditions on families of curves; we prove the first by
-interval arithmetic at five mass triples and on the family $(1,1,m)$, $0.567\le m\le1.07$, and check the other two
-numerically at five triples. Numerical studies of the zero-angular-momentum strong-force problem, mostly for equal
-masses, include \cite{Moo93,DPS17}; the curvature of the same metric, and the cylinder at a collision for arbitrary
-masses, are studied in \cite[\S 3.3.1]{KS16}. Computer-assisted proofs now settle questions about periodic three-body
-orbits \cite{CGHLM24}. For the Newtonian problem with unequal masses large catalogues of
-periodic orbits have been computed \cite{LJL18}; the strong-force problem offers a setting in which part of such a
-picture can be proved.
+\paragraph{The waist.} The present paper studies the two-letter classes for unequal masses. The curvature tends to
+zero at each end; the question is the sign of the next term. We compute its leading coefficient $\kappa_2$ in closed
+form (Lemma~\ref{lem:K}). Its sign is that of the limit at the collision of the function of \cite[(7.13)]{M05} that,
+in Montgomery's words, ``governs the sign of the curvature'', as we verify symbolically (supplement), and it has a
+direct geometric meaning. Near the collision $C_{ij}$ the metric is asymptotic to a Euclidean cylinder, whose
+circumference $c_{ij}$ we call the \emph{cuff} of the end $ij$. If $\kappa_2>0$, i.e.\ $m_k^2(m_i+m_j)^3<m_i^2m_j^2M$
+with $M=m_1+m_2+m_3$, the round loops close to the collision are shorter than the cuff, so that the end approaches its
+cylinder from below; we then say that the end has a \emph{waist} (Figure~\ref{fig:pants}). The word refers only to
+this narrowing of the end; it is unrelated to Gromov's waist inequality. For equal masses $\kappa_2=-5/6$, in agreement
+with the negative curvature away from the Lagrange points \cite[Thm.~1]{M05}; this value refers to the metric $g$,
+twice the metric of \cite[(3.9a)]{M05}, and to the unit-sphere distance $\rho$.
 
-\section{Setting}
+\begin{theoremC}\hypertarget{thmC}{}
+Let $\{i,j,k\}=\{1,2,3\}$ and let $\rho$ be the distance from $C_{ij}$ on the unit shape sphere. Near $C_{ij}$ the
+Gaussian curvature of $g$ is $K=\kappa_2\rho^2+O(\rho^3)$, independently of the direction, with
+\[
+  \kappa_2=-\frac{(m_i+m_j)\bigl[m_k^2(m_i+m_j)^3-m_i^2m_j^2M\bigr]}{4M\,m_i^4m_j^4}.
+\]
+If $\kappa_2>0$, the class $(ij)$ contains a closed geodesic of $g$ whose length $L^*$ is the least length of the
+loops in the class and lies below the cuff $c_{ij}$; it gives a collision-free solution with $E=0$, $L=0$ and constant
+$I$, periodic up to rotation, with action $L^*$ and syzygy sequence exactly $\dots ijij\dots$. At most one end has
+$\kappa_2>0$: that of the two heaviest bodies.
+\end{theoremC}
+
+\ThmC{} collects Lemma~\ref{lem:K}, Theorem~\ref{thm:exist} and Proposition~\ref{prop:one}, which are proved by hand in
+Sections~\ref{sec:ends} and~\ref{sec:exist}. Heuristically, the waist has a reading in terms of angular momentum
+(Section~\ref{sec:orbitsub}): at zero energy a pair in a $1/r^2$ potential avoids collision only with at least a
+critical angular momentum, the binary on the cylinder sits exactly at its own critical value, and the waist exists
+exactly when the angular momentum that the binary forces on the outer motion at $L=0$ exceeds the outer pair's
+critical value. The reverse implication, that no loop of the class $(ij)$ is shorter than the cuff when $\kappa_2<0$,
+is not proved in general; by the argument of Theorem~\ref{thm:exist} it follows from the non-existence of closed
+geodesics in the class, the converse treated in Section~\ref{sec:conv}.
+
+\paragraph{No stutters.} A stutter is a repeated consecutive letter of a syzygy sequence. Our second result holds for
+all masses.
+
+\begin{theoremB}
+For every choice of positive masses and every arc $j$ of the equator, with endpoints the collisions $A$ and $B$, the
+circles of the shape sphere through $A$ and $B$ have, in each open hemisphere, $g$-geodesic curvature of a strict
+sign: positive towards $j$. Consequently no geodesic arc of $g$ leaves $j$ into a hemisphere and returns to $j$, and
+the syzygy sequence of every geodesic of $g$ not contained in the equator has no stutters.
+\end{theoremB}
+
+The proof (Section~\ref{sec:nostutter}) is an exact identity followed by a maximum principle: in a stereographic chart
+the Hessian of the angle function whose level sets are these circles is, up to a positive factor, a convex combination
+over the three collisions, in which the two endpoints of the arc are exactly neutral and only the third collision bends
+the circles, towards $j$. For equal masses the absence of stutters is known \cite[Prop.~2.2 of the preprint
+version]{KLM08}, by an argument that uses negative curvature; \ThmB{} uses neither the sign of $K$ nor minimality.
+
+\paragraph{The threshold.} For masses $(1,1,m)$ the end $12$ has a waist exactly when $8m^2-m-2<0$, i.e.\
+$m<m^*=(1+\sqrt{65})/16$, and the ends $13$ and $23$ never have one. Our main result is that in this family the waist
+is also necessary.
+
+\begin{theoremA}\hypertarget{thmA}{}
+Let the masses be $(1,1,m)$ with $0<m\le3$, and $m^*=(1+\sqrt{65})/16\approx0.56639$. The two-letter class $(12)$ is
+realised if and only if $m<m^*$; for $m<m^*$ it is realised with syzygy sequence exactly $\dots1212\dots$. For
+$m\ge m^*$ every loop in the class $(12)$ is longer than the cuff $c_{12}=2\pi$, which is the infimum of their lengths
+and is not attained.
+\end{theoremA}
+
+The ``if'' part is \ThmC{} and is proved by hand; the ``only if'' part is computer-assisted
+(Theorems~\ref{thm:family} and~\ref{thm:threshold}; Figure~\ref{fig:axis}). The bound $m\le3$ is the range covered by
+our certificates. For $m\ge m^*$ we certify by interval arithmetic a convex disc about $C_{12}$ that contains no closed
+geodesic and outside which $K\le0$; \ThmB{} then confines every closed geodesic of the class to the disc, which is
+impossible. The obstruction of this barrier method at the collision is exactly $\kappa_2$, so the certified margin
+vanishes as $m\to m^*$. Near $m^*$ a second-order test at the collision closes the gap and includes $m=m^*$ itself; it
+works because the lengths of the round loops have a positive fourth-order coefficient at the threshold
+(Proposition~\ref{prop:birth}). The same method excludes the class $(12)$ at five mass triples, two of them with
+$m_1\ne m_2$ (Theorem~\ref{thm:conv5}). Whether the absence of a waist excludes the two-letter orbits for all masses
+remains open (Section~\ref{sec:open}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=4cm,y=1cm]
+\draw[->] (0,0) -- (3.3,0) node[right] {$m$};
+\draw[line width=3pt, green!50!black] (0,0) -- (0.56639,0);
+\draw[line width=3pt, red!70!black] (0.56639,0) -- (3,0);
+\draw[dotted, very thick] (3,0) -- (3.22,0);
+\foreach \x in {0,1,2,3} \draw (\x,0.12) -- (\x,-0.12) node[below] {$\x$};
+\draw (0.56639,0.15) -- (0.56639,-0.15) node[below] {$m^*$};
+\foreach \x in {0.40,0.50,0.52,0.53,0.54,0.55,0.56} \fill[white] (\x,0) circle (1.1pt);
+\node[above, align=center, font=\small, green!40!black] at (0.283,0.12) {realised\\ (by hand)};
+\node[above, font=\small, red!60!black] at (1.78,0.12) {no closed geodesic in $(12)$ (computer-assisted)};
+\node[above, font=\scriptsize] at (3.13,0.05) {open};
+\draw[gray] (0.545,-0.09) rectangle (0.59,0.09);
+\draw[gray] (0.545,-0.09) -- (1,-1.6);
+\draw[gray] (0.59,-0.09) -- (3,-1.6);
+\draw[line width=3pt, green!50!black] (1,-1.6) -- (1.5927,-1.6);
+\draw[line width=3pt, red!45] (1.5927,-1.6) -- (2,-1.6);
+\draw[line width=3pt, red!70!black] (2,-1.6) -- (3,-1.6);
+\foreach \x/\lab in {1.3333/0.566, 2/0.567, 2.6667/0.568} \draw (\x,-1.48) -- (\x,-1.72) node[below] {$\lab$};
+\draw (1.5927,-1.45) -- (1.5927,-1.75) node[below] {$m^*$};
+\node[above, font=\scriptsize, green!40!black] at (1.296,-1.5) {Theorem C};
+\node[above, font=\scriptsize, red!60!black] at (1.796,-1.5) {centre test};
+\node[above, font=\scriptsize, red!60!black] at (2.5,-1.5) {$43$ mass intervals};
+\node[below, font=\scriptsize, red!60!black] at (1.796,-2.05) {App.~\ref{app:G}};
+\node[below, font=\scriptsize, red!60!black] at (2.5,-2.05) {App.~\ref{app:F}};
+\end{tikzpicture}
+\caption{Theorem~A on the axis of the mass $m$ of $(1,1,m)$. Green: the class $(12)$ is realised (Theorem~C, by hand);
+white dots, the masses of the computed orbits of Table~\ref{tab:orbits}. Red: the class contains no closed geodesic and
+every loop in it is longer than the cuff (computer-assisted). The inset magnifies $[0.5655,0.5685]$: the band
+$[m^*,0.567]$ is covered by the centre test (Theorem~\ref{thm:threshold}, Appendix~\ref{app:G}), and $[0.567,3]$ by
+$43$ mass intervals with six barriers (Theorem~\ref{thm:family}, Appendix~\ref{app:F}). Beyond $m=3$ the question is
+open.}
+\label{fig:axis}
+\end{figure}
+
+\paragraph{Status of the proofs.} \ThmB, \ThmC, Proposition~\ref{prop:birth} and the reduction of
+Section~\ref{sec:conv}, with the lemmas behind it, are proved by hand. The ``only if'' part of \ThmA{} and the exclusion
+at five mass triples (Theorem~\ref{thm:conv5}) are computer-assisted: finitely many strict inequalities on explicit
+functions over compact sets, with the mass as an interval parameter where it varies, are verified in outward-rounded
+interval arithmetic by independent checkers, which read the certificates as untrusted data and share no code with the
+programs that found them (Appendix~\ref{app:cap}). The interval arithmetic of the checkers was cross-checked with an
+independent implementation in Arb on $120{,}639$ accepted boxes, the hardest ones among them, with no failure. The
+orbits of Section~\ref{sec:orbits} and the map of the mass triangle are numerical. The work was done with the
+assistance of an AI coding agent, as detailed at the end of the paper. Code, certificates and logs are at
+\href{https://doi.org/10.5281/zenodo.24115325}{doi:10.5281/zenodo.24115325}.
+
+\paragraph{Related work and plan.} Numerical studies of the zero-angular-momentum strong-force problem, mostly for
+equal masses, include \cite{Moo93,DPS17}; the curvature of the same metric is studied for equal masses in \cite{KS16},
+and the cylinder at a collision for arbitrary masses, to leading order, in \cite[\S 3.3.1]{KS16}. Computer-assisted
+proofs now settle questions about periodic three-body orbits \cite{CGHLM24}. For the Newtonian problem with unequal
+masses large catalogues of periodic orbits have been computed \cite{LJL18}; the strong-force problem offers a setting
+in which part of such a picture can be proved. Section~\ref{sec:setting} recalls the setting, Section~\ref{sec:ends}
+computes the curvature at a collision, Section~\ref{sec:exist} proves existence, Section~\ref{sec:nostutter} proves
+\ThmB, Section~\ref{sec:conv} treats the converse and proves \ThmA, and Section~\ref{sec:orbits} describes the orbits
+numerically, with the proved lower bound of the birth law. Appendix~\ref{app:cap} describes the computer-assisted
+proofs, Appendix~\ref{app:equal} the equal-mass case, Appendix~\ref{app:expansion} the expansion at $C_{12}$ behind
+the centre test, and Appendix~\ref{app:proofs} the proofs of the auxiliary results of Section~\ref{sec:conv}.
+
+\section{Setting}\label{sec:setting}
 
 Let $q_1,q_2,q_3\in\mathbb R^2$ with masses $m_i>0$, centre of mass at the origin, $U=\sum_{i<j}m_im_j/r_{ij}^2$,
 energy $E=0$ and angular momentum $L=0$. Since $U$ is homogeneous of degree $-2$, the Lagrange-Jacobi identity gives
@@ -108,15 +227,53 @@ $P=S^2\setminus\{C_{12},C_{13},C_{23}\}$, and conversely \cite{M05}. The action 
 the $g$-length of its projection; $g$ is twice the metric of \cite[(3.9a)]{M05}, which is why lengths are
 actions, and our $\rho$ below is the unit-sphere distance. Near $C_{ij}$ the metric is asymptotic to a Euclidean cylinder of circumference
 $c_{ij}=2\pi\sqrt{2\mu_{ij}m_im_j}$, $\mu_{ij}=m_im_j/(m_i+m_j)$ \cite[\S 3]{M05}; Lemma~\ref{lem:E}
-below gives the precise form. A closed geodesic gives a solution that
+below gives the precise form. This circumference is the cuff of the end $ij$ (Figure~\ref{fig:pants}). A closed geodesic gives a solution that
 is periodic up to a rotation of the whole configuration.
 
-\paragraph{Syzygies.} The syzygy sequence of a curve lists which body is in the middle at each crossing of the
-equator. Cancelling repeated letters (stutters) reduces it; free homotopy classes of loops in $P$ correspond to
-reduced periodic sequences up to cyclic shift, the reduced sequence of a closed curve being that of its class
-\cite{M05}. The two-letter class $(ij)$, the loop around $C_{ij}$, has the sequence $\dots ijij\dots$.
 
-\section{The ends and the curvature at a binary collision}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.62]
+\draw[thick] (-1,4.8) -- (-1,3.7) .. controls (-1,3.15) and (-0.72,3.05) .. (-0.72,2.6)
+  .. controls (-0.72,1.9) and (-2.3,1.5) .. (-2.3,0.1) .. controls (-2.3,-0.9) and (-2.0,-1.2) .. (-2.0,-1.7)
+  -- (-2.0,-2.8);
+\draw[thick] (1,4.8) -- (1,3.7) .. controls (1,3.15) and (0.72,3.05) .. (0.72,2.6)
+  .. controls (0.72,1.9) and (2.3,1.5) .. (2.3,0.1) .. controls (2.3,-0.9) and (2.0,-1.2) .. (2.0,-1.7)
+  -- (2.0,-2.8);
+\draw[thick] (-0.6,-2.8) -- (-0.6,-1.7) .. controls (-0.6,-0.7) and (-0.3,-0.1) .. (0,-0.1)
+  .. controls (0.3,-0.1) and (0.6,-0.7) .. (0.6,-1.7) -- (0.6,-2.8);
+\draw[dashed] (0,4.3) ellipse (1 and 0.17);
+\draw[red, thick] (-0.72,2.6) arc[start angle=180, end angle=360, x radius=0.72, y radius=0.13];
+\draw[red, dashed] (0.72,2.6) arc[start angle=0, end angle=180, x radius=0.72, y radius=0.13];
+\draw[dashed] (-1.3,-2.4) ellipse (0.7 and 0.14);
+\draw[dashed] (1.3,-2.4) ellipse (0.7 and 0.14);
+\draw[->] (0,4.9) -- (0,5.5) node[above] {$C_{12}$};
+\draw[->] (-1.3,-2.9) -- (-1.3,-3.5) node[below] {$C_{13}$};
+\draw[->] (1.3,-2.9) -- (1.3,-3.5) node[below] {$C_{23}$};
+\node[right, font=\small] at (1.1,4.3) {cuff $c_{12}$};
+\node[right, font=\small, red!70!black] at (0.8,2.55) {$\gamma$, length $L^*<c_{12}$};
+\node[left, font=\small] at (-2.1,-2.4) {$c_{13}$};
+\node[right, font=\small] at (2.1,-2.4) {$c_{23}$};
+\node[font=\small, align=center] at (0,1.2) {$P$};
+\end{tikzpicture}
+\caption{Schematic picture of $(P,g)$ for masses with a waist at the end $12$, for instance $(1,1,m)$ with $m<m^*$.
+Each end is asymptotic to a cylinder, whose circumference is the cuff $c_{ij}$ of the end. The ends $13$ and $23$
+approach their cylinders from above; the end $12$ narrows below its cuff before it widens to it, and the shortest loop
+around it is a closed geodesic $\gamma$ in the class $(12)$ (Theorem~\ref{thm:exist}).}
+\label{fig:pants}
+\end{figure}
+\paragraph{Syzygies.} The syzygy sequence of a curve lists which body is in the middle at each crossing of the
+equator; for a closed curve that crosses the equator transversally it is periodic, with a cyclic word of even length
+per period. Cancelling repeated consecutive letters (stutters) reduces it. A stutter can be homotoped away, and the
+free homotopy classes of loops in $P$ correspond one to one to the reduced cyclic words decorated with signs that
+record the direction of each crossing \cite[\S 2.1]{M05}. Forgetting the signs, each class therefore determines an
+unsigned reduced cyclic word, which is the reduced word of every closed curve in the class that crosses the equator
+transversally; only this direction, from class to word, is used below. (An unsigned word has two sign decorations and
+fixes the class only up to the reflection $w_3\mapsto-w_3$.) The
+two-letter class $(ij)$, the loop around $C_{ij}$, has the word $ij$, i.e.\ the sequence $\dots ijij\dots$, and its
+$r$-th power the word $(ij)^r$; these classes are distinct for distinct $r\ge1$, as $\pi_1(P)$ is free.
+
+\section{The ends and the curvature at a binary collision}\label{sec:ends}
 
 Fix the collision $C_{12}$; the other two are treated alike. Let $\rho$ be the unit-sphere distance from $C_{12}$ and
 $\chi$ the angle about it. At $I=1$, $r_{12}^2=\sin^2(\rho/2)/\mu_{12}$, so
@@ -180,6 +337,11 @@ masses $\kappa_2=-5/6$. Exact rational expansions at ten mass triples, and numer
 Section~\ref{sec:converse} and its control, agree with the formula (supplement).
 \end{remark}
 
+The description of the ends in \cite[remark after (3.18)]{M05}, negative curvature near the end and a monotone
+approach to the cylinder, applies when the curvature near the end is negative, as it is for equal masses; by
+Lemma~\ref{lem:K} its sign is that of $\kappa_2$ for arbitrary masses, and the phenomenon studied here occurs when
+$\kappa_2>0$.
+
 \begin{corollary}[waist criterion]\label{cor:waist}
 The conditions (a) $m_3^2(m_1+m_2)^3<m_1^2m_2^2M$, (b) $V_0<\mu_{12}m_1m_2$, (c) $\kappa_2>0$ are equivalent. The round
 loops $\rho=\mathrm{const}$ about $C_{12}$ have length
@@ -188,21 +350,24 @@ loops $\rho=\mathrm{const}$ about $C_{12}$ have length
   =c_{12}\Bigl[1+\frac{\rho^2}{8}\Bigl(\frac{V_0}{\mu_{12}m_1m_2}-1\Bigr)\Bigr]+O(\rho^3),
 \]
 with $\langle\cdot\rangle_\chi$ the mean over $\chi$. Hence if $\kappa_2>0$ they are shorter than the cuff for small $\rho$
-(the end has a \emph{waist}), and if $\kappa_2<0$ they are longer. For masses $(1,1,m)$ condition (a) reads $8m^2-m-2<0$,
+(the end has a \emph{waist}), and if $\kappa_2<0$ they are longer. If $\kappa_2=0$ the leading order decides nothing;
+this case is not a waist. It is excluded from the statements below with one exception: for masses $(1,1,m)$ the case
+$m=m^*$ is treated in Theorem~\ref{thm:threshold}. For masses $(1,1,m)$ condition (a) reads $8m^2-m-2<0$,
 i.e.\ $m<m^*=(1+\sqrt{65})/16$.
 \end{corollary}
 
 \begin{proof}
 The equivalence of (a), (b), (c) is algebra. By Lemma~\ref{lem:E} the length is $\oint Re^{\psi}d\chi$, and
 $\varepsilon=\rho^2V_0/(4\mu_{12}m_1m_2)+O(\rho^3)$; the term of $V$ linear in the direction contributes only at
-order $\rho^3$. Numerically, the configuration-space loop lengths agree with this expansion at fourteen mass triples,
-including $m=0.566$ and $0.567$ on the two sides of $m^*$ (supplement).
+order $\rho^3$.
 \end{proof}
 
-At $\kappa_2=0$ ($m=m^*$ for masses $(1,1,m)$) the leading order decides nothing; we leave that single case aside.
+Numerically, the configuration-space loop lengths agree with this expansion at fourteen mass triples, including
+$m=0.566$ and $0.567$ on the two sides of $m^*$ (supplement). For masses $(1,1,m)$ the case $\kappa_2=0$ is
+$m=m^*$; there the class $(12)$ contains no closed geodesic (Theorem~\ref{thm:threshold}).
 
 \begin{proposition}\label{prop:one}
-At most one end has a waist, and it is the binary of the two heaviest bodies.
+At most one end has a waist ($\kappa_2>0$), and it is the binary of the two heaviest bodies.
 \end{proposition}
 
 \begin{proof}
@@ -213,17 +378,64 @@ $(m_i/m_k)^2(s+m_k)\le s+m_i$ for $m_i\le m_k$, so $s^3<m_j^2(s+m_i)$; but $s^3-
 So $m_k<m_i$, and likewise $m_k<m_j$.
 \end{proof}
 
-\section{Existence}
+\section{Existence}\label{sec:exist}
+
+\begin{lemma}[no stutters]\label{lem:nostutter}
+Let $\gamma$ be a closed geodesic of $g$ in a non-trivial free homotopy class of $P$ whose length is the least length
+of the loops in that class. Then $\gamma$ crosses the equator transversally, at finitely many points, and its syzygy
+sequence has no stutters. If the class is $(ij)$, $\gamma$ meets the equator exactly twice per period, once on arc $i$
+and once on arc $j$, so its syzygy sequence is $\dots ijij\dots$.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the equator and $\sigma$ the reflection $w_3\mapsto-w_3$, an isometry of $g$ that fixes $E$ pointwise
+(Section~\ref{sec:ends}). Each arc of $E$ is the image of a geodesic that is injective, hence not periodic. If $\gamma$
+were tangent to $E$ at a point, it would be the geodesic with that initial point and velocity, i.e.\ an arc of $E$;
+so $\gamma$ is transverse to $E$. It meets $E$ only inside the three open arcs, since it avoids the collisions, at
+isolated, hence finitely many, points, and at each of them it passes from one open hemisphere to the other. A closed
+curve in one open hemisphere is null-homotopic in $P$, so the number $n$ of these points per period is even and
+positive. Parametrise $\gamma$ by arc length on $\mathbb R/\ell\mathbb Z$, with crossing parameters
+$t_1<\dots<t_n$ in cyclic order; the arc $\gamma|_{[t_a,t_{a+1}]}$ lies, apart from its endpoints, in one open
+hemisphere.
+
+Suppose that $p=\gamma(t_a)$ and $q=\gamma(t_{a+1})$ lie on the same arc $j$ (a stutter; $p=q$ is allowed). Let
+$\beta=\gamma|_{[t_a,t_{a+1}]}$, let $H$ be the open hemisphere containing its interior, and let $W=H\cup j$. Then $W$
+contains no collision, and it is contractible: the orthogonal projection to the plane $w_3=0$ maps $\overline H$
+homeomorphically onto a closed disc and $W$ onto the open disc together with an open arc of its boundary circle, a set
+that is star-shaped about the centre. Hence $\beta$ is homotopic in $W\subset P$, with fixed endpoints, to the path
+along $j$ from $p$ to $q$ (constant if $p=q$), and so is $\sigma\circ\beta$, which lies in $\sigma(W)=\sigma(H)\cup j$.
+The loop $\gamma_1$ obtained from $\gamma$ by replacing $\beta$ with $\sigma\circ\beta$ is therefore freely homotopic
+to $\gamma$ in $P$, and it has the same length. At $p$ it arrives with the velocity $v=\gamma'(t_a)$ and leaves with
+$d\sigma(v)$, the reflection of $v$ in the tangent line of $E$; as $v$ is transverse to $E$, $d\sigma(v)\ne v$, so
+$\gamma_1$ has a corner at $p$. Let $B\subset P$ be a strongly convex ball about $p$, and $\delta>0$ so small that
+$\gamma_1$ maps $[t_a-\delta,t_a+\delta]$ into $B$ and is a geodesic on $[t_a-\delta,t_a]$ and on $[t_a,t_a+\delta]$.
+Replacing $\gamma_1$ on $[t_a-\delta,t_a+\delta]$ by the minimising geodesic of $B$ between its endpoints (a constant
+path if they coincide) gives a loop homotopic to $\gamma_1$, as $B$ is contractible, and strictly shorter, as a curve
+with a corner is not minimising. This contradicts the minimality of $\gamma$, so there are no stutters.
+
+If the class is $(ij)$, the cyclic word of $\gamma$ is therefore reduced, so it is the reduced word of the class,
+which is $ij$ (Section~\ref{sec:setting}); the words $(ij)^r$, $r\ge2$, belong to other classes. Hence $n=2$.
+\end{proof}
+
+The reflection-and-corner argument is the method of reflection of Chenciner and Montgomery \cite{ChM00}, which
+\cite[\S 2.2]{M05} applies, between its Theorems~3 and~4, to exclude stutters for equal masses, there together with the
+uniqueness of geodesic arcs in negative curvature; for equal masses \cite[open question 4]{MM15} also records that
+variational minimisers cannot have stutters. The observation here is that the reflection in the
+equator alone is needed, and it is an isometry of $g$ for all masses; the minimality of $\gamma$ in its free homotopy
+class takes the place of the sign of the curvature. \ThmB{} (Section~\ref{sec:nostutter}) shows, by a different argument, that for
+all masses no geodesic of $g$ has a stutter.
 
 \begin{theorem}\label{thm:exist}
-If the end $ij$ has a waist, the two-letter class $(ij)$ contains a closed geodesic of $g$ of length
-$L^*=\inf\{\text{length of loops in }(ij)\}<c_{ij}$. Hence there is a collision-free solution with $E=0$, $L=0$, $I=1$,
-periodic up to a rotation, realising the class $(ij)$, with action $L^*<c_{ij}$.
+If the end $ij$ has a waist ($\kappa_2>0$ at $C_{ij}$; the case $\kappa_2=0$ is not covered), the two-letter class
+$(ij)$ contains a closed geodesic of $g$ of length $L^*=\inf\{\text{length of loops in }(ij)\}<c_{ij}$, and every such
+geodesic has the syzygy sequence $\dots ijij\dots$, crossing the equator once on arc $i$ and once on arc $j$ per
+period. Hence there is a collision-free solution with $E=0$, $L=0$, $I=1$, periodic up to a rotation, realising the
+class $(ij)$, with syzygy sequence exactly $\dots ijij\dots$ and action $L^*<c_{ij}$.
 \end{theorem}
 
 \begin{proof}
 By the waist, $L^*<c_{ij}$. Take loops $\gamma_n$ in the class, parametrised proportionally to arc length, with lengths
-$L_n\downarrow L^*$ and $L_n<L_1<c_{ij}$. Let $u_{ij},u_{ik},u_{jk}$ be the coordinates of Lemma~\ref{lem:E} at the three
+$L_n\downarrow L^*$ and $L_n\le L_1<c_{ij}$. Let $u_{ij},u_{ik},u_{jk}$ be the coordinates of Lemma~\ref{lem:E} at the three
 ends. No loop of the class lies in an end $\{u_{ik}\ge u_0\}$: such an end is an annulus whose loops are powers of the
 class $(ik)$, and the three boundary classes of the pair of pants are distinct and primitive. So each $\gamma_n$ meets
 $\{u_{ik}\le u_0\}$, and by the bound on arcs it reaches at most depth $u_0+O(L_1)$ in that end; likewise in the end
@@ -233,7 +445,7 @@ depth further. Hence all $\gamma_n$ lie in one compact set $Q\subset P$. They ar
 a subsequence converges uniformly to a loop $\gamma\subset Q$ of length at most $L^*$; once $\gamma_n$ is uniformly
 closer to $\gamma$ than the injectivity radius of $Q$, the two are freely homotopic, so $\gamma$ is in the class and has
 length $L^*$. A shortest loop in a non-trivial free homotopy class is locally length minimising, hence a smooth
-closed geodesic.
+closed geodesic; by Lemma~\ref{lem:nostutter} its syzygy sequence is $\dots ijij\dots$.
 
 For the solution: with $r=\sqrt I$ the kinetic metric on the configurations with $L=0$, modulo rotations, is
 $dr^2+r^2g_0$, and the Jacobi-Maupertuis metric at $E=0$ is $2(U/r^2)(dr^2+r^2g_0)=2U\,(d\log r)^2+g$ with $U$ the
@@ -241,22 +453,471 @@ shape potential. It does not depend on $\log r$, so at zero conjugate momentum (
 with $r$ constant whose shape is a $g$-geodesic. After the time change $dt=ds/(2U)$ these are solutions with $E=0$ and
 $I=1$, and the horizontal lift through the Hopf map gives $L=0$; the lift of a closed curve closes up to a rotation. The
 solution is collision-free because $\gamma$ avoids the three binary collisions and $I=1$ excludes the triple
-collision. Its action $\int2T\,dt$ is the $g$-length $L^*$.
+collision. Its syzygies are the crossings of the equator by $\gamma$, so its syzygy sequence is that of $\gamma$.
+Its action $\int2T\,dt$ is the $g$-length $L^*$.
 \end{proof}
 
-\section{The orbits}\label{sec:orbits}
+\section{No stutters for all masses}\label{sec:nostutter}
+
+This section proves \ThmB. The tool is a maximum principle for functions with convex level sets, which is also the
+basis of the barrier of Section~\ref{sec:conv}.
+
+\begin{lemma}[maximum principle]\label{lem:F}
+Let $\tau$ be a $C^2$ function with $\nabla\tau\ne0$ on an open set $\Omega$, whose level sets have geodesic curvature
+strictly positive towards increasing $\tau$; equivalently $\mathrm{Hess}\,\tau(v,v)<0$ for $v\ne0$ tangent to a level
+set, the geodesic curvature being $-\mathrm{Hess}\,\tau(v,v)/|\nabla\tau|$ for unit $v$. If a
+geodesic $\gamma$ is tangent at $\gamma(0)\in\Omega$ to the level set through it, then $\tau(\gamma(t))<\tau(\gamma(0))$
+for all small $t\ne0$. In particular no geodesic arc in $\Omega$ has an interior local minimum of $\tau$, and no geodesic
+touches a level set from the side of increasing $\tau$.
+\end{lemma}
+
+\begin{proof}
+$(\tau\circ\gamma)'(0)=0$ and $(\tau\circ\gamma)''(0)=\mathrm{Hess}\,\tau(\gamma'(0),\gamma'(0))<0$.
+\end{proof}
+
+For a conformal metric $e^{2\phi}(dx^2+dy^2)$ one has $\nabla_XX=\nabla^E_XX+2(X\phi)X-|X|_E^2\nabla^E\phi$, so for $v$
+tangent to a level set of $\tau$ ($v\tau=0$)
+\begin{equation}\label{eq:confhess}
+  \mathrm{Hess}_g\tau(v,v)=\mathrm{Hess}_E\tau(v,v)+|v|_E^2\,\langle\nabla^E\phi,\nabla^E\tau\rangle_E .
+\end{equation}
+
+\paragraph{The chart of an arc.} Each $r_{ij}^2$ is an affine function of $w\in S^2$, non-negative, and zero exactly at
+$C_{ij}$. An affine function $\alpha+\beta\cdot w$ with these properties has $\beta\ne0$, minimum $\alpha-|\beta|=0$,
+attained only at $-\beta/|\beta|$, so
+\[
+  r_{ij}^2=a_{ij}\,(1-C_{ij}\cdot w),\qquad a_{ij}>0,
+\]
+with $C_{ij}$ regarded as a unit vector in the plane $w_3=0$. Since $\sum_{i<j}m_im_jr_{ij}^2=MI=M$ for every
+$w\in S^2$, we get $\sum_{i<j}m_im_ja_{ij}C_{ij}=0$, with positive weights: the origin lies in the open triangle of the
+three collision points, so each of the three arcs of the equator is shorter than $\pi$.
+
+Let $j$ be an arc of the equator, with endpoints the collisions $A$ and $B$, and let $C$ be the third collision. Choose
+an orthogonal map $O$ of $\mathbb R^3$ fixing $e_3$ with $OA=e_1$ and $OB$ in the half-plane $w_2>0$ of the equatorial
+plane, and use the stereographic chart $w=O^{-1}W(\zeta)$,
+\[
+  W(\zeta)=\Bigl(\frac{1-s}{1+s},\frac{2\xi}{1+s},\frac{2\eta}{1+s}\Bigr),\qquad \zeta=\xi+i\eta,\quad s=|\zeta|^2,
+\]
+centred at $A$. The equator is the real axis together with $\infty$ (the image of $-A$), the open hemisphere
+$\{w_3>0\}$ is the whole upper half-plane $\eta>0$, and the equator point at angle $t$ from $A$ is $\zeta=\tan(t/2)$.
+As the arcs are shorter than $\pi$, $A$, $B$, $C$ go to real numbers $0$, $b>0$ and $c\notin[0,b]$ ($C\ne-A$), and $j$
+goes to the interval $(0,b)$. In this chart $g_0=|d\zeta|^2/(1+s)^2$, and the chordal distance of stereographic
+projection, $1-X\cdot W(\zeta)=2|\zeta-x|^2/\bigl((1+s)(1+x^2)\bigr)$ for $X=W(x)$, $x\in\mathbb R$, gives
+$m_im_j/r_{ij}^2=(1+s)\beta_{ij}/|\zeta-x_{ij}|^2$, where $x_{ij}$ is the real point of $C_{ij}$ and
+$\beta_{ij}=m_im_j(1+x_{ij}^2)/(2a_{ij})>0$. Labelling the three terms by $k\in\{A,B,C\}$, with points
+$c_A=0$, $c_B=b$, $c_C=c$,
+\begin{equation}\label{eq:Uchord}
+  U=(1+s)\,\Sigma,\qquad \Sigma=\sum_{k}\frac{\beta_k}{|\zeta-c_k|^2},\qquad \beta_k>0.
+\end{equation}
+Hence
+$g=2U(1+s)^{-2}|d\zeta|^2=e^{2\phi}|d\zeta|^2$ with $e^{2\phi}=2\Sigma/(1+s)$. On the upper half-plane let
+\[
+  \tau_j=\pi+\arg\zeta-\arg(\zeta-b),\qquad \arg\in(0,\pi).
+\]
+Thus $\tau_j=\pi-\theta$, where $\theta\in(0,\pi)$ is the angle under which the segment $[0,b]$ is seen from $\zeta$;
+its level sets are the arcs in the half-plane of the circles through $0$ and $b$, i.e.\ of the circles of $S^2$ through
+$A$ and $B$, and $\tau_j\to0$ at the points of $j$, $\tau_j\to\pi$ at the rest of the real axis. Only these level sets
+matter below: any increasing function of $\tau_j$, for instance the angle at the chord $AB$ between the half-plane
+containing $j$ and the half-plane containing $w$, can be used in its place.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\draw[->] (-3.3,0) -- (5.0,0) node[right] {$\xi$};
+\foreach \k in {-1.5,-0.6,0.3,1.2} {
+  \pgfmathsetmacro{\r}{sqrt(2.25+\k*\k)}
+  \pgfmathsetmacro{\a}{atan2(-\k,1.5)}
+  \pgfmathsetmacro{\b}{180-\a}
+  \draw[blue!60] (3,0) arc[start angle=\a, end angle=\b, radius=\r];
+}
+\draw[line width=2.5pt] (0,0) -- (3,0);
+\fill (0,0) circle (2pt) node[below] {$A=0$};
+\fill (3,0) circle (2pt) node[below] {$B=b$};
+\fill (-2.4,0) circle (2pt) node[below] {$C=c$};
+\node[below, font=\small] at (1.5,-0.05) {$j$};
+\draw[dashed, thick] (0.8,0) .. controls (1.0,1.25) and (2.0,1.25) .. (2.2,0);
+\node[red] at (1.5,0.95) {\Large$\times$};
+\node[blue!60!black, font=\small] at (4.25,2.55) {level sets of $\tau_j$};
+\end{tikzpicture}
+\caption{The chart of an arc $j=(0,b)$ (Section~\ref{sec:nostutter}). Blue: level sets of $\tau_j$, the arcs in the
+upper half-plane of the circles through $A$ and $B$; by Theorem~B they are $g$-convex towards $j$, for all masses.
+Dashed: a geodesic arc that leaves $j$ and returns to it, which the maximum principle excludes. The third collision
+$C$ lies at $c\notin[0,b]$.}
+\label{fig:circles}
+\end{figure}
+
+\begin{theoremB}[no stutters, all masses]\hypertarget{thmB}{}
+Let $H$ be one of the two open hemispheres bounded by the equator and $j$ an arc of the equator, with endpoints the
+collisions $A$ and $B$. For every choice of the masses, the circles of $S^2$ through $A$ and $B$ have, in $H$,
+$g$-geodesic curvature of a strict sign: positive towards $j$. Consequently no geodesic arc of $g$ lies, apart from its
+two endpoints, in $H$ and has both endpoints on $j$ (the endpoints may coincide). In particular the syzygy sequence of
+a geodesic of $g$ has no stutters, unless the geodesic lies in the equator.
+\end{theoremB}
+
+\begin{proof}
+The reflection $w_3\mapsto-w_3$ is an isometry of $g$ fixing the equator pointwise (Section~\ref{sec:ends}), so we may
+take $H=\{w_3>0\}$ and work in the chart of $j$ above, where $H$ is the upper half-plane.
+
+\emph{The Hessian identity.} Write $\tau=\tau_j-\pi=\mathrm{Im}\,f$, $f=\log\bigl(\zeta/(\zeta-b)\bigr)$, holomorphic on
+$H$, with $f'=-b/\Pi$, $\Pi=\zeta(\zeta-b)$, so $|\nabla^E\tau|=b/|\Pi|\ne0$; and let $v=(-\tau_\eta,\tau_\xi)$, tangent to
+the level set. In complex notation $v=-\overline{f'}$ and $\nabla^E\tau=i\overline{f'}$, and the second derivative of
+$\mathrm{Im}\,f$ in the direction $X$ is $\mathrm{Im}(f''X^2)$. With $f''=b(2\zeta-b)/\Pi^2$ this gives
+$\mathrm{Hess}_E\tau(v,v)=\mathrm{Im}\bigl(f''\,\overline{f'}^{\,2}\bigr)=2b^3\eta/|\Pi|^4$, and
+$\langle\nabla^E\phi,\nabla^E\tau\rangle=b\bigl(\phi_\xi\,\mathrm{Im}\,\Pi-\phi_\eta\,\mathrm{Re}\,\Pi\bigr)/|\Pi|^2$ with
+$\mathrm{Im}\,\Pi=\eta(2\xi-b)$. By \eqref{eq:confhess}, as $|v|_E^2=b^2/|\Pi|^2$,
+\begin{equation}\label{eq:Shess}
+  \mathrm{Hess}_g\tau_j(v,v)=\frac{b^3\eta\,N}{|\Pi|^4},\qquad
+  N=2+\phi_\xi\,(2\xi-b)-\frac{\phi_\eta}{\eta}\,\mathrm{Re}\,\Pi .
+\end{equation}
+
+\emph{Positivity of $N$.} $N$ is $2$ plus a linear function $\Lambda$ of $\nabla\phi$,
+$\Lambda(p)=p_\xi(2\xi-b)-p_\eta\,\mathrm{Re}\,\Pi/\eta$, and $\phi=\tfrac12\log2-\tfrac12\log(1+s)+\tfrac12\log\Sigma$.
+Directly, $\Lambda\bigl(\nabla(-\tfrac12\log(1+s))\bigr)=-s/(1+s)$, and for real $x$,
+$\Lambda\bigl(\nabla(-\tfrac12\log|\zeta-x|^2)\bigr)=-1+x(x-b)/|\zeta-x|^2$. Since
+$\nabla\tfrac12\log\Sigma=\sum_k\lambda_k\nabla(-\tfrac12\log|\zeta-c_k|^2)$ with the weights
+$\lambda_k=\beta_k|\zeta-c_k|^{-2}/\Sigma>0$, $\sum_k\lambda_k=1$,
+\[
+  N=2-\frac{s}{1+s}+\sum_k\lambda_k\Bigl(-1+\frac{c_k(c_k-b)}{|\zeta-c_k|^2}\Bigr)
+   =\frac1{1+s}+\frac{\beta_C\,c\,(c-b)}{|\zeta-c|^4\,\Sigma},
+\]
+the terms of $A$ and $B$ dropping out because $c_k(c_k-b)=0$ for $c_k\in\{0,b\}$. As $c\notin[0,b]$, $c(c-b)>0$, so
+$N\ge1/(1+s)>0$ on $H$. By \eqref{eq:Shess}, $\mathrm{Hess}_g\tau_j(v,v)>0$ for $v\ne0$ tangent to a level set: the
+level sets have geodesic curvature $\mathrm{Hess}_g\tau_j(v,v)/|\nabla\tau_j|_g>0$ (unit $v$) towards decreasing
+$\tau_j$, i.e.\ towards $j$.
+
+\emph{Maximum principle.} Lemma~\ref{lem:F}, applied to $-\tau_j$ on $\Omega=H$, shows that no geodesic arc in $H$ has
+an interior local maximum of $\tau_j$. Let $\beta\colon[0,1]\to P$ be a geodesic arc with $\beta(0),\beta(1)\in j$ and
+$\beta((0,1))\subset H$. The endpoints lie in the open arc $j$ (the collisions are not in $P$), where $\tau_j$ extends
+continuously by $0$; so $\tau_j\circ\beta$ is continuous on $[0,1]$, zero at the ends and positive inside, and has an
+interior maximum, a contradiction.
+
+For the last statement, a geodesic tangent to the equator is an arc of the equator, which is a geodesic; any other
+geodesic crosses it transversally, and between two consecutive crossings it lies in one open hemisphere bounded by the
+equator, so a stutter is an arc as excluded.
+\end{proof}
+
+Only two facts about $g$ are used: it is conformal to the round metric, with conformal factor $2U/(1+s)^2$, and $U$ is a
+positive combination of the inverse squared chordal distances to three points of a great circle with the origin inside
+their triangle. $N$ is the convex combination, with the weights $\lambda_k$, of the values for the single terms: the
+cylinders at the endpoints $A$ and $B$ are exactly neutral, and only the third collision bends the circles, towards
+$j$ because $C$ is not on $j$. No sign of the curvature and no waist condition enters, and the ends need no separate
+treatment: in the chart of $A$, $N\to1$ at $A$, $N\to1/(1+b^2)$ at $B$ and $N\to+\infty$ at $C$. The identities
+\eqref{eq:Uchord}--\eqref{eq:Shess} and the closed form of $N$ were also checked by computer algebra (supplement).
+During the work the sign of the second derivative of $\tau_j$ along level-tangent geodesics, and the absence of
+returns to the arc, were also checked numerically with an independent geodesic integrator at several mass triples,
+including one with a waist; these numerical runs are not part of the supplement.
+
+For equal masses the absence of stutters is \cite[Prop.~2.2 of the preprint version]{KLM08}, which follows there from the reflection
+principle and the negative curvature of the metric \cite[\S 2.2]{M05}: a stutter arc and its mirror image in the
+equator would be two distinct geodesics with the same endpoints, homotopic with fixed endpoints in $P$, which $K\le0$
+forbids. \ThmB{} recovers this by a different mechanism, convex level sets and a maximum principle, using
+neither the sign of $K$ nor minimality; so it also holds where $K>0$ somewhere and when an end has a waist.
+Lemma~\ref{lem:nostutter}, for minimisers, is a special case. We have not found \ThmB{} in \cite{M05},
+\cite{KLM08}, \cite{MM15} or the works citing \cite{KLM08} that we could reach, where the known arguments use $K\le0$
+or minimality; the search was not exhaustive, so we can only say that the result appears to be new.
+
+\section{The converse}\label{sec:conv}\label{sec:converse}
+
+In this section no end has a waist: $\kappa_2<0$ at all three collisions, so that by Lemma~\ref{lem:K} the curvature
+is negative in a punctured neighbourhood of each collision. There is one exception, the masses $(1,1,m^*)$ of
+Theorem~\ref{thm:threshold}, where $\kappa_2=0$ at the end $12$ and $\kappa_2<0$ at the ends $13$ and $23$. It is
+possible because \ThmB, Proposition~\ref{prop:G} and Lemma~\ref{lem:barrier0} do not use the sign of $\kappa_2$ at the
+end $12$, which lies inside the disc $D$, nor the sign of $K$ near $C_{12}$; they use the sign of the curvature only
+through (I), outside $D$. (By Proposition~\ref{prop:one} a waist can occur at one end only; when it occurs at an end
+other than $12$, the class $(12)$ is not covered by what follows.) \ThmB{} reduces the non-existence of a closed
+geodesic in the class $(12)$ to two conditions on a convex disc about $C_{12}$ (Proposition~\ref{prop:G}). We give a
+barrier criterion for the second (Lemma~\ref{lem:barrier}) and verify both by interval arithmetic at five mass triples
+(Theorem~\ref{thm:conv5}) and, with the mass as an interval parameter, for the masses $(1,1,m)$, $0.567\le m\le3$
+(Theorem~\ref{thm:family}); a variant with a degenerate centre (Lemmas~\ref{lem:barrier0} and~\ref{lem:centre})
+extends this to $m^*\le m\le0.567$, the threshold included (Theorem~\ref{thm:threshold}), which proves \ThmA.
+
+\subsection{Reduction to a disc about \texorpdfstring{$C_{12}$}{C12}}\label{sec:disc}
+
+\paragraph{Conditions.} Let $\sigma_0$ be a smooth simple loop around $C_{12}$, bounding an open disc $D\ni C_{12}$
+whose closure contains no other collision, with geodesic curvature positive towards $C_{12}$ (convex), and disjoint
+from arc $3$. Let $\Omega_0=P\setminus\overline D$.
+\begin{itemize}
+\item[(I)] $K\le0$ on $\Omega_0$.
+\item[(II)] No closed geodesic of $g$ lies in $\overline D\setminus\{C_{12}\}$.
+\end{itemize}
+The absence of stutters, which this reduction needs, is \ThmB.
+
+\begin{proposition}\label{prop:G}
+Under (I) and (II) the class $(12)$ contains no closed geodesic.
+\end{proposition}
+
+Proof in Appendix~\ref{app:proofs}.
+
+
+\subsection{A barrier for (II)}\label{sec:barrier}
+
+\paragraph{The barrier quotient.} The point of the quotient $T$ below is that the convexity margin of the level sets,
+which vanishes like $\rho^2$ at the collision, is carried by the factor $|\zeta|^2$, so that no cap about $C_{12}$ has
+to be excluded. In the stereographic chart $\zeta=\xi+i\eta$ centred at $C_{12}$ (the chart of
+Lemma~\ref{lem:E}; its real axis is the equator) let $u=-\log|\zeta|$, $\chi=\arg\zeta$, $s=|\zeta|^2$. Then
+\[
+  g=2F\,(du^2+d\chi^2),\qquad F=\frac{sU}{(1+s)^2}=\frac{R^2}{2(1+s)}+\frac{V\,s}{(1+s)^2},
+\]
+with $V$ the potential of the pairs $13$ and $23$; $F$ is rational in $(\xi,\eta)$, positive and smooth at $\zeta=0$,
+$F(0)=R^2/2$. Let $E=\xi\partial_\xi+\eta\partial_\eta$ and $\Theta=\xi\partial_\eta-\eta\partial_\xi$, so that
+$\partial_u=-E$, $\partial_\chi=\Theta$, $Es=2s$, $\Theta s=0$, and $E$, $\Theta$ commute. For a function
+\[
+  \tau=-\log|\zeta|+|\zeta|^2\mathcal P(\xi,\eta),
+\]
+$\mathcal P$ of class $C^3$, and $v=(-\tau_\chi,\tau_u)$ in the coordinates $(u,\chi)$, tangent to the level set, one finds
+$\mathrm{Hess}_g\tau(v,v)=|\zeta|^2\,T$ with
+\begin{equation}\label{eq:T}
+\begin{gathered}
+  T=H_{uu}\tau_\chi^2-2H_{u\chi}\tau_u\tau_\chi+H_{\chi\chi}\tau_u^2+(\tau_u^2+\tau_\chi^2)\,(p_u\tau_u+p_\chi\tau_\chi),\\
+  \tau_u=1-s\,(2\mathcal P+E\mathcal P),\qquad \tau_\chi=s\,\Theta\mathcal P,\\
+  H_{uu}=4\mathcal P+4E\mathcal P+E^2\mathcal P,\qquad H_{u\chi}=-(2\Theta\mathcal P+E\Theta\mathcal P),\qquad
+  H_{\chi\chi}=\Theta^2\mathcal P,\\
+  p_u=-\frac{\Psi}{2F},\quad p_\chi=\frac{\Psi_\chi}{2F},\quad
+  \Psi=\frac{EV+2V\frac{1-s}{1+s}-R^2}{(1+s)^2}=\frac{EF}{s},\quad \Psi_\chi=\frac{\Theta V}{(1+s)^2}=\frac{\Theta F}{s}.
+\end{gathered}
+\end{equation}
+$T$ is smooth on the whole chart where $\mathcal P$ is, $\zeta=0$ included, and $T(0)=2R^2\kappa_2$; the derivation
+of \eqref{eq:T}, and its checks by computer algebra, are in Appendix~\ref{app:proofs}. For $\mathcal P=0$ the level sets are the round circles and
+$T(0)=2R^2\kappa_2$: near $C_{12}$ the round circles are convex towards $C_{12}$ exactly when there is no waist.
+
+\begin{lemma}[barrier]\label{lem:barrier}
+Let $Q$ be a closed rectangle in the chart about $C_{12}$ with $0$ in its interior and no other collision in $Q$, let
+$\mathcal P$ be a rational function of $(\xi,\eta)$ without poles on $Q$, $\tau=-\log|\zeta|+|\zeta|^2\mathcal P$, and $t_0\in\mathbb R$.
+Suppose that
+\begin{itemize}
+\item[(a)] $\tau<t_0$ on $\partial Q$, and
+\item[(b)] every point of $\{\zeta\in Q:\tau(\zeta)\ge t_0\}\cup\{0\}$ has an open neighbourhood on which $T<0$ and
+$\tau_u>0$.
+\end{itemize}
+Then $\overline D=\{\tau\ge t_0\}\cup\{C_{12}\}$ is a closed disc in the interior of $Q$, star-shaped about $C_{12}$ in
+the chart, containing no collision other than $C_{12}$ and disjoint from arc $3$; its boundary $\sigma_0=\{\tau=t_0\}$
+is a real-analytic simple loop with geodesic curvature positive towards $C_{12}$; and no geodesic arc in a neighbourhood
+of $\overline D\setminus\{C_{12}\}$ has an interior local minimum of $\tau$. In particular $\sigma_0$ is a loop as in
+the conditions above, and (II) holds for it.
+\end{lemma}
+
+Proof in Appendix~\ref{app:proofs}.
+
+
+Condition (b) at the point $0$ asks for $T(0)=2R^2\kappa_2<0$, so Lemma~\ref{lem:barrier} applies only where
+$\kappa_2<0$ at the end $12$. Its proof never evaluates $T$ at $0$, and the following variant drops that point.
+
+\begin{lemma}[degenerate centre]\label{lem:barrier0}
+Let $Q$, $\mathcal P$, $\tau$ and $t_0$ be as in Lemma~\ref{lem:barrier}. Suppose that
+\begin{itemize}
+\item[(a)] $\tau<t_0$ on $\partial Q$, and
+\item[(b$'$)] every point of $\{\zeta\in Q:\zeta\ne0,\ \tau(\zeta)\ge t_0\}$ has an open neighbourhood on which $T<0$
+and $\tau_u>0$.
+\end{itemize}
+Then the conclusions of Lemma~\ref{lem:barrier} hold: $\overline D=\{\tau\ge t_0\}\cup\{C_{12}\}$ is a closed disc in
+the interior of $Q$, star-shaped about $C_{12}$, containing no other collision and disjoint from arc $3$; its boundary
+$\sigma_0=\{\tau=t_0\}$ is a real-analytic simple loop with geodesic curvature $k_g>0$ towards $C_{12}$; the level sets
+of $\tau$ in $\overline D\setminus\{C_{12}\}$ have $k_g>0$ at every point; no geodesic arc in a neighbourhood of
+$\overline D\setminus\{C_{12}\}$ has an interior local minimum of $\tau$; and (II) holds for $\sigma_0$.
+\end{lemma}
+
+Proof in Appendix~\ref{app:proofs}.
+
+
+We call (II$'$) the hypotheses (a), (b) of Lemma~\ref{lem:barrier} for given $Q$, $\mathcal P$, $t_0$. Under (II$'$), and (I)
+for the loop $\sigma_0=\{\tau=t_0\}$, Proposition~\ref{prop:G} applies. Both are finite sets of strict inequalities on
+explicit functions over compact sets, and can be decided by interval arithmetic.
+
+\subsection{Five mass triples}\label{sec:five}
+
+\begin{theorem}[computer-assisted]\label{thm:conv5}
+Let $(m_1,m_2,m_3)$ be one of the five mass triples
+\[
+  (1,1,0.57),\quad(1,1,0.6),\quad(1,1,2),\quad(1,0.5,0.45),\quad(1,0.2,0.19).
+\]
+Then no end has a waist, and the class $(12)$ contains no closed geodesic of $g$. Hence no collision-free solution with
+$E=0$, $L=0$ and constant $I$, periodic up to a rotation, has its shape curve in the class $(12)$. Moreover every loop in the class
+$(12)$ is longer than the cuff $c_{12}$, and $c_{12}$ is the infimum of their lengths.
+\end{theorem}
+
+\begin{proof}
+At these masses $\kappa_2<0$ at all three ends, by condition (a) of Corollary~\ref{cor:waist} in exact
+rational arithmetic. For each triple the
+supplement gives a rectangle $Q$, a function $\mathcal P$ and a level $t_0$ (Table~\ref{tab:cert}) for which (II$'$) and (I)
+outside $\sigma_0=\{\tau=t_0\}$ are verified by interval arithmetic, as described in Appendix~\ref{app:AE}; this
+proof is computer-assisted. By Lemma~\ref{lem:barrier} and Proposition~\ref{prop:G} the class $(12)$ contains no closed
+geodesic. A solution as stated projects to a closed geodesic in its class \cite{M05}, so there is none. If a loop in
+the class had length at most $c_{12}$, then, as the loops $u_{12}=\Lambda$ have length tending to $c_{12}$, either the
+infimum $L^*$ of the lengths would be below $c_{12}$, and the proof of Theorem~\ref{thm:exist}, which uses only
+$L^*<c_{12}$, would give a closed geodesic of length $L^*$ in the class; or the loop would have the least length
+$c_{12}$, and would itself be a closed geodesic. Both are excluded.
+\end{proof}
+
+The role of Theorem~\ref{thm:conv5} is the two triples with $m_1\ne m_2$; the three triples $(1,1,m)$ are proved again
+by Theorem~\ref{thm:family}, with a different checker and different barriers, and are kept as an independent
+cross-check. The certificates, the checker and its reference run are described in Appendix~\ref{app:AE}
+(Table~\ref{tab:cert}).
+
+\subsection{The family \texorpdfstring{$(1,1,m)$}{(1,1,m)} and the threshold}\label{sec:family}
+
+For masses $(1,1,m)$ the waist condition at the end $12$, $m_3^2(m_1+m_2)^3<m_1^2m_2^2M$, reads $8m^2-m-2<0$, i.e.\
+$m<m^*=(1+\sqrt{65})/16\approx0.56639$. At the ends $13$ and $23$ the condition reads $(1+m)^3<m^2(2+m)$, which never
+holds, as $(1+m)^3-m^2(2+m)=1+3m+m^2>0$; so $\kappa_2<0$ there for every $m>0$, and for $m>m^*$ no end has a waist and
+the standing hypothesis of this section holds. At $m=m^*$, $\kappa_2=0$ at the end $12$; this mass is treated
+separately, in Theorem~\ref{thm:threshold}.
+
+\begin{theorem}[part (ii) computer-assisted]\label{thm:family}
+Let the masses be $(1,1,m)$, and $m^*=(1+\sqrt{65})/16$.
+\begin{itemize}
+\item[(i)] If $m<m^*$, the two-letter class $(12)$ is realised by a closed geodesic of $g$, i.e.\ by a collision-free
+solution with $E=0$, $L=0$ and constant $I$, periodic up to a rotation; its syzygy sequence is exactly
+$\dots1212\dots$.
+\item[(ii)] For every $m\in[0.567,3]$ the class $(12)$ contains no closed geodesic of $g$. Hence no collision-free
+solution with $E=0$, $L=0$ and constant $I$, periodic up to a rotation, has its shape curve in the class $(12)$, and
+every loop in the class $(12)$ is longer than the cuff $c_{12}$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(i) For $m<m^*$ the end $12$ has a waist, so Theorem~\ref{thm:exist} applies; this part is not computer-assisted.
+
+(ii) Let $m\in[0.567,3]$. Then $m\ge0.567>m^*$, so $\kappa_2<0$ at all three ends and no end has a waist. The supplement gives a manifest of finitely many
+closed mass intervals with decimal end points, which chain exactly, in rational arithmetic, from $0.567$ to $3$,
+and for each interval a barrier $\tau_i=-\log|\zeta|+|\zeta|^2\mathcal P_i$ with $\mathcal P_i$ a polynomial, a level
+$t_i$, a rectangle $Q_i$ in the chart about $C_{12}$ and a margin $\kappa_i>0$ (Table~\ref{tab:family}). On each
+interval the checker of stage F (Appendix~\ref{app:F}) verifies by interval arithmetic, with the mass as an
+interval parameter, conditions (a) and (b) of Lemma~\ref{lem:barrier} for $(Q_i,\mathcal P_i,t_i)$, together with
+$-T\ge\kappa_i\sqrt{2F}\,|\nabla\tau_i|^3$, and (I) outside $\sigma_0=\{\tau_i=t_i\}$; this part of the proof is
+computer-assisted. Each inequality is certified on pieces (a box and a mass interval), and for every fixed $m$ in the
+interval the pieces whose mass interval contains $m$ cover $Q_i$, and each chart square of (I). So at every fixed
+$m$ the hypotheses (II$'$) and (I) hold as in the proof of Theorem~\ref{thm:conv5}, and Lemma~\ref{lem:barrier},
+\ThmB{} and Proposition~\ref{prop:G} show that the class $(12)$ contains no closed geodesic. The remaining
+statements follow as in the proof of Theorem~\ref{thm:conv5}.
+\end{proof}
+
+Theorem~\ref{thm:family}(ii) contains the triples $(1,1,0.57)$, $(1,1,0.6)$ and $(1,1,2)$ of
+Theorem~\ref{thm:conv5}; there it is proved again by the checker of stage F, with the mass as an interval parameter
+($m=2$ lies in the interval $[1.96156,2.06156]$, with the barrier $\tau_5$ of Table~\ref{tab:family}, not the barrier
+of Table~\ref{tab:cert}), and the two checkers share the interval core and the formula for $T$.
+
+\paragraph{The degenerate centre.} For every barrier of the form $\tau=-\log|\zeta|+|\zeta|^2\mathcal P$,
+$T(0)=2R^2\kappa_2$ whatever $\mathcal P$, and for masses $(1,1,m)$ this tends to $0$ as $m\to m^*$; so a certificate
+that asks for $T<0$ with a margin on every box, the box containing $\zeta=0$ included, as those of
+Theorem~\ref{thm:family} do, cannot reach $m^*$ (Appendix~\ref{app:expansion}). Lemma~\ref{lem:barrier0} never uses $T$
+at the centre, and there the following test replaces the margin.
+
+\begin{lemma}[centre test]\label{lem:centre}
+Let $Q$, $\mathcal P$ and $\tau$ be as in Lemma~\ref{lem:barrier}, and let $B_0\subset Q$ be a convex set with $0$ in its
+interior. Suppose that $T(0)\le0$, $\nabla_\zeta T(0)=0$, and that $\mathrm{Hess}_\zeta T(\zeta)$ is negative definite
+for every $\zeta\in B_0$. Then $T<0$ on $B_0\setminus\{0\}$.
+\end{lemma}
+
+Proof in Appendix~\ref{app:proofs}.
+
+
+\begin{lemma}[the centre for masses $(1,1,m)$]\label{lem:centre11}
+Let the masses be $(1,1,m)$ and $\mathcal P$ as in Lemma~\ref{lem:barrier}.
+\begin{itemize}
+\item[(i)] Whatever $\mathcal P$, $T(0,m)\,(m+2)=-(8m^2-m-2)$ for every $m>0$. Hence $T(0,m)\le0$ if and only if
+$m\ge m^*$, with equality only at $m=m^*$.
+\item[(ii)] If $\mathcal P$ is even in $\xi$ and in $\eta$, then $\nabla_\zeta T(0,m)=0$ for every $m>0$.
+\end{itemize}
+\end{lemma}
+
+Proof in Appendix~\ref{app:proofs}.
+
+
+\begin{theorem}[the threshold; computer-assisted in part]\label{thm:threshold}
+Let the masses be $(1,1,m)$, and $m^*=(1+\sqrt{65})/16$.
+\begin{itemize}
+\item[(i)] For every $m\in[m^*,0.567]$, $m=m^*$ included, the class $(12)$ contains no closed geodesic of $g$. Hence no
+collision-free solution with $E=0$, $L=0$ and constant $I$, periodic up to a rotation, has its shape curve in the
+class $(12)$, and every loop in the class $(12)$ is longer than the cuff $c_{12}$, which is the infimum of their lengths
+and is not attained.
+\item[(ii)] For $0<m\le3$, the two-letter class $(12)$ is realised by a closed geodesic of $g$ if and only if
+$m<m^*$.
+\end{itemize}
+Part (i), and with it the case $m^*\le m\le3$ of part (ii), is computer-assisted; the case $m<m^*$ of part (ii)
+is not.
+\end{theorem}
+
+\begin{proof}
+(i) Let $m\in[m^*,0.567]$. At the ends $13$ and $23$, $\kappa_2<0$; at the end $12$, $\kappa_2\le0$, with equality only
+at $m=m^*$, which is not a waist (Corollary~\ref{cor:waist}). So no end has a waist; at $m=m^*$ the standing hypothesis
+of this section fails at the end $12$ only, and Lemma~\ref{lem:barrier0}, \ThmB{} and
+Proposition~\ref{prop:G} do not use it there. The supplement gives one barrier $\tau=-\log|\zeta|+|\zeta|^2\mathcal P$, with
+$\mathcal P$ a polynomial of degree $6$ even in $\xi$ and in $\eta$, a level $t_0$, the rectangle $Q=[-1.6,1.6]\times[-2,2]$
+and the centre box $B_0=[-0.05,0.05]\times[-0.0625,0.0625]$ (up to the rounding of the grid), the union of four root
+cells of the cover of $Q$ (Table~\ref{tab:family}). The checker of stage G (Appendix~\ref{app:G}) verifies by
+interval arithmetic, with the mass as an interval parameter on $[0.56639,0.567]\ni m^*$: $\tau<t_0$ on $\partial Q$,
+and $C_{13}$, $C_{23}$ outside $Q$; $\tau_u>0$ and $\mathrm{Hess}_\zeta T$ negative definite on $B_0$; $T<0$ and
+$\tau_u>0$ on every piece of a cover of $Q\setminus B_0$ that is not discarded by $\tau<t_0$; and (I) outside
+$\sigma_0=\{\tau=t_0\}$. It also checks that $m_1=m_2$ and that every monomial of $\mathcal P$ is even in $\xi$ and in
+$\eta$. This part of the proof is computer-assisted. No curvature margin is asked: the level sets are certified to
+have $k_g>0$ only.
+
+Fix $m$. By Lemma~\ref{lem:centre11}, $T(0,m)\le0$, as $m\ge m^*$, and $\nabla T(0,m)=0$; so Lemma~\ref{lem:centre}
+gives $T<0$ on $B_0\setminus\{0\}$. Let $p\ne0$ with $\tau(p)\ge t_0$; by (a), $p$ lies in the interior of $Q$. The closed
+pieces that contain $p$, namely $B_0$ or pieces of the cover whose mass interval contains $m$, are not discarded, as
+$\tau(p)\ge t_0$, and their union is a neighbourhood of $p$ in $Q$, the finitely many other pieces being at a positive
+distance from $p$. With $0$ removed it is still a neighbourhood of $p$, and on it $T<0$ and $\tau_u>0$. This is
+(b$'$). By Lemma~\ref{lem:barrier0}, $\sigma_0$ is a loop as in the conditions above, with $k_g>0$, and (II) holds;
+with (I), Proposition~\ref{prop:G}, which rests on \ThmB, shows that the class $(12)$ contains no closed
+geodesic. The statement on solutions follows as in the proof of Theorem~\ref{thm:conv5}. For the lengths: the loops
+$u_{12}=\Lambda$ have length tending to $c_{12}$ (Lemma~\ref{lem:E}), so the infimum $L^*$ is at most $c_{12}$. If
+$L^*<c_{12}$, the proof of Theorem~\ref{thm:exist}, which uses only $L^*<c_{12}$ and not the sign of $\kappa_2$, gives a
+closed geodesic in the class; a loop of length $c_{12}=L^*$ would be a shortest loop of the class, hence a closed
+geodesic. Both are excluded, so $L^*=c_{12}$ and it is not attained.
+
+The certificate's mass interval contains the masses of $[0.56639,m^*)$, on which the checks of stage G also pass.
+Nothing is claimed for them: there $T(0,m)>0$ by Lemma~\ref{lem:centre11}, so $T>0$ next to $C_{12}$, (b$'$) fails, and
+Lemma~\ref{lem:barrier0} does not apply. The class is realised there (Theorem~\ref{thm:exist}).
+
+(ii) For $m<m^*$ the class is realised by Theorem~\ref{thm:family}(i), which is not computer-assisted. For
+$m^*\le m\le0.567$ it is not, by part (i), and for $0.567\le m\le3$ it is not, by Theorem~\ref{thm:family}(ii).
+\end{proof}
+
+Below $m^*$ only existence is claimed (Theorem~\ref{thm:exist}); neither the uniqueness of the closed geodesics of the
+class nor their position is proved. On the band no uniform curvature bound is claimed: near $C_{12}$ the level sets
+have $k_g>0$ and no more. The theorem is about the masses $(1,1,m)$; for unequal masses $m_1\ne m_2$ on the boundary of
+the waist region nothing is proved.
+
+\begin{proof}[Proof of \ThmA]
+The equivalence is Theorem~\ref{thm:threshold}(ii), and for $m<m^*$ the syzygy sequence is that of
+Theorem~\ref{thm:family}(i). For $m\ge m^*$ every loop in the class $(12)$ is longer than the cuff, by
+Theorem~\ref{thm:threshold}(i) on $[m^*,0.567]$ and by Theorem~\ref{thm:family}(ii) on $[0.567,3]$; the cuff is the
+infimum of their lengths, as the loops $u_{12}=\Lambda$ have length tending to $c_{12}$ (Lemma~\ref{lem:E}), and it is
+not attained. For masses $(1,1,m)$, $\mu_{12}=1/2$ and $R^2=1$, so $c_{12}=2\pi$.
+\end{proof}
+
+\subsection{What remains open}\label{sec:open}
+
+Theorem~\ref{thm:conv5} is proved at the five listed triples, and
+Theorems~\ref{thm:family}(ii) and~\ref{thm:threshold} on the masses $(1,1,m)$, $m^*\le m\le3$, only.
+\begin{itemize}
+\item \emph{Unequal masses on the boundary of the waist region.} For $m_1\ne m_2$ the potential $V$ has a term linear in
+$\zeta$ at $C_{12}$, so $\nabla T(0)\ne0$ for a $\mathcal P$ even in $\xi$, and Lemma~\ref{lem:centre11}(ii) is not
+available. On the threshold curve $T(0)=0$, so any $\nabla T(0)\ne0$ makes $T>0$ on part of every neighbourhood of $0$:
+the linear part of $\mathcal P$ would have to cancel $\nabla T(0)$ exactly, as an algebraic function of the masses, and the
+second-order coefficient then acquires a term quadratic in it and is no longer $-64A_4$.
+\item \emph{The masses $(1,1,m)$ with $m>3$}, which no certificate covers.
+\item \emph{General mass triples.} Whether ``no waist at the end $12$'' implies that the class $(12)$ contains no closed
+geodesic for all masses is open; by \ThmB{} and Proposition~\ref{prop:G} it would follow from (I) and (II) for
+a suitable loop $\sigma_0$.
+\end{itemize}
+
+\section{Numerical picture}\label{sec:orbits}
+
+\subsection{The orbits}\label{sec:orbitsub}
 
 We computed the orbits by a one-parameter reversible search: a syzygy with body $1$ between bodies $2$ and $3$, all
 velocities perpendicular to the line, constrained by $P=0$, $L=0$, $E=0$, with the position of body $1$ on the segment
 as the parameter; a root of the along-line shape velocity at the next syzygy (body $2$ in the middle) closes the orbit
 by reversibility after twice that time. Table~\ref{tab:orbits} lists the orbits found; for $m=0.57$, $0.58$, $0.59$,
 $0.60$, $0.65$, $0.75$ (masses $(1,1,m)$) and for $(1,0.5,0.45)$, $(1,0.2,0.19)$ and the controls $(1,0.3,0.5)$,
-$(0.5,0.3,1)$ (no waist at the end $12$; both have one at the end $13$ of their two heaviest bodies, as
-Proposition~\ref{prop:one} requires) no root exists, consistent with Corollary~\ref{cor:waist} and
+$(0.5,0.3,1)$ (no waist at the end $12$; by Corollary~\ref{cor:waist} both have one at the end $13$ of their two
+heaviest bodies, the only end where Proposition~\ref{prop:one} permits one) no root exists, consistent with Corollary~\ref{cor:waist} and
 Proposition~\ref{prop:one}; all nineteen cases are rerun in the supplement. The search sees only orbits with this
 reversing symmetry; orbits without it are the
-subject of Section~\ref{sec:converse}. The class $(12)$ is primitive, so each orbit runs once around $C_{12}$ and its
-syzygy word per period is $12$. Times are for $I=1$; the action is scale invariant.
+subject of Section~\ref{sec:converse}. For each computed orbit the syzygy word per period is $12$, checked
+numerically (supplement); for every closed geodesic in the class $(12)$ it is $12$ by \ThmB, and for the
+minimiser of Theorem~\ref{thm:exist} also by Lemma~\ref{lem:nostutter}. The
+computed orbits are not proved to be the minimisers. Times are for $I=1$; the action is scale invariant.
 
 \begin{table}[h]
 \centering
@@ -286,42 +947,16 @@ linearised return map of the geodesic flow on the shape sphere, i.e.\ of the red
 orbit has in addition the trivial multipliers of the symmetries, the integrals and the dilation. The trace
 (Table~\ref{tab:orbits}) exceeds $2$ for all nine orbits, so they are hyperbolic as closed geodesics of $g$, with multiplier
 $\lambda=(\mathrm{tr}+\sqrt{\mathrm{tr}^2-4})/2$ from $53.5$ at $m=0.40$ down to $1.30$ at $m=0.56$, tending to $1$ as
-$m\to m^*$. This is the behaviour of a non-degenerate closed geodesic of index $0$ on an orientable surface
-\cite{Kli78}, although $K$ is positive on part of every orbit (its maximum on the orbit is $0.003$ at $m=0.56$ and
-$0.92$ at $(1,0.2,0.15)$). The rotation per period is the geometric phase of the shape curve \cite{Mon96}: half the
+$m\to m^*$. The traces are computed in double precision and are not certified, so the hyperbolicity is numerical.
+This is the behaviour of a non-degenerate closed geodesic of index $0$ on an orientable surface \cite{Kli78}, which
+is what one expects of a minimiser; the computed orbits are not proved to be minimisers. $K$ is positive on part
+of every orbit (its maximum on the orbit is $0.003$ at $m=0.56$ and $0.92$ at $(1,0.2,0.15)$), so the hyperbolicity
+does not follow from the sign of the curvature. The rotation per period is the geometric phase of the shape curve \cite{Mon96}: half the
 solid angle it encloses on the unit shape sphere, which the supplement checks against the rotation to $0.05^\circ$.
 
-\paragraph{Birth from the cylinder.} For masses $(1,1,m)$ the numerical threshold lies in $(0.56,0.57)$, containing
-$m^*=0.56639$. The round loops have length $\ell(\rho)=c_{12}\bigl[1-A_2\rho^2+A_4\rho^4+O(\rho^6)\bigr]$, the odd orders
-averaging out, with $A_2=(1-v)/8=\mu_{12}m_1m_2\,\kappa_2/2$, $v=V_0/(\mu_{12}m_1m_2)$, and
-\[
-  A_4=\frac{(1-v)(1+3v)}{384}+\frac{m_3^3(m_1+m_2)^3}{32M^2m_1^2m_2^2}.
-\]
-Indeed $\ell=c_{12}\cos(\rho/2)\langle\sqrt{1+\varepsilon}\rangle_\chi$ (Corollary~\ref{cor:waist}), the mean of $V$
-over the circle is $V_0+\tfrac{\rho^2}{4}\Delta_SV(C_{12})+O(\rho^4)$, and since $r_{13}^2$ and $r_{23}^2$ are affine
-in $w$ one finds $\Delta_SV(C_{12})=V_0+m_3\mu_3^2$; expanding to order $\rho^4$ gives the formula. On the threshold curve $v=1$, so
-\[
-  A_4=\frac{m_3^3(m_1+m_2)^3}{32M^2m_1^2m_2^2}>0
-\]
-for all masses: the second coefficient is positive along the whole boundary of the waist region. For masses $(1,1,m)$,
-$A_4(m^*)=m^{*3}/(4(2+m^*)^2)=0.0068967$. Minimising over $\rho$, the shortest round loop has
-\begin{align*}
-  c_{12}-\min_\rho\ell&=\frac{c_{12}A_2^2}{4A_4}\bigl(1+o(1)\bigr)=C\,(m^*-m)^2\bigl(1+o(1)\bigr),\\
-  C&=\frac{c_{12}A_2'(m^*)^2}{4A_4(m^*)}=\frac{\pi(4+m^*)^2}{32\,m^{*5}}=35.1205,
-\end{align*}
-at $\rho^2\approx A_2/(2A_4)\approx28.5\,(m^*-m)$. The minimiser of Theorem~\ref{thm:exist} has length
-$L^*\le\min_\rho\ell$, so $2\pi-L^*\ge C\,(m^*-m)^2(1+o(1))$; that the computed symmetric orbits are the minimisers we
-have not proved, but their actions satisfy $S<\min_\rho\ell$ at all nine masses (by $10^{-6}$ at $m=0.56$, supplement).
-Numerically the ratios $(2\pi-S)/(m^*-m)^2$ from Table~\ref{tab:orbits} are $28.00$,
-$29.48$, $30.36$, $31.37$, $32.57$, $34.01$ for $m=0.50$, $0.52$ to $0.56$, and those of the shortest round loops are
-$31.9$, $33.4$, $34.2$, $34.7$, $34.9$ at $m^*-m=0.02$, $0.01$, $0.005$, $0.0025$, $0.00125$: both rise towards $C$
-(Figure~\ref{fig:birth}). As $m\to m^*$ the orbit shrinks into the end (Figure~\ref{fig:shape}), with the period and the
-binary separation tending to zero. The sign $A_4>0$ is what makes the shortest round loop leave the cuff continuously
-at $m^*$; the search finds no orbit of the class above $m^*$ (no fold).
-
 \paragraph{The motion.} At $L=0$ the binary axis and the line from the binary's centre of mass to body $3$ turn in
-opposite senses (Figure~\ref{fig:plane}): over one period by $+344.5^\circ$ and $-15.5^\circ$ at $m=0.56$, and by
-$+146.0^\circ$ and $-214.0^\circ$ at $m=0.40$. The reason is the angular momentum: a circular binary of the $1/r^2$
+opposite senses in the computed orbits (Figure~\ref{fig:plane}): over one period by $+344.5^\circ$ and $-15.5^\circ$ at $m=0.56$, and by
+$+146.0^\circ$ and $-214.0^\circ$ at $m=0.40$. A heuristic reason is the angular momentum: a circular binary of the $1/r^2$
 problem with zero energy has angular momentum exactly $\sqrt{2\mu_{12}m_1m_2}=R$, whatever its size, so at $L=0$ the
 outer motion carries $-R$, and near the threshold the line to body $3$ turns back by about $R$ times the period
 ($14.8^\circ$ predicted, $15.5^\circ$ observed at $m=0.56$). Near the threshold the motion is hierarchical: a tight binary spins about
@@ -329,7 +964,8 @@ once per period while the third body swings slightly back (binary separation $0.
 binary's centre $1.48$ at $m=0.56$). Away from it the two distances are comparable ($1.05$ to $1.13$ against $1.05$ to
 $1.16$ at $m=0.40$). The cylinder end corresponds to the circular binary motions of the $1/r^2$ two-body problem, which
 have zero energy at every radius; the third body's potential $V_0$ competes with the factor $\cos(\rho/2)$ by which the
-sphere $I=1$ shrinks the loops, and the waist appears when $V_0<\mu_{12}m_1m_2$. In terms of angular momentum: a pair
+sphere $I=1$ shrinks the loops, and the waist appears when $V_0<\mu_{12}m_1m_2$. Heuristically, in terms of angular
+momentum (this reading is not used in any proof): a pair
 with reduced mass $\mu$ in the potential $k/r^2$ at zero energy reaches collision unless its angular momentum is at
 least $\sqrt{2\mu k}$.
 The binary on the cylinder sits exactly at its critical value $R$, and the outer pair, body $3$ against the coincident
@@ -362,7 +998,7 @@ horizontal axis is the equator (collinear shapes). As $m\to m^*$ the orbit contr
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.9cm}, width=0.36\textwidth, axis equal image,
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.9cm}, width=0.33\textwidth, axis equal image,
   tick label style={font=\scriptsize}, title style={font=\small}]
 \nextgroupplot[title={$(1,1,0.40)$}]
 \addplot[black, line width=1.6pt, opacity=0.45] table[x=x1, y=y1] {fig/plane_040.dat};
@@ -384,6 +1020,64 @@ configuration returns rotated by the angle of Table~\ref{tab:orbits}.}
 \label{fig:plane}
 \end{figure}
 
+\subsection{Birth from the cylinder}\label{sec:birth}
+
+For masses $(1,1,m)$ the numerical threshold lies in $(0.56,0.57)$, containing $m^*=0.56639$. The gap between the cuff
+and the least length in the class has a proved lower bound near the threshold.
+
+\begin{proposition}[birth from the cylinder]\label{prop:birth}
+The round loops $\rho=\mathrm{const}$ about $C_{12}$ have length $\ell(\rho)=c_{12}\bigl[1-A_2\rho^2+A_4\rho^4+O(\rho^6)\bigr]$,
+with $A_2=(1-v)/8=\mu_{12}m_1m_2\,\kappa_2/2$, $v=V_0/(\mu_{12}m_1m_2)$, and
+\[
+  A_4=\frac{(1-v)(1+3v)}{384}+\frac{m_3^3(m_1+m_2)^3}{32M^2m_1^2m_2^2}.
+\]
+On the threshold curve $v=1$, $A_4=m_3^3(m_1+m_2)^3/(32M^2m_1^2m_2^2)>0$. For masses $(1,1,m)$ and $m\to m^*$ from
+below, the least length $L^*$ of the loops in the class $(12)$ satisfies
+\[
+  2\pi-L^*\ge C\,(m^*-m)^2\bigl(1+o(1)\bigr),\qquad C=\frac{\pi(4+m^*)^2}{32\,m^{*5}}=35.1208.
+\]
+\end{proposition}
+
+\begin{proof}
+The odd orders of $\ell$ average out. Indeed $\ell=c_{12}\cos(\rho/2)\langle\sqrt{1+\varepsilon}\rangle_\chi$
+(Corollary~\ref{cor:waist}), the mean of $V$
+over the circle is $V_0+\tfrac{\rho^2}{4}\Delta_SV(C_{12})+O(\rho^4)$, and since $r_{13}^2$ and $r_{23}^2$ are affine
+in $w$ one finds $\Delta_SV(C_{12})=V_0+m_3\mu_3^2$; expanding to order $\rho^4$ gives the formula. On the threshold
+curve $v=1$ only the second term of $A_4$ remains, so the second coefficient is positive along the whole boundary of
+the waist region. For masses $(1,1,m)$,
+$A_4(m^*)=m^{*3}/(4(2+m^*)^2)=0.0068967$. The remainder $O(\rho^6)$ is uniform in $m$ near $m^*$: the mean over a
+circle $|\zeta|=t$ of a function real-analytic in $\zeta$ is real-analytic in $t^2$, so $\ell/c_{12}$ is a
+real-analytic function of $(\tan^2(\rho/2),m)$ near $(0,m^*)$, and its Taylor remainder after the $\rho^4$ term is
+bounded by a constant times $\rho^6$ on a fixed neighbourhood. Minimising over small $\rho$, the shortest round loop has
+\begin{align*}
+  c_{12}-\min_\rho\ell&=\frac{c_{12}A_2^2}{4A_4}\bigl(1+o(1)\bigr)=C\,(m^*-m)^2\bigl(1+o(1)\bigr),\\
+  C&=\frac{c_{12}A_2'(m^*)^2}{4A_4(m^*)}=\frac{\pi(4+m^*)^2}{32\,m^{*5}}=35.1208,
+\end{align*}
+at $\rho^2\approx A_2/(2A_4)\approx28.5\,(m^*-m)$. The minimiser of Theorem~\ref{thm:exist} has length
+$L^*\le\min_\rho\ell$, so $2\pi-L^*\ge C\,(m^*-m)^2(1+o(1))$.
+\end{proof}
+
+That the computed symmetric orbits are the minimisers we
+have not proved, but their actions satisfy $S<\min_\rho\ell$ at all nine masses (by $10^{-6}$ at $m=0.56$, supplement).
+Numerically the ratios $(2\pi-S)/(m^*-m)^2$ from Table~\ref{tab:orbits} are $28.00$,
+$29.48$, $30.36$, $31.37$, $32.57$, $34.01$ for $m=0.50$, $0.52$ to $0.56$, and those of the shortest round loops are
+$31.9$, $33.4$, $34.2$, $34.7$, $34.9$ at $m^*-m=0.02$, $0.01$, $0.005$, $0.0025$, $0.00125$: both rise towards $C$
+(Figure~\ref{fig:birth}). As $m\to m^*$ the orbit shrinks into the end (Figure~\ref{fig:shape}), with the period and the
+binary separation tending to zero. The sign $A_4>0$ is what makes the shortest round loop leave the cuff continuously
+at $m^*$; the search finds no orbit of the class above $m^*$ (no fold).
+
+\subsection{The whole mass triangle}\label{sec:triangle}
+
+Beyond the triples of Section~\ref{sec:conv} we mapped the triangle numerically (Figure~\ref{fig:birth}, right). At $741$ mass triples on a grid ($m_i=k_i/40$), we minimised the $g$-length over loops around
+$C_{12}$, star-shaped in the chart about $C_{12}$ with the logarithm of the radius a trigonometric polynomial of degree
+$12$, from three starting circles, with the other two collisions kept outside. By Theorem~\ref{thm:exist} a loop
+shorter than the cuff already gives a closed geodesic. Such a loop is found at exactly the $198$ triples with a waist at
+the end $12$, where the minimisation stops on the orbit; at the other $543$ every minimisation slides into the end with
+length above the cuff, and no local minimum away from the end appears. The search sees minimisers and local minima
+only, not closed geodesics of saddle type; the map comes from the research script \texttt{tools/words\_T0.py}
+and has no independent checker.
+
+
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
@@ -400,9 +1094,11 @@ configuration returns rotated by the angle of Table~\ref{tab:orbits}.}
 \begin{tikzpicture}
 \begin{axis}[width=0.46\textwidth, axis equal image, hide axis, xmin=-0.05, xmax=1.05, ymin=-0.08, ymax=0.92]
 \addplot[black] table {fig/triangle.dat};
-\addplot[fill=red!30, draw=red] table {fig/waist_12.dat};
-\addplot[fill=red!30, draw=red] table {fig/waist_13.dat};
-\addplot[fill=red!30, draw=red] table {fig/waist_23.dat};
+\addplot[fill=red!15, draw=red] table {fig/waist_12.dat};
+\addplot[fill=red!15, draw=red] table {fig/waist_13.dat};
+\addplot[fill=red!15, draw=red] table {fig/waist_23.dat};
+\addplot[only marks, mark=*, mark size=0.7pt, red] table {fig/T0_yes.dat};
+\addplot[only marks, mark=*, mark size=0.5pt, gray] table {fig/T0_no.dat};
 \addplot[blue, dashed] table {fig/slice.dat};
 \addplot[only marks, mark=*, mark size=1.3pt, blue] table {fig/mstar.dat};
 \node[font=\scriptsize, anchor=north] at (axis cs:0,0) {$m_1$};
@@ -411,16 +1107,559 @@ configuration returns rotated by the angle of Table~\ref{tab:orbits}.}
 \end{axis}
 \end{tikzpicture}
 \caption{Left: the birth of the orbit from the cylinder, masses $(1,1,m)$: the ratio $(2\pi-S)/(m^*-m)^2$ for the
-orbits of Table~\ref{tab:orbits} and for the shortest round loops about $C_{12}$, rising towards the constant $C$. Right: the mass triangle
-($m_1+m_2+m_3=1$); shaded, the masses for which the end of the two bodies on the nearby edge has a waist
-(Corollary~\ref{cor:waist}); the regions are disjoint (Proposition~\ref{prop:one}). Dashed, the masses $(1,1,m)$; dot,
-$m=m^*$.}
-\label{fig:birth}
+orbits of Table~\ref{tab:orbits} and for the shortest round loops about $C_{12}$, rising towards the constant $C$ of
+Proposition~\ref{prop:birth}. Right: the mass triangle ($m_1+m_2+m_3=1$). Shaded, the masses for which the end of the
+two bodies on the nearby edge has a waist (Corollary~\ref{cor:waist}); the three regions are disjoint
+(Proposition~\ref{prop:one}). Dots, the numerical map of the class $(12)$ of Section~\ref{sec:triangle}: red, a loop
+shorter than the cuff $c_{12}$ was found (the class is realised); grey, every length minimisation slid into the end.
+Dashed, the masses $(1,1,m)$; blue dot, $m=m^*$.}
+\label{fig:birth}\label{fig:map}
 \end{figure}
 
-\section{The converse}
+\section*{Author's role and use of AI tools}
 
-\subsection{Equal masses}
+The author is a software engineer with an MSc in automation and control, not a specialist in celestial mechanics. The
+work was done in 2026 with Claude Code (Anthropic), a coding agent, running the models Claude Opus 5.5 and Claude
+Fable 5.2; below, ``the agent'' means this tool. The division of the work was as follows.
+\begin{itemize}
+\item \emph{Question and strategy.} The problem was proposed by the agent. The choice to pursue it, and the setting,
+Montgomery's Jacobi-Maupertuis metric on the shape sphere \cite{M05}, were the author's.
+\item \emph{Mathematical arguments and text.} The proofs were developed jointly: the author supplied the rough
+concepts, and their implementation as detailed proofs, as well as the drafting of the text, was delegated to the agent.
+The method for the masses $m^*\le m\le0.567$ (Lemma~\ref{lem:barrier0}, the centre test of Lemmas~\ref{lem:centre}
+and~\ref{lem:centre11}, the expansion of Remark~\ref{rem:expansion} and the band barrier $\taub$) was worked out in a
+separate session of the agent, which started from the obstruction at $C_{12}$ stated in an earlier version of this
+paper. The author has reviewed the statements and the proofs; the quotations and the attributions were checked against the primary sources.
+\item \emph{Programs and verification.} The code was generated by the agent under the author's direction. The checkers
+of the supplement were written separately and share no code with the programs that fitted the barriers
+(Appendix~\ref{app:cap}). The checker of the five triples was assembled from the checkers used during the research and
+was tested against them; the checker of the family $(1,1,m)$ was assembled in the same way from the checker of the
+family used during the research and was tested against it; the checker of the band $m^*\le m\le0.567$ was made from
+that of the family by adding the centre test, and its new code was tested against sympy and against a separate interval
+implementation written in the session that worked out the method. The Arb cross-check was written separately again and
+imports no checker code. The negative controls, the mutation tests, the test of the derivatives in the mass for the
+family and the containment tests for the band are part of the supplement.
+\item \emph{Review.} No human specialist has yet read the complete proof. Before posting, the paper was reviewed by
+separate sessions of the agent acting as adversarial referees. \ThmB{} was also re-derived in a separate session, with
+its own symbolic computation and numerics; the checker of the family used during the research was reviewed
+adversarially in another, with mutation and high-precision sampling tests; and the checker of the band,
+Lemma~\ref{lem:barrier0} and the centre test were reviewed adversarially in a further session, with an independent
+symbolic derivation of $T(0,m)$, further mutations and high-precision sampling.
+\end{itemize}
+The result can be judged independently of the way it was found. The mathematical part (Sections~\ref{sec:ends},
+\ref{sec:exist} and~\ref{sec:nostutter}, the lower bound of the birth law in Proposition~\ref{prop:birth}, the lemmas
+and propositions of Section~\ref{sec:conv}, Lemmas~\ref{lem:barrier}, \ref{lem:barrier0}, \ref{lem:centre}
+and~\ref{lem:centre11} among them, with their proofs in Appendix~\ref{app:proofs}, and Appendix~\ref{app:equal}) is written as a proof in the usual sense, to be read
+and checked with no reference to these tools. Theorem~\ref{thm:conv5} is computer-assisted: its hypotheses (I) and
+(II$'$) are verified by interval arithmetic at the five listed triples, with the certificates and the checker supplied,
+and the convex loop $\sigma_0$ is part of the certificate. Part (ii) of Theorem~\ref{thm:family} is computer-assisted in
+the same way, with the mass as an interval parameter: (I) and (II$'$) are verified on every mass interval of a manifest
+that covers $[0.567,3]$, by the separate checker of the family (Appendix~\ref{app:F}), whose derivatives in the mass are
+tested by a separate test; part (i) of Theorem~\ref{thm:family} is not computer-assisted. Part (i) of
+Theorem~\ref{thm:threshold} is computer-assisted in the same way: (I), (II$'$) away from a centre box $B_0$ and the
+hypotheses of Lemma~\ref{lem:centre} on $B_0$ are verified by the separate checker of the band (Appendix~\ref{app:G})
+on a mass interval that contains $m^*$, and the claim is restricted to $[m^*,0.567]$ by the exact identity of
+Lemma~\ref{lem:centre11}(i); part (ii) combines it with Theorem~\ref{thm:family}. The computed orbits and their
+hyperbolicity, the approach of the computed actions to the birth rate, and the map of the mass triangle are numerical,
+as stated where they appear. The numerical searches, the symbolic and interval computations and the verification
+scripts were carried out with the agent. All results are reproducible from the scripts and certificates supplied; the
+checkers share no code with the code that produced the results (for the certificates, the fitting code), so that they
+do not share its assumptions. No AI tool is an author; the author is responsible for the whole content of the paper,
+including every part produced with the help of these tools.
+
+\begin{thebibliography}{99}
+\bibitem{ACS12} A.~Albouy, H.~E.~Cabral, A.~A.~Santos, Some problems on the classical $n$-body problem,
+\emph{Celest. Mech. Dyn. Astr.} 113 (2012) 369-375, arXiv:1305.3191.
+\bibitem{BH99} M.~R.~Bridson, A.~Haefliger, \emph{Metric Spaces of Non-positive Curvature}, Springer, 1999.
+\bibitem{CGHLM24} R.~Calleja, C.~Garc\'ia-Azpeitia, O.~H\'enot, J.-P.~Lessard, J.~D.~Mireles James, From the Lagrange
+triangle to the figure eight choreography: proof of Marchal's conjecture, \emph{Trans. Amer. Math. Soc.} (2026),
+doi:10.1090/tran/9779, arXiv:2406.17564.
+\bibitem{ChM00} A.~Chenciner, R.~Montgomery, A remarkable periodic solution of the three-body problem in the case of
+equal masses, \emph{Ann. of Math.} 152 (2000) 881-901.
+\bibitem{DPS17} V.~Dmitra\v{s}inovi\'c, L.~V.~Petrovi\'c, M.~\v{S}uvakov, Periodic three-body orbits with vanishing
+angular momentum in the Jacobi-Poincar\'e strong potential, \emph{J. Phys. A} 50 (2017) 435102, arXiv:1710.03687.
+\bibitem{DM16} H.~R.~Dullin, R.~Montgomery, Syzygies in the two center problem, \emph{Nonlinearity} 29 (2016) 1212-1237,
+arXiv:1509.05220.
+\bibitem{Gor75} W.~B.~Gordon, Conservative dynamical systems involving strong forces, \emph{Trans. Amer. Math. Soc.}
+204 (1975) 113-135.
+\bibitem{Gor77} W.~B.~Gordon, A minimizing property of Keplerian orbits, \emph{Amer. J. Math.} 99 (1977) 961-971.
+\bibitem{KLM08} S.~R.~Kaplan, M.~Levi, R.~Montgomery, Making the moon reverse its orbit, or, stuttering in the planar
+three-body problem, \emph{Discrete Contin. Dyn. Syst. Ser. B} 10 (2008) 569-595, doi:10.3934/dcdsb.2008.10.569;
+preprint version \url{https://people.ucsc.edu/~rmont/papers/S10.pdf}.
+\bibitem{Kli78} W.~Klingenberg, \emph{Lectures on Closed Geodesics}, Springer, 1978.
+\bibitem{KS16} G.~S.~Krishnaswami, H.~Senapati, Curvature and geodesic instabilities in a geometrical approach to the
+planar three-body problem, \emph{J. Math. Phys.} 57 (2016) 102901, arXiv:1606.05091.
+\bibitem{LJL18} X.~Li, Y.~Jing, S.~Liao, Over a thousand new periodic orbits of a planar three-body system with unequal
+masses, \emph{Publ. Astron. Soc. Japan} 70 (2018) 64, doi:10.1093/pasj/psy057, arXiv:1709.04775.
+\bibitem{MM15} R.~Moeckel, R.~Montgomery, Realizing all reduced syzygy sequences in the planar three-body problem,
+\emph{Nonlinearity} 28 (2015) 1919-1935; arXiv:1412.2263 (``Realizing all free homotopy classes for the Newtonian
+three-body problem'').
+\bibitem{Mon96} R.~Montgomery, The geometric phase of the three-body problem, \emph{Nonlinearity} 9 (1996) 1341-1360,
+arXiv:dg-ga/9510005.
+\bibitem{Mon98} R.~Montgomery, The $N$-body problem, the braid group, and action-minimizing periodic solutions,
+\emph{Nonlinearity} 11 (1998) 363-376.
+\bibitem{M05} R.~Montgomery, Fitting hyperbolic pants to a three-body problem, \emph{Ergodic Theory Dynam. Systems} 25
+(2005) 921-947, arXiv:math/0405014.
+\bibitem{Moo93} C.~Moore, Braids in classical dynamics, \emph{Phys. Rev. Lett.} 70 (1993) 3675-3679.
+\end{thebibliography}
+
+
+\appendix
+
+\section{Computer-assisted proofs}\label{app:cap}\label{sec:verify}
+
+\subsection{Overview}\label{app:overview}
+
+The computer-assisted parts of the proofs are Theorem~\ref{thm:conv5} (five mass triples), part (ii) of
+Theorem~\ref{thm:family} (the masses $(1,1,m)$, $0.567\le m\le3$) and part (i) of Theorem~\ref{thm:threshold} (the band
+$m^*\le m\le0.567$). By the lemmas of Section~\ref{sec:conv} each reduces to finitely many strict inequalities on
+explicit functions over compact sets: (II$'$) for a barrier, or its variant with a degenerate centre, and (I) outside
+its level set $\sigma_0$. The supplement, \href{https://doi.org/10.5281/zenodo.24115325}{doi:10.5281/zenodo.24115325}
+(the concept DOI of the record, which resolves to its latest version), contains in its directory \texttt{waist-cert}
+the certificates and three checkers, one for each theorem: stages A to E for Theorem~\ref{thm:conv5}
+(Appendix~\ref{app:AE}), stage F for Theorem~\ref{thm:family}(ii) (Appendix~\ref{app:F}) and stage G for
+Theorem~\ref{thm:threshold}(i) (Appendix~\ref{app:G}). Each checker is one file that uses numpy only, reads the
+certificates as untrusted data and recomputes every decision, so that a wrong certificate can make a box fail but not
+pass; none shares code with the programs that fitted the barriers. Each is run by a single command and ends with a
+line that says PASS or FAIL. A sample of the boxes accepted at every stage was re-checked by an independent
+implementation in Arb (Appendix~\ref{app:arb}); Table~\ref{tab:trust} lists what the checkers trust
+(Appendix~\ref{app:trust}); the directory \texttt{verify} holds the numerical checkers of Section~\ref{sec:orbits}
+(Appendix~\ref{app:num}).
+
+\paragraph{Certificates and arithmetic.} The function $\tau$ is constructed in floating point (by least squares and sequential
+linear programming, maximising the least curvature of the level sets), and the checker reads it as data: the masses,
+$Q$, $t_0$ and the coefficients of $\mathcal P$, taken as exact binary rationals. At $(1,1,m)$, $\mathcal P$ is a polynomial even in $\xi$
+and in $\eta$, at $(1,0.5,0.45)$ a polynomial even in $\eta$; at $(1,0.2,0.19)$, where the end $23$ is very curved and
+close to the region where $K\ge0$, $\mathcal P$ is a polynomial in $\xi$, $\eta$ and $1/|\zeta-\zeta_{23}|^2$, with a pole at a
+point $\zeta_{23}$ at $C_{23}$ to double precision, outside $Q$. All arithmetic is outward-rounded IEEE arithmetic
+built from $+,-,\times,/$ and $\sqrt{}$ (correctly rounded, then widened by one ulp), with an interval logarithm built
+from them (exact binary exponent, $\operatorname{atanh}$ series with a rigorous tail bound), the masses and all derived
+constants being intervals. For (II$'$) the rectangle is covered by boxes, refined adaptively. The boxes of a ring along
+$\partial Q$ must all have $\tau<t_0$; the other collisions and the pole of $\mathcal P$ are certified to lie outside $Q$. A box
+is discarded when $\tau<t_0$ on it; every other box, including the box containing $\zeta=0$, where $T$ is regular, must
+have $T<0$, $\tau_u>0$ and $-T\ge\kappa\,\sqrt{2F}\,|\nabla\tau|^3$, which certifies the curvature bound
+$k_g\ge\kappa|\zeta|^2$ for the level sets. (Stage G, for Theorem~\ref{thm:threshold}, asks for $\kappa=0$, i.e.\
+$k_g>0$ only, and treats the box containing $\zeta=0$ by Lemma~\ref{lem:centre} instead.) $\tau$ and $T$ are enclosed by mean-value forms, with the derivatives of $\mathcal P$
+up to order $3$ (exact differentiation, interval coefficients) and second-order interval jets of $V$. For (I), in the
+chart of each collision $C_{ij}$, let $F=|\zeta|^2U(1+|\zeta|^2)^{-2}
+=m_im_j/(2a_{ij}(1+|\zeta|^2))+V|\zeta|^2(1+|\zeta|^2)^{-2}$, which is rational, positive and smooth at $\zeta=0$, $V$
+now the potential of the other two pairs. Then $g=(2F/|\zeta|^2)\,|d\zeta|^2$, and as $\log|\zeta|^2$ is harmonic,
+$K=-|\zeta|^2W/(4F^3)$ with $W=F\Delta F-|\nabla F|^2$; so $K<0$ if and only if $W>0$. We enclose $W$ over boxes covering the
+Voronoi cell of each collision (the points no farther from it than from the other two) with second-order interval
+jets, and set a box aside only when it lies outside the cell, or when its image in the chart of $C_{12}$, computed in
+intervals, lies in $Q$ and has $\tau>t_0$, so that it lies in $\overline D$. Every remaining box must have $W>0$. In
+particular $\sigma_0$ is not a polygon: its smoothness, convexity and position are part of the certificate, and nothing
+is set aside in (I) without one. The leaves of the cover of $Q$ are written out and re-read, and a separate stage checks
+in integer arithmetic that they partition $Q$ exactly. The covers of the chart squares in (I) and in the check of
+\ThmB{} start from root grids indexed by integers, with shared endpoints, and their leaves are checked in the
+same way to partition each square exactly.
+
+\paragraph{Mutation tests.} Thirty-eight mutation tests, each changing one item of a certificate, one leaf of a cover
+or one line of a checker ($11$ for stages A to E, $10$ for stage F and $17$ for stage G), are all rejected, by the
+checker or, for the five that change only derivative or jet code without changing a verdict, by the containment tests
+of Appendices~\ref{app:F} and~\ref{app:G}; their tables, with the stage that rejects each, are in the \texttt{README.md}
+of \texttt{waist-cert}.
+
+\subsection{Stages A to E: \texorpdfstring{Theorem~\ref{thm:conv5}}{Theorem 12}}\label{app:AE}
+
+The \texttt{waist-cert} directory contains the computer-assisted part of the proof of Theorem~\ref{thm:conv5}:
+\begin{itemize}
+\item the checker \texttt{verify/waist\_check.py}, one file that uses numpy only and shares no code with the fitting
+code that constructed the barriers; it reads the certificates as untrusted data and recomputes every decision, so a
+wrong certificate can make a box fail but not pass;
+\item the certificates: for each triple a barrier file (the masses, $Q$, $t_0$, the margin $\kappa$, the monomials and
+coefficients of $\mathcal P$, and at $(1,0.2,0.19)$ its pole) and a stutter file (the three equator arcs and the
+collision each avoids), with the sha256 of every file in a header \texttt{HEADER.json};
+\item the coverage stage, which re-reads the leaves of the adaptive cover of $Q$ written by the (II$'$) stage and
+checks in integer arithmetic that they partition $Q$ exactly; the covers of the chart squares in the (I) and
+\ThmB{} stages are built on integer-indexed root grids with shared endpoints and checked in the same way;
+\item the reflection argument for the second hemisphere: each $r_{ij}^2$ is an affine function $a_{ij}+b_{ij}\cdot w$
+of the point $w$ of the unit shape sphere with no $w_3$ term. This holds by construction: $q_i-q_j$ is a real
+combination $\alpha z_1+\beta z_2$, so $r_{ij}^2=\alpha^2|z_1|^2+\beta^2|z_2|^2+2\alpha\beta\,\mathrm{Re}(z_1\bar z_2)$
+has no $\mathrm{Im}(z_1\bar z_2)$ term. The checker recomputes these forms in exact rationals from the decimal masses
+and the Jacobi vectors of Section~\ref{sec:setting}, finds the $w_3$-coefficient zero, and checks that the intervals
+$a_{ij}$, $b_{ij}$ used by its charts contain the exact values. So $w_3\mapsto-w_3$ is an isometry of $g$ fixing the
+equator and exchanging the hemispheres; the lower hemisphere is also checked directly;
+\item the sympy derivations of \eqref{eq:T} (the Hessian from the Christoffel symbols against the conformal formula,
+and $T$ against direct differentiation of $\tau$ at random rational $\mathcal P$ and $V$), of the identities of
+\ThmB{} and the closed form of $N$, and of the formulas the checker uses for them, together with
+cross-checks of the checker's interval $T$ against exact-rational sympy values and of its box enclosures against
+sampled point values.
+\end{itemize}
+
+From the \texttt{waist-cert} directory, with numpy 2.4.6, the single command
+\[
+  \texttt{python verify/waist\_check.py certificates run}
+\]
+runs five stages:
+\begin{itemize}
+\item[A] inputs: the sha256 of every certificate against the header; the masses are the doubles nearest to the decimals
+of Theorem~\ref{thm:conv5}, and their one-ulp intervals contain them; in exact rationals, no end has a waist; the
+other collisions lie on the real axis on opposite sides of $C_{12}$, and every equator arc is shorter than $\pi$;
+\item[B] (II$'$), condition (b): on every box of the adaptive cover of $Q$ not discarded by $\tau<t_0$, $T<0$,
+$\tau_u>0$ and $-T\ge\kappa\sqrt{2F}|\nabla\tau|^3$;
+\item[C] (I): $W>0$, that is $K<0$, on every box of the Voronoi cell of each collision, in its own chart, that is
+neither outside the cell nor certified to lie in $\overline D$; the leaves partition the chart square exactly
+(integer check);
+\item[D] coverage and position: the leaves of B partition $Q$ exactly and are all proved or discarded; the boxes of
+the ring along $\partial Q$ have $\tau<t_0$, condition (a); the poles of $\mathcal P$ and the collisions $C_{13}$,
+$C_{23}$ lie outside $Q$;
+\item[E] \ThmB: for the three equator arcs, $N>0$ on both halves of the Voronoi cell of each collision,
+so the circles through the endpoints of each arc are $g$-convex towards it, the leaves partitioning each half-square
+exactly (integer check); this confirms \ThmB, whose proof is analytic. The stage also recomputes the
+$r_{ij}^2$ in exact rationals (no $w_3$ term, chart coefficients enclosed).
+\end{itemize}
+
+The reference run, \texttt{logs/check\_all\_output.txt}, was made on one process, with
+Python 3.11.4 and numpy 2.4.6 on Windows x64, and ends with CHECK ALL PASS; the sha256 of the checker is
+\texttt{c4267fa0479ba831\allowbreak 26c903d03a4b29ed\allowbreak 84d9a517f42b8a8f\allowbreak 67ac908e56ade9fc}.
+Table~\ref{tab:cert} gives the certified bounds.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllrlllr}
+\toprule
+masses & $Q$ & $\mathcal P$ & (II$'$) boxes & $k_g/|\zeta|^2\ge$ & $T\le$ & $\tau_u\ge$ & (I) boxes \\
+\midrule
+$(1,1,0.57)$ & $[-2,2]^2$ & 10 terms & $504{,}260$ & $0.0020$ & $-0.00028$ & $0.3054$ & $22{,}844$ \\
+$(1,1,0.6)$ & $[-2,2]^2$ & 10 terms & $268{,}652$ & $0.0030$ & $-0.00020$ & $0.2900$ & $24{,}080$ \\
+$(1,1,2)$ & $[-1.3,1.3]^2$ & 10 terms & $1{,}440{,}344$ & $0.0100$ & $-0.0012$ & $0.2988$ & $833{,}604$ \\
+$(1,0.5,0.45)$ & $[-1.4,1.4]^2$ & 16 terms & $12{,}130$ & $0.050$ & $-0.064$ & $0.9999$ & $593{,}130$ \\
+$(1,0.2,0.19)$ & $[-1.12,1.95]\times[-1.85,1.85]$ & 38 terms & $874{,}204$ & $0.100$ & $-0.014$ & $0.7217$ & $1{,}227{,}270$ \\
+\bottomrule
+\end{tabular}
+\caption{The certificates of Theorem~\ref{thm:conv5}. $Q$ in the chart about $C_{12}$; $\mathcal P$: a polynomial of
+degree $6$ (the first four rows) or, at $(1,0.2,0.19)$, $25$ monomials of degree at most $8$ and $13$ terms
+$\xi^i\eta^{j}|\zeta-\zeta_{23}|^{-2k}$, $k=1,2$. Boxes proved for (II$'$) and for (I); the bounds are
+interval-certified on all proved boxes of (II$'$), and $\tau_u$ is rounded down to four decimals. The curvature bound is the acceptance threshold $\kappa$ asked of
+the checker, not the true minimum, which is $0.0113$, $0.0173$, $0.0273$, $0.23$ and $0.387$ in floating point.}
+\label{tab:cert}
+\end{table}
+
+\paragraph{Controls.} During the work the source checkers from which the packaged checker was assembled failed, as
+they must, on functions that do not satisfy (II$'$): at $(1,1,2)$ the round circles ($\mathcal P=0$, $\sigma_0$ the
+circle $|\zeta|=1.12$); with a waist, at $(1,1,0.5)$, the round circles; at $(1,0.2,0.19)$ a polynomial $\mathcal P$
+of degree $8$, the round circle $|\zeta|=1.1$, and the certified $\mathcal P$ with its pole terms removed. The round
+circles at $(1,1,2)$ are also among the negative controls of the Arb cross-check, which rejects them
+(Appendix~\ref{app:arb}). The smallest margins are at $(1,1,0.57)$, where $T(0)=2R^2\kappa_2$ is small; as $m\to m^*$
+all of them vanish with $\kappa_2$; Theorem~\ref{thm:threshold} does not need a margin at $C_{12}$. Earlier numerical
+versions of the converse at the same five triples, with (II) checked by chains of convex loops from a curve-shortening
+flow and the absence of stutters by the Fermi normals of the equator arcs, agree with these results; they are not used.
+
+\subsection{Stage F: \texorpdfstring{Theorem~\ref{thm:family}(ii)}{Theorem 13(ii)}}\label{app:F}
+
+\paragraph{The certificate of the family.} As for Theorem~\ref{thm:conv5}, the barriers are fitted in floating point at
+fixed masses and are read by the checker as untrusted data. Finitely many barriers $\tau_i$ are used, each certified on
+its mass intervals; the list, with the intervals, the levels, the rectangles and the margins, is in the supplement's
+manifest, and Table~\ref{tab:family} summarises it. The mass $m$ enters as an interval: the masses $m_1=m_2=1$ are
+exact, and all derived constants, the pair coefficients, the potential $V$ of the pairs $13$ and $23$, the positions of
+$C_{13}$ and $C_{23}$ and the cells of (I), are enclosed for all $m$ in a mass interval at once. For $m_1=m_2=1$ the
+chart about $C_{12}$ and the constant $R^2$ do not depend on $m$, so $T$ depends on $m$ only through $V$ and its first
+derivatives, and the checker encloses $T$ by the mean-value form
+\[
+  T(\zeta,m)\in T(\zeta,m_c)+\partial_mT(\zeta,M_0)\,(M_0-m_c),\qquad m,m_c\in M_0,
+\]
+with $\partial_mT$ enclosed over the whole box and the whole mass interval $M_0$, intersected with the direct
+enclosure. Every piece carries its own mass interval: a piece that fails over its mass interval but passes at its
+middle mass is split in mass, any other failing piece in space. In (I), when $m_1=m_2$ and $\mathcal P_i$ is even in
+$\xi$, the chart of $C_{23}$ is not checked: the reflection $\xi\mapsto-\xi$ (the exchange of the bodies $1$ and $2$
+composed with a mirror image) is then an isometry of $g$ that fixes $\overline D$ and exchanges the cells of $C_{13}$
+and $C_{23}$, so $K<0$ on the cell of $C_{13}$ outside $D$ gives $K<0$ on the cell of $C_{23}$ outside $D$. The checker
+uses this only when both conditions hold, evaluating them from the data, and checks the chart of $C_{23}$ otherwise.
+
+\paragraph{The checker of stage F.} The computer-assisted part of the proof of Theorem~\ref{thm:family}(ii) is a
+separate checker, \texttt{verify/waist\_family\_check.py}, documented in the section ``Stage F'' of the
+\texttt{README.md} of \texttt{waist-cert}, with its own certificate folder \texttt{certificates/family}: the six barrier
+files and one manifest of $43$ mass intervals, with the full sha256 of each in its own \texttt{HEADER.json}. It does
+not import \texttt{waist\_check.py}, which is unchanged, so stages A to E are not affected. Its interval core, its jets
+and its formula for $T$ are byte-identical to those of \texttt{waist\_check.py}. The single command
+\[
+  \texttt{python verify/waist\_family\_check.py certificates/family}
+\]
+runs three stages and ends with CHECK F PASS:
+\begin{itemize}
+\item[F0] inputs: the checker prints the hashes of its own file; every file of the header must match its sha256, and the
+manifest must name only files of the header and be well formed (decimal-string mass end points, a decimal margin, a
+rectangle with $0$ in its interior). Fields of an entry other than the barrier, the masses, the margin, the rectangle
+and the split of (I) are reported and ignored;
+\item[F1] chaining: in exact rationals from the decimal strings, the closed mass intervals of the manifest chain from
+$0.567$ to $3$: sorted, each starts exactly where the previous one ends. A gap of any size and any overlap fail;
+\item[F2] every entry is recomputed from scratch, with no ledger: no record and nothing computed earlier is read. For
+each entry, with $m$ in a float interval that contains the exact decimal one, (II$'$) is checked as described in
+Appendix~\ref{app:overview}: the ring along $\partial Q_i$ has $\tau_i<t_i$, $C_{13}$ and $C_{23}$ lie outside $Q_i$
+for every $m$ of the interval, and the adaptive search over $Q_i$ times the mass interval accepts or discards every
+piece, stopping on a certified counterexample. Then (I) is checked in the charts of $C_{12}$ and $C_{13}$, and of
+$C_{23}$ unless the symmetry applies, each box carrying a mass interval. After each (II$'$) search and each chart of
+(I) comes the exact partition check. Every piece carries an integer cell (space depth, two space indices, mass depth,
+mass index), and every accepted or discarded leaf is kept. The cells must tile the integer domain exactly, which is
+checked by rebuilding the tree from the top (a node is a leaf, or splits into four in space, or into two in mass;
+anything else is a gap or an overlap); each leaf's float box and mass interval must be the float image of its cell,
+recomputed from the root grid with the same midpoints; and, redundantly, the exact rational volumes must add up to
+the volume of the domain. The root grids share their end points and the mass pieces are checked to increase strictly,
+so a tiling of the cells is a tiling of the rectangle times the mass interval, and for every fixed $m$ the pieces whose
+mass interval contains $m$ cover the rectangle.
+\end{itemize}
+
+\paragraph{The derivatives in $m$.} With $M_{12}=m_1+m_2$, $\mu_{12}=m_1m_2/M_{12}$, $\mu_3=mM_{12}/M$,
+$A=\mu_3^{-1/2}$, $B_1=m_2/(M_{12}\sqrt{\mu_{12}})$ and $B_2=-m_1/(M_{12}\sqrt{\mu_{12}})$, the checker writes, in the
+coordinates $w$ of Section~\ref{sec:setting}, $r_{i3}^2=D_i=a_{i3}+b_{i3}\cdot w$ with $a_{i3}=(A^2+B_i^2)/2$ and
+$b_{i3}=((B_i^2-A^2)/2,\,AB_i)$, $i=1,2$, so that $V=\sum_i c_i/D_i$ with $c_i=m_im$. It uses
+\[
+\begin{gathered}
+  \frac{d\mu_3}{dm}=\Bigl(\frac{M_{12}}{M}\Bigr)^2,\quad \frac{d(A^2)}{dm}=-\frac{1}{\mu_3^2}\frac{d\mu_3}{dm},\quad
+  \frac{dA}{dm}=-\frac{A^3}{2}\frac{d\mu_3}{dm},\quad \frac{dB_i}{dm}=0,\\
+  \frac{da_{i3}}{dm}=\frac12\frac{d(A^2)}{dm},\quad
+  \frac{db_{i3}}{dm}=\Bigl(-\frac12\frac{d(A^2)}{dm},\,B_i\frac{dA}{dm}\Bigr),\quad
+  \partial_m\frac{c_i}{D_i}=\frac{\partial_mc_i}{D_i}-\frac{c_i\,\partial_mD_i}{D_i^2}.
+\end{gathered}
+\]
+They follow by differentiating the stated forms of $a_{i3}$ and $b_{i3}$ in $m$, with $dB_i/dm=0$. These formulas and their code are tested by the derivative-containment test below, which is therefore part of the
+check of Theorem~\ref{thm:family} and is re-run with every change of the checker; a run of stage F alone does not test
+this code, since $T<0$ holds with margin.
+
+\paragraph{The derivative-containment test.} The test is the script \texttt{family\_deriv\_containment.py} in the
+folder \texttt{derive} of the supplement. It builds the pair coefficients, $V$ and $T$ in sympy from the same mass formulas ($m_1=m_2=1$ as integers, $\mathcal P_i$ from the
+barrier files as exact rationals), differentiates them symbolically in $m$ and evaluates them at $40$ digits. It checks
+that the $m$-derivatives of the pair coefficients lie in the checker's enclosures at $207$ masses in $[0.3,3]$, as
+points and as intervals of width $10^{-3}$; that $\partial_mV$ and its first derivatives in $\xi$ and $\eta$ lie in
+theirs at random points of $400$ random boxes and mass pieces; and that $\partial_mT$ lies in the checker's enclosure
+of $\partial_mT$, and $T$ in the final enclosure that (II$'$) tests, for each barrier of the manifest, on boxes of the
+checker's own sizes. A NaN enclosure is counted apart, as no claim: the checker can never accept a box on it.
+Against the checker of stage F, on the final certificates with all six barriers, $0$ of $41{,}424$ values lie outside
+(DERIVATIVE CONTAINMENT PASS): $6{,}624$ derivatives of the pair coefficients, $6{,}000$ values of
+$\partial_mV$ and its first derivatives on $[0.567,3]$, and $4{,}800$ samples of $\partial_mT$ and of $T$ for each of
+the six barriers.
+
+
+\paragraph{The reference result of stage F.} From the \texttt{waist-cert} directory the command
+\[
+  \texttt{python verify/waist\_family\_check.py certificates/family},
+\]
+which needs nothing outside that directory, runs the checker of stage F over all $43$ intervals of the manifest, six
+barriers on $[0.567,3]$, and ends with CHECK F PASS for every $m$ in $[0.567,3]$; with the option
+\texttt{-{}-entries} it recomputes only the listed intervals, so the work can be split over several processes. The
+command
+\[
+  \texttt{python derive/family\_deriv\_containment.py}
+\]
+runs the derivative-containment test on the same certificates and ends with DERIVATIVE CONTAINMENT PASS. For the
+reference result all $43$ intervals were checked by the frozen checker of stage F (md5
+\texttt{dbb11cd7d01b4dfdfcf0eca0dab3832d}) in parallel processes, each interval recomputed from scratch; the logs are
+\texttt{waist-cert/interim/logs/shard1.txt} to \texttt{shard9.txt} and
+\texttt{waist-cert/logs/stitch/new\_shard1\_20261225-123315.txt} in the supplement. The processes ran with Python 3.11.4 and
+numpy 2.4.6 on Windows x64. The combined verdict is produced by a script,
+\texttt{python tools/family\_stitch.py certificates/family}, that reads the checker's own logs, rechecks hashes and
+chaining and reruns the derivative-containment test; it is the last line of
+\texttt{waist-cert/logs/family\_stitch\_output.txt}:
+\begin{quote}\raggedright
+STITCH F PASS: for every m3 in [0.567, 3.0] and masses (1, 1, m3), (a)-(c) of the family proposition with the tau,
+rectangle and kappa = kreq of an entry containing m3; F0 and F1 run now; F2 of all 43 entries by the checker md5
+dbb11cd7d01b4dfdfcf0eca0dab3832d (43 from earlier checker logs, 0 recomputed now); derivative containment PASS
+\end{quote}
+Table~\ref{tab:family} gives the counts and bounds of these logs. The sha256 of the checker of stage F is
+\texttt{0ae91d2e1f6b93ac\allowbreak cf8675cb390e7c43\allowbreak aedaa279e4647de6\allowbreak c94b304e991f46ce}.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llrllllrr}
+\toprule
+barrier & masses $m$ & intervals & $Q$ & $k_g/|\zeta|^2\ge$ & $T\le$ & $\tau_u\ge$ & (II$'$) & (I) \\
+\midrule
+$\tau_1$ & $[0.567,0.6]$ & $5$ & $1.6\times2$ & $5\cdot10^{-4}$, $10^{-3}$ & $-7.56\cdot10^{-5}$ & $0.3062$ & $2.78$\,M & $0.75$\,M \\
+$\tau_2$ & $[0.6,1.22]$ & $13$ & $1.6\times2^\dagger$ & $10^{-3}$ & $-6.14\cdot10^{-5}$ & $0.2906$ & $9.77$\,M & $9.81$\,M \\
+$\tau_3$ & $[1.22,1.22156]$ & $2$ & $1.25\times1.3$ & $10^{-3}$ & $-1.25\cdot10^{-4}$ & $0.2959$ & $1.59$\,M & $4.02$\,M \\
+$\tau_4$ & $[1.22156,1.27156]$ & $3$ & $1.25\times1.5$ & $10^{-2}$ & $-1.38$ & $0.9999$ & $0.09$\,M & $6.55$\,M \\
+$\tau_5$ & $[1.27156,2.2]$ & $11$ & $1.25\times2$ & $3\cdot10^{-3}$ & $-0.0849$ & $0.9999$ & $1.06$\,M & $15.01$\,M \\
+$\tau_6$ & $[2.2,3]$ & $9$ & $1.25\times2$ & $3\cdot10^{-3}$ & $-5.17\cdot10^{-4}$ & $0.2517$ & $3.52$\,M & $16.22$\,M \\
+\midrule
+all & $[0.567,3]$ & $43$ & & $5\cdot10^{-4}$ & $-6.14\cdot10^{-5}$ & $0.2517$ & $18.81$\,M & $52.36$\,M \\
+\midrule
+band (G) & $[m^*,0.567]^\ddagger$ & $1$ & $1.6\times2$ & $>0$ only & $-9.98\cdot10^{-7\,\S}$ & $1.0012$ & $0.021$\,M & $0.30$\,M \\
+\bottomrule
+\end{tabular}
+\caption{The certificates of Theorem~\ref{thm:family}(ii), from the manifest of the supplement (stage F), and of
+Theorem~\ref{thm:threshold}(i) (stage G). Masses $(1,1,m)$; each interval is checked with $m$ as an interval
+parameter. $Q=[-a,a]\times[-b,b]$ in the chart about $C_{12}$, given as $a\times b$; ${}^\dagger$for $\tau_2$ the
+rectangle is $[-1.6,1.6]\times[-2,2]$ up to $m=1.07$ and $[-1.5,1.5]\times[-2,2]$ from there on. The six barriers are polynomials of degree $6$, even in $\xi$ and
+in $\eta$ ($10$ terms); they are the files A057, A060, B2, C1, C3 and C4 of the supplement. $\tau_3$ is the barrier of
+$(1,1,2)$ in Table~\ref{tab:cert}, and $m=2$ lies in the interval $[1.96156,2.06156]$ of $\tau_5$. The bounds are interval-certified on all proved pieces of (II$'$), the
+extreme over the intervals of the row, rounded outward. The curvature bound is the acceptance threshold $\kappa_i$:
+$5\cdot10^{-4}$ on $[0.567,0.568]$ and $10^{-3}$ on the other intervals of $\tau_1$. The weakest bound on $T$ is on
+$[0.6,0.65]$ ($T\le-6.1476\cdot10^{-5}$), the weakest on $\tau_u$ on the intervals of $\tau_6$. (II$'$), (I): the
+proved pieces of (II$'$) and the boxes of (I), in millions, $18{,}810{,}444$ and $52{,}358{,}560$ in all; the chart of
+$C_{23}$ is skipped by symmetry. Last row: the certificate of Theorem~\ref{thm:threshold}(i), stage G, with $\kappa=0$ (no curvature margin is
+asked, $k_g>0$ only) and the band barrier $\taub$ (file B1 of the supplement), a polynomial of degree $6$ even in $\xi$ and $\eta$ ($10$ terms) with
+$p_{20}-p_{02}=-0.442$. ${}^\ddagger$The certificate's mass interval is $[0.56639,0.567]$; the claim is $[m^*,0.567]$
+only. ${}^\S$On the proved pieces of (II$'$) outside the centre box $B_0=[-0.05,0.05]\times[-0.0625,0.0625]$; the column
+(II$'$) counts these $21{,}480$ proved pieces (with the $4{,}696$ discarded pieces and the $4$ root cells of $B_0$ they
+are the $26{,}180$ leaves of the cover of $Q$); this value is a loose enclosure on one box near $\sigma_0$, not a thin true
+margin. On $B_0$ ($1{,}024$ pieces, no mass split) $T_{\xi\xi}\le-0.667$, $T_{\eta\eta}\le-0.754$,
+$\det\mathrm{Hess}_\zeta T\ge0.492$ and $\tau_u\ge1.000$, with no margin for $T$ itself. (I): $300{,}834$ boxes.}
+\label{tab:family}
+\end{table}
+
+\subsection{Stage G: \texorpdfstring{Theorem~\ref{thm:threshold}(i)}{Theorem 16(i)}}\label{app:G}
+
+\paragraph{The checker of stage G.} The computer-assisted part of the proof of
+Theorem~\ref{thm:threshold}(i) is a third checker, \texttt{verify/waist\_band\_check.py}, with its own certificate
+folder \texttt{certificates/band} (the band barrier $\taub$, a manifest and a header with their full sha256), documented
+in the section ``Stage G'' of the \texttt{README.md}. It was made by copying the checker of stage F and adding the
+centre test; \texttt{waist\_family\_check.py} is unchanged, and a source comparison by parsing both files finds $55$
+definitions byte-identical to stage F, the interval core, $T$, the mass derivatives, (I) and the partition code among
+them. The single command
+\[
+  \texttt{python verify/waist\_band\_check.py certificates/band}
+\]
+runs six stages and ends with CHECK G PASS:
+\begin{itemize}
+\item[G0] inputs: the checker prints the hashes of its own file and of every proof function; every file must match the
+header, and the manifest gives the masses, the mass interval $[0.56639,0.567]$ as decimal strings, $\kappa=0$, the
+rectangle, the claimed range and $B_0$ as an index range of root cells of the (II$'$) grid;
+\item[G1] the identity of Lemma~\ref{lem:centre11}(i) as a polynomial identity over $\mathbb Q$, in exact rational
+arithmetic, with $T(0,m)$ computed by a re-implementation of \eqref{eq:T} at $\zeta=0$ that is separate from the
+interval code, and the signs $q(0.56639)<0<q(0.567)$; the claim is restricted to $[m^*,0.567]$, and the manifest must
+claim exactly that range;
+\item[G2] the hypotheses of Lemma~\ref{lem:centre11}(ii) on the data: $m_1=m_2$ as exact rationals, every exponent of
+$\mathcal P$ even, and the enclosures of the pairs $13$ and $23$ symmetric bit for bit;
+\item[G3] the Hessian test of Lemma~\ref{lem:centre} on $B_0$ times the float enclosure of the mass interval:
+$T_{\xi\xi}<0$, $T_{\eta\eta}<0$, $T_{\xi\xi}T_{\eta\eta}-T_{\xi\eta}^2>0$ and $\tau_u>0$ on every piece, from second-order
+jets of $T$ (the unchanged formula for $T$ on jets built from the derivatives of $\mathcal P$ up to order $4$ and
+third-order interval Taylor jets of $V$), with a certified-counterexample stop and the exact partition check. The
+search itself is not trusted: a re-read pass takes the recorded leaves, re-builds $B_0$ from the manifest,
+re-evaluates the Hessian test on every leaf with its own box and its own whole mass interval, requires the
+re-evaluated enclosures to equal bit for bit those on which the search accepted the leaf, and checks that the leaves
+tile $B_0$ times the mass interval. G3 also checks that the interval enclosure of $T$ at the point $\zeta=0$, at both
+float ends of the mass interval, contains the exact value of G1;
+\item[G4] (II$'$) as in stage F, with the four root cells of $B_0$ set aside as leaves of their own, the partition
+check accepting the discarded, proved and set-aside leaves, and a check that the set-aside cells are the cells of G3;
+$\kappa=0$, so the acceptance is $T<0$ and $\tau_u>0$;
+\item[G5] (I) as in stage F, over the whole mass interval.
+\end{itemize}
+\emph{The masses below $m^*$.} The mass interval of the certificate is $[0.56639,0.567]$, as a float interval must
+contain the irrational $m^*$, and G3 to G5 pass on the whole of it. This proves nothing for $m\in[0.56639,m^*)$, where
+$T(0,m)>0$ and (b$'$) fails, and where the class is realised. The only guard there is G1, which is exact: it requires
+$q>0$ at the upper end, restricts the claim to $[m^*,0.567]$ and rejects any manifest that claims more. The log prints
+``NO CLAIM for m3 in [0.56639, m*)'', and the last line names $[m^*,0.567]$; no margin or box count of the run is a
+statement about $[0.56639,m^*)$.
+
+The reference run, \texttt{logs/band\_check\_output.txt}, was made on one process, with Python 3.11.4 and numpy 2.4.6
+on Windows x64. Its re-read pass re-proves all $1{,}024$ leaves of G3, with enclosures equal bit for bit to the
+accepted ones, and the run ends with CHECK G PASS for every $m$ in $[m^*,0.567]$. The sha256 of the checker is
+\texttt{abd46bfa1c30540c\allowbreak 49c3532a4c481b9b\allowbreak 424dbd739a1f8f72\allowbreak 553ae46f8a1e01bc}.
+Table~\ref{tab:family} gives its bounds.
+
+\paragraph{The containment tests of stage G.} The centre code (the jets of $V$ to order $3$, the derivatives of
+$\mathcal P$ to order $4$, the second-order jets of $T$) is new, and, as for the $m$-derivatives of stage F, an error in
+it would not be seen by the run itself, since the Hessian is negative with margin. The script
+\texttt{band\_centre\_containment.py} in the folder \texttt{derive} checks that the derivatives of $V$ of order at most
+$3$, built in sympy from the mass formulas and evaluated at $40$ digits, the derivatives of $\mathcal P$ in exact
+rationals, and $T$, $T_{\xi\xi}$, $T_{\xi\eta}$, $T_{\eta\eta}$, $\det\mathrm{Hess}_\zeta T$ and $\tau_u$ by direct
+symbolic differentiation of \eqref{eq:T}, lie in the checker's enclosures at random points of random boxes and mass
+pieces, both on the box and on the degenerate box of the point itself; that the same quantities, at random points and
+masses of $120$ accepted leaves of G3, lie in the enclosures on which the search accepted those leaves; and that an
+independently written interval implementation (Taylor jets over mpmath intervals, from the operator form of \eqref{eq:T})
+gives box enclosures that meet the checker's and point values inside them, on leaves of the G3 cover and on the four
+root cells of $B_0$.
+Against the checker of the reference run, $0$ of $22{,}400$ values lie outside (CENTRE CONTAINMENT PASS).
+These are sampling tests of the code, not proofs. They test the jet code, in which an error that leaves the computed
+Hessian negative would not be seen by the run itself, since the true Hessian has margin; every mutant of this code in
+the supplement is rejected by them.
+
+
+\subsection{Cross-check in Arb}\label{app:arb}
+
+The three checkers rest on one home-made interval class: IEEE double precision widened by one ulp, an interval
+logarithm, and second- and third-order jets. To test it, the folder \texttt{arb} of \texttt{waist-cert} re-implements
+the accepted quantities in Arb ball arithmetic (python-flint 0.9.0, precision $106$ bits) and checks the same acceptance
+inequalities on boxes that the checkers accepted. The re-implementation imports no checker code and shares only the
+certificate data and the boxes with the checkers. It derives the $r_{ij}^2$ from the Jacobi vectors and the Hopf map
+of Section~\ref{sec:setting}, and the collision points and the charts from them; it computes every derivative with a
+generic truncated Taylor-series type over Arb, in place of the hand-written jets of the checkers; it writes $T$ from
+\eqref{eq:T} with the operators $E$ and $\Theta$ applied to series, $W$ for (I) from a second-order series of $F$, the
+quantity $N$ of \ThmB{} from its closed form with the weights $\lambda_k$, and the Hessian of the centre test from a
+second-order series of $T$. Self-tests at random points compare \eqref{eq:T} with the conformal Hessian computed from
+$U$ directly, $K$ with $-|\zeta|^2W/(4F^3)$, the closed form of $N$ with its definition from $\phi$, and $T(0,m)$ with
+Lemma~\ref{lem:centre11}(i); all agree to $10^{-27}$ or better.
+
+A sampler lists boxes that the checkers accept, with the checkers' enclosures on them: $120{,}639$ accepted boxes
+across stages B to G, chosen to include the hardest ones (the smallest margins, the boxes at $C_{12}$ and those
+straddling $\sigma_0$, the smallest $W$ near the Lagrange points, and all $1{,}024$ pieces of the centre box $B_0$)
+together with random ones; for stage F, $16$ of the $43$ intervals, on mass sub-intervals. Arb confirms the
+acceptance inequality on all $120{,}639$ boxes, with $0$ failures, bisecting a box where the ball over the whole box
+does not decide; the numpy enclosure and the Arb ball overlap on every box on which both are computed. Ten negative
+controls, corrupted barriers and the boxes of failing mutations, all fail in Arb. The cross-check is a sampled
+re-check and does not replace the full covers; the partition checks and the exact-rational facts do not use the
+interval class and are not redone. The command \texttt{python -u arb/arb\_crosscheck.py SBCEFGX} runs on one
+process and ends with ARB CROSSCHECK PASS; the sha256 of the script is
+\texttt{f13aacbd9b3527ab\allowbreak 58d345404ead5462\allowbreak 239dd2a3b5cbb7a8\allowbreak 98ac9731e22aabe7}.
+
+\subsection{What the checkers trust}\label{app:trust}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.40\textwidth}lp{0.45\textwidth}}
+\toprule
+trusted & stages & how it is checked \\
+\midrule
+outward rounding: each of $+,-,\times,/,\sqrt{}$ in IEEE double precision, widened by one ulp & all & sound under
+correctly rounded IEEE arithmetic in round-to-nearest mode; Arb cross-check (\ref{app:arb}) \\
+the interval logarithm (exact binary exponent, $\operatorname{atanh}$ series with a tail bound), for $-\log|\zeta|$ &
+B, D, F, G & built from the operations above; Arb cross-check \\
+the formula \eqref{eq:T} for $T$, and $W$ for (I) & B, C, F, G & derived by hand; sympy derivations and cross-checks
+of the checkers' enclosures (supplement); Arb self-tests \\
+the derivatives in $m$ (\ref{app:F}) & F, G & derivative-containment test \\
+the mean-value form in $m$ & F, G & on paper: for $m_1=m_2=1$, $T$ depends on $m$ only through $V$ (\ref{app:F}) \\
+the symmetry that skips the chart of $C_{23}$ & F, G & both conditions evaluated from the data and printed for each
+interval \\
+the jet arithmetic of the centre test & G & containment tests (\ref{app:G}) \\
+the search of G3 & G & not trusted: the re-read pass re-proves the centre test from the recorded leaves \\
+the bookkeeping of the adaptive covers & all & exact integer partition checks; shared end points of the root grids and
+shared float midpoints \\
+the binding of the claim & all & written in the checker (A to E), fixed by the chaining (F) and by G1 (G), and printed
+on the last line \\
+the mathematics & all & by hand: Lemmas~\ref{lem:F}, \ref{lem:barrier}, \ref{lem:barrier0}, \ref{lem:centre},
+\ref{lem:centre11}, Proposition~\ref{prop:G}, \ThmB{} and the proof of Theorem~\ref{thm:threshold} \\
+\bottomrule
+\end{tabular}
+\caption{What the checkers of Appendix~\ref{app:cap} trust, and how each item is checked.}
+\label{tab:trust}
+\end{table}
+
+\subsection{The numerical checkers}\label{app:num}
+
+The directory \texttt{verify} of the supplement contains checkers that share no code with the
+research tools, each ending with ALL PASS:
+\begin{itemize}
+\item the initial conditions of the nine orbits of Table~\ref{tab:orbits} to full double precision, re-integrated with
+a fixed-step Runge-Kutta scheme (two step sizes) to confirm the invariants, the shape closure, the action and the
+syzygy word;
+\item the reversible search of Section~\ref{sec:orbits} at nineteen mass triples, in a regularised time and at two
+step sizes, with
+every sign change of the shooting function refined to tell a root from a jump between branches: a root at the start
+parameter of each of the nine orbits of Table~\ref{tab:orbits}, and none at the ten other triples;
+\item a symbolic check that the curvature criterion is equivalent to the mass condition, gives $8m^2-m-2=0$ for masses
+$(1,1,m)$, and is the limit at the collision of the function of \cite[(7.13)]{M05} that ``governs the sign of the
+curvature''; a configuration-space
+computation of the loop lengths around $C_{12}$ on both sides of the threshold, which also confirms the size of
+$\kappa_2$ through Corollary~\ref{cor:waist}; exact rational expansions of $K$ at a collision;
+\item a numerical checker with its own curvature formula, charts and integrator that re-checks Lemma~\ref{lem:K} and
+the absence of a waist at every end at the five triples, and the earlier numerical forms of the converse (chains of
+convex loops, Fermi normals of the equator arcs), which agree with Theorem~\ref{thm:conv5} and are not used in its proof;
+\item two further checkers that recompute the traces and rotations of Table~\ref{tab:orbits} (the rotations also as
+half the enclosed solid angle) and the birth law: $A_4(m^*)$, $C$, the ratios quoted in Section~\ref{sec:birth}, and
+$S<\min_\rho\ell$ at all nine masses.
+\end{itemize}
+
+
+\section{Equal masses}\label{app:equal}
+
+For comparison we recover, in the present setting, the periodic case of Montgomery's equal-mass theorem.
 
 \begin{lemma}\label{lem:GB}
 If $\gamma$ is a simple closed geodesic in the class $(ij)$, the region $A$ between $\gamma$ and the end $ij$ has
@@ -436,252 +1675,232 @@ $u_{ij}=\Lambda$ has total geodesic curvature $O(e^{-2\Lambda})$ by Lemma~\ref{l
 $K\,dA=O(e^{-2u})\,du\,d\chi$ in the end.
 \end{proof}
 
-\begin{corollary}[{\cite[Thm.~3]{M05}}]
+\begin{corollary}[{cf.\ \cite[Thm.~3]{M05}, periodic case}]
 For equal masses no two-letter class is realised.
 \end{corollary}
 
 \begin{proof}
 Here $K\le0$, with equality only at the two Lagrange points \cite{M05}. Let $\gamma$ be a closed geodesic in the class
-$(ij)$, $\varphi$ the corresponding deck transformation of the universal cover $X$ of $(P,g)$, and
-$\hat P=X/\langle\varphi\rangle$ the annular cover. $X$ is complete, simply connected and has $K\le0$, so its geodesics
-are embedded lines and a lift $\tilde\gamma$ of $\gamma$ is an axis of $\varphi$ \cite[II.6]{BH99}. The preimage in $X$
+$(ij)^r$, where reversing the orientation we may take $r\ge1$, let $\varphi$ be the deck transformation of the
+universal cover $X$ of $(P,g)$ corresponding to the primitive class $(ij)$, and $\hat P=X/\langle\varphi\rangle$ the
+annular cover. $X$ is complete, simply connected and has $K\le0$, so its geodesics are embedded lines and a lift
+$\tilde\gamma$ of $\gamma$ is an axis of $\varphi^r$ \cite[II.6]{BH99}. Since $\varphi$ commutes with $\varphi^r$,
+$\varphi(\tilde\gamma)$ is also an axis of $\varphi^r$; two distinct axes of one isometry are parallel and bound a flat
+strip \cite[II.6.8, II.2.13]{BH99}, which cannot exist as $K<0$ off a discrete set. So
+$\varphi(\tilde\gamma)=\tilde\gamma$ and $\tilde\gamma$ is an axis of $\varphi$ (for $r=1$ there is nothing to prove).
+The preimage in $X$
 of its image $\hat\gamma\subset\hat P$ is $\bigcup_k\varphi^k\tilde\gamma=\tilde\gamma$, so $\hat\gamma$ is a simple
 closed geodesic in the core class of $\hat P$. The end $ij$ lifts isometrically to $\hat P$, its fundamental group being
-$\langle\varphi\rangle$; $\hat\gamma$ cuts $\hat P$ into two annuli, one running into this end, and the proof of
-Lemma~\ref{lem:GB} applies there word for word: $\int K\,dA=0$ over a region where $K\le0$, with $K<0$ off the discrete
-preimage of the Lagrange points, which is impossible.
+$\langle\varphi\rangle$; $\hat\gamma$ cuts $\hat P$ into two annuli, one running into this end. As in the proof of
+Lemma~\ref{lem:GB}, Gauss-Bonnet on its compact part $A_\Lambda$ cut off at $u_{ij}=\Lambda$ gives
+$\int_{A_\Lambda}K\,dA=O(e^{-2\Lambda})$. Since $K\le0$, these integrals do not increase with $\Lambda$, and they are
+negative, as $K<0$ off the discrete preimage of the Lagrange points; this is impossible.
 \end{proof}
 
-\subsection{Unequal masses without a waist}\label{sec:converse}
 
-Throughout this subsection no end has a waist: $\kappa_2<0$ at all three collisions, so by Lemma~\ref{lem:K} the
-curvature is negative in a punctured neighbourhood of each collision. (By Proposition~\ref{prop:one} a waist can occur
-at one end only; when it occurs at an end other than $12$, the class $(12)$ is not covered by what follows.) We reduce the
-non-existence of a closed geodesic in the class $(12)$ to three conditions, each a check on one-parameter families of
-curves.
+\section{The expansion at \texorpdfstring{$C_{12}$}{C12}}\label{app:expansion}
 
-\begin{lemma}[maximum principle]\label{lem:F}
-Let $\tau$ be a $C^2$ function with $\nabla\tau\ne0$ on an open set $\Omega$, whose level sets have geodesic curvature
-strictly positive towards increasing $\tau$; equivalently $\mathrm{Hess}\,\tau(v,v)<0$ for $v\ne0$ tangent to a level
-set, the geodesic curvature being $-\mathrm{Hess}\,\tau(v,v)/|\nabla\tau|$ for unit $v$. If a
-geodesic $\gamma$ is tangent at $\gamma(0)\in\Omega$ to the level set through it, then $\tau(\gamma(t))<\tau(\gamma(0))$
-for all small $t\ne0$. In particular no geodesic arc in $\Omega$ has an interior local minimum of $\tau$, and no geodesic
-touches a level set from the side of increasing $\tau$.
-\end{lemma}
+This appendix explains why the certificates of stage F cannot reach $m^*$, and why the band barrier needs a quadratic
+correction at the threshold; it also predicts the controls of stage G. Nothing in it is used in any proof.
 
-\begin{proof}
-$(\tau\circ\gamma)'(0)=0$ and $(\tau\circ\gamma)''(0)=\mathrm{Hess}\,\tau(\gamma'(0),\gamma'(0))<0$.
-\end{proof}
+\paragraph{Why stage F cannot reach $m^*$.} For every barrier of the form $\tau=-\log|\zeta|+|\zeta|^2\mathcal P$,
+$T(0)=2R^2\kappa_2$ whatever $\mathcal P$, and for masses $(1,1,m)$ this tends to $0$ as $m\to m^*$. Stage F asks for
+$T<0$, with a margin, on every box, the box containing $\zeta=0$ included, so no certificate of that kind reaches $m^*$:
+in floating point $k_g/|\zeta|^2$ at $C_{12}$ is $1.9\cdot10^{-3}$ at $m=0.567$, against the certified
+$\kappa=5\cdot10^{-4}$ on $[0.567,0.568]$, and $2.8\cdot10^{-5}$ at $m=0.5664$; a manifest of stage F whose first
+interval reaches below $m^*$ is rejected with a certified counterexample next to $C_{12}$ (a mutation test of the
+supplement). A margin at $C_{12}$ is not needed, however. Lemma~\ref{lem:barrier0} never uses $T$ at the
+centre. And at the centre $T$ is smooth, with $\nabla T(0)=0$ for symmetric masses and barriers and, once $\mathcal P$ has
+a suitable quadratic part, a negative definite Hessian (Remark~\ref{rem:expansion} below); then $T(0)\le0$ gives $T<0$ on a
+punctured box about $0$ by Taylor's theorem (Lemma~\ref{lem:centre}). At $m=m^*$ the centre is degenerate,
+$T(0)=0$, and $T<0$ around it.
 
-\paragraph{Conditions.} Let $\sigma_0$ be a smooth simple loop around $C_{12}$, bounding a disc $D\ni C_{12}$ that
-contains no other collision, with geodesic curvature positive towards $C_{12}$ (convex), and disjoint from arc $3$.
-Let $\Omega_0=P\setminus\overline D$.
-\begin{itemize}
-\item[(I)] $K\le0$ on $\Omega_0$.
-\item[(II)] There are smooth convex loops $\sigma_0\supset\sigma_1\supset\dots\supset\sigma_N$ around $C_{12}$, each
-inside the previous one, and times $T_k>0$, with the following property. For each $k<N$ the normal map
-$\Phi_k(s,t)=\exp(t\,n(s))$, $s\in\sigma_k$, $0\le t\le T_k$, $n$ the inward unit normal, is injective; along every
-normal the Jacobi field $G''=-KG$, $G(0)=1$, $G'(0)=-k_g(s)$ has $G>0$ and $G'<0$ on $[0,T_k]$ (the parallels are
-immersed and convex); and the parallel $\Phi_k(\cdot,T_k)$ lies inside $\sigma_{k+1}$. The last loop $\sigma_N$ lies
-in a cap $\rho<\rho_N$ about $C_{12}$ on which the round circles are convex towards $C_{12}$ (condition C:
-$2\cot\rho+\partial_\rho\log U>0$).
-\item[(III)] No stutter: no geodesic arc lies, apart from its two endpoints, in an open hemisphere and has both
-endpoints on the same arc of the equator.
-\end{itemize}
-Near $C_{12}$ condition C holds automatically when $\kappa_2<0$: half its left side is the $\rho$-derivative of the
-logarithm of the length density of the circle $\rho=\mathrm{const}$, which by Corollary~\ref{cor:waist} is
+Only the component $T_\xi(0)$ needs $m_1=m_2$; $T_\eta(0)=0$ whenever $\mathcal P$ is even in $\eta$, for all masses.
+For $m_1=m_2$ and a general $\mathcal P$, a sympy computation (in the review of stage G) gives
+$\nabla T(0)=(-p_{10},-p_{01})$, where $p_{10}\xi+p_{01}\eta$ is the linear part of $\mathcal P$: of $\mathcal P$, only its
+linear part moves $\nabla T(0)$.
+
+\begin{remark}[the expansion at $C_{12}$]\label{rem:expansion}
+For masses $(1,1,m)$ and $\mathcal P=P_0+p_{20}\xi^2+p_{02}\eta^2+O(|\zeta|^4)$, even in $\xi$ and in $\eta$, let
+$\zeta=|\zeta|e^{i\chi}$, $s=|\zeta|^2$ and $b=(p_{20}-p_{02})/2$. Expanding \eqref{eq:T} at $\zeta=0$ with sympy (a
+research computation) gives $p_u=T_0+s\,[c_0+c_2\cos2\chi]+O(s^2)$ and
 \[
-  \tfrac12\bigl(2\cot\rho+\partial_\rho\log U\bigr)=\frac\rho4\Bigl(\frac{V_0}{\mu_{12}m_1m_2}-1\Bigr)+O(\rho^2).
+  T=T_0\,(1-6P_0s)+s\,\bigl[c_0+(c_2-4b)\cos2\chi\bigr]+O(s^2),
 \]
+\begin{gather*}
+  T_0=-\frac{8m^2-m-2}{m+2},\qquad c_2=-\frac{32m^3}{(m+2)^2},\\
+  c_0=\frac{64m^4-16m^3-m^2-4m-4}{(m+2)^2}=-T_0\,\frac{8m^2+m+2}{m+2}-\frac{16m^3}{(m+2)^2};
+\end{gather*}
+the odd orders vanish. The anisotropic part of $\mathcal P$ enters only through $H_{\chi\chi}=\Theta^2\mathcal P$, as
+$\Theta^2(p_{20}\xi^2+p_{02}\eta^2)=-4bs\cos2\chi$. At $m=m^*$, $T_0=0$, $c_0(m^*)=-16m^{*3}/(m^*+2)^2=-64A_4(m^*)=-0.4414$
+with $A_4$ the coefficient of the birth law of Proposition~\ref{prop:birth}, and $c_2(m^*)=2c_0(m^*)$. As
+$s\cos2\chi=\xi^2-\eta^2$, the Hessian of $T$ at $0$ is then diagonal, with
+\[
+  T_{\xi\xi}(0)=2\,(c_0+c_2-4b),\qquad T_{\eta\eta}(0)=2\,(c_0-c_2+4b).
+\]
+Its trace $4c_0(m^*)=-256A_4(m^*)$ does not depend on $\mathcal P$: the positive sign of $A_4$ on the threshold, which
+makes the round loops longer outwards at order $\rho^4$, is what allows a negative definite Hessian at all. Its
+anisotropic part does depend on $\mathcal P$: the Hessian is negative definite if and only if $|c_2-4b|<|c_0|$, i.e.\
+$p_{20}-p_{02}\in(\tfrac32c_0,\tfrac12c_0)=(-0.662,-0.221)$ at $m^*$. For the round circles ($\mathcal P=0$), and for every
+$\mathcal P$ with $p_{20}=p_{02}$, $T_{\eta\eta}(0)=2(c_0-c_2)=-2c_0(m^*)=+0.883>0$, so a quadratic correction of
+$\mathcal P$ is necessary; $p_{20}-p_{02}=c_2/2=-0.441$ cancels the term in $\cos2\chi$ and gives
+$\mathrm{Hess}_\zeta T(0)=2c_0\,\mathrm{Id}$. The band barrier $\taub$ has $p_{20}-p_{02}=-0.4420$; the barrier $\tau_1$ of
+stage F has $-0.224$, just inside the window at $m^*$, and stage G rejects it, with $T_{\eta\eta}>0$ at a point of
+$B_0$ and a mass of the interval (a mutation test of the supplement). These formulas are not used in any proof: stage G verifies the hypotheses of
+Lemma~\ref{lem:centre} on $B_0$ directly. They predict its controls, for instance $T_{\eta\eta}(0)=+0.32$ for the
+band barrier with $p_{20}$ raised by $0.3$, against the certified counterexample $T_{\eta\eta}=+0.321$ of the
+corresponding mutation test.
+\end{remark}
 
-\begin{proposition}\label{prop:G}
-Under (I), (II), (III) the class $(12)$ contains no closed geodesic.
-\end{proposition}
+\section{Proofs for \texorpdfstring{Section~\ref{sec:conv}}{Section 6}}\label{app:proofs}
 
-\begin{proof}
+This appendix holds the derivation of \eqref{eq:T} and the proofs of the auxiliary results of Section~\ref{sec:conv},
+whose statements are given there.
+
+\paragraph{Derivation of \eqref{eq:T}.} In the notation of Section~\ref{sec:barrier}, $\tau_{uu}=sH_{uu}$, $\tau_{u\chi}=sH_{u\chi}$, $\tau_{\chi\chi}=sH_{\chi\chi}$, and with
+$\psi=\tfrac12\log2F$ (the $\psi$ of Lemma~\ref{lem:E} plus $\log R$), $\psi_u=s\,p_u$, $\psi_\chi=s\,p_\chi$; then \eqref{eq:confhess} in the coordinates $(u,\chi)$,
+$\mathrm{Hess}_g\tau(v,v)=\tau_{uu}\tau_\chi^2-2\tau_{u\chi}\tau_u\tau_\chi+\tau_{\chi\chi}\tau_u^2
++(\tau_u^2+\tau_\chi^2)(\psi_u\tau_u+\psi_\chi\tau_\chi)$, has the factor $s$ in every term. So $T$ is smooth on the
+whole chart where $\mathcal P$ is, $\zeta=0$ included, and $T(0)=-\Psi(0)/(2F(0))=1-2V_0/R^2=2R^2\kappa_2$. We derived
+\eqref{eq:T} by hand and checked it by computer algebra: the conformal Hessian formula symbolically for a general
+conformal factor, and $T$ against direct symbolic differentiation of $\tau$ in $(u,\chi)$ at random rational $\mathcal P$ and
+$V$ (difference $0$ to $40$ digits), and the interval checker's
+$T$ against exact-rational values at random points (supplement).
+
+\begin{proof}[Proof of Proposition~\ref{prop:G}]
 Let $\gamma$ be a closed geodesic in the class $(12)$.
 
-\emph{Syzygies.} The sequence of $\gamma$ is not empty, the class being non-trivial. A stutter in it is an arc as
-excluded in (III), so the sequence is reduced; a reduced sequence determines the free homotopy class and conversely \cite{M05}, so it is $1212\dots$ and
-$\gamma$ does not cross arc $3$. It does not touch it either, since arc $3$ is a geodesic.
+\emph{Syzygies.} $\gamma$ does not lie in the equator, whose arcs are not periodic, so it crosses the equator
+transversally. The sequence of $\gamma$ is not empty, the class being non-trivial. A stutter in it is an arc as
+excluded in \ThmB, so the sequence is reduced; the free homotopy class determines the reduced sequence
+(Section~\ref{sec:setting}), so it is $1212\dots$ and $\gamma$ does not cross arc $3$. It does not touch it either,
+since arc $3$ is a geodesic.
 
-\emph{$\gamma$ lies in $\overline D$.} The closure of $\Omega_0$ in $S^2$ is a disc containing $C_{13}$, $C_{23}$ and arc
-$3$. A geodesic tangent to $\sigma_0$ stays locally outside $D$ (Lemma~\ref{lem:F} for the distance to $\sigma_0$), so
-$\gamma$ crosses $\sigma_0$ transversally wherever it enters $D$, and by compactness meets $\sigma_0$ finitely
-often. Suppose first that $\gamma$ meets $D$ and $\Omega_0$, and let $\beta$ be an arc of $\gamma$ in $\Omega_0$ with
-endpoints on $\sigma_0$. If $\beta$ is not simple, its first return to one of its own points closes a geodesic monogon
-in $\overline{\Omega_0}$, excluded as below. If $\beta$ is simple, it cuts the disc $\overline{\Omega_0}$ in two; arc $3$, which $\beta$
-avoids, lies in one of them, and the other, $\Delta$, is a disc without punctures bounded by $\beta$ and an arc of
-$\sigma_0$. Gauss-Bonnet on $\Delta$, with exterior angles $\theta_1,\theta_2\in(0,\pi)$ and the arc of $\sigma_0$ curving
-away from $\Delta$, gives $\int_\Delta K=2\pi-\theta_1-\theta_2+\int_{\sigma_0\cap\partial\Delta}k_g>0$, against (I).
-Suppose next that $\gamma\subset\overline{\Omega_0}$; it may touch $\sigma_0$ from outside at finitely many points.
-Then $\gamma$ lies in the annulus $\overline{\Omega_0}\setminus$arc $3$, in its core class. If $\gamma$ is simple it
-bounds with $\sigma_0$ an annulus $A'$, or, if it touches $\sigma_0$, a chain of discs with two cusps each (exterior
-angles $\pi$); in both cases Gauss-Bonnet gives $\int K=\oint_{\sigma_0}k_g>0$ ($k_g$ towards $C_{12}$), against (I).
-If not, $\gamma$ contains a geodesic monogon $\beta$ with interior angle $\varphi\in(0,\pi)$ (the same evaluations hold
-if its corner lies on $\sigma_0$): if $\beta$ bounds a disc without punctures,
-$\int K=\pi+\varphi>0$; otherwise $\beta$ is in the core class and bounds with $\sigma_0$ an annulus with
-$\int K=\oint_{\sigma_0}k_g+\pi-\varphi>0$; both contradict (I).
+\emph{$\gamma$ lies in $\overline D$.} The closure of $\Omega_0$ in $S^2$ is a closed disc whose interior contains
+$C_{13}$, $C_{23}$ and arc $3$. Let $\bar a_3$ be arc $3$ together with $C_{13}$ and $C_{23}$, and
+$A=\overline{\Omega_0}\setminus\bar a_3$, a half-open annulus with boundary $\sigma_0$, contained in $P$; $K\le0$ on
+$A$ by (I) and continuity, and $\gamma\setminus D\subset A$ by the syzygy step. Let $\pi\colon\tilde A\to A$ be the
+universal cover with the lifted metric and $\tilde\sigma=\pi^{-1}(\sigma_0)$. Then $\tilde A$ is homeomorphic to a
+closed half-plane with boundary line $\tilde\sigma$, so a Jordan curve $J\subset\tilde A$ bounds a compact disc
+$\Delta\subset\tilde A$ with $\Delta\cap\tilde\sigma=J\cap\tilde\sigma$; Gauss-Bonnet applies to $\Delta$ (the metric
+extends smoothly beyond $\tilde\sigma$, to the universal cover of a slightly larger open annulus), and $K\le0$ on
+$\Delta$.
 
-\emph{The chain.} Let $k$ be the largest index with $\gamma$ in the closed disc bounded by $\sigma_k$. If $k=N$, let $p$
-be a point of $\gamma$ of largest $\rho$; there $\gamma$ touches the circle $\rho=\rho(p)$ from the side of $C_{12}$,
-which Lemma~\ref{lem:F} with $\tau=-\rho$ and condition C excludes. If $k<N$, some point $q$ of $\gamma$ is not inside
-$\sigma_{k+1}$. The image of $\Phi_k$ is the closed annulus between $\sigma_k$ and the parallel at time $T_k$ (by
-injectivity), and it contains every point inside $\sigma_k$ and not inside $\sigma_{k+1}$; on it $t=\Phi_k^{-1}$ is a
-$C^2$ function with $|\nabla t|=1$ ($G>0$: no focal points) whose level sets are the parallels, convex towards increasing
-$t$ ($\mathrm{Hess}\,t(v,v)=G'/G<0$ on unit tangents). Let $p$ minimise $t$ on the part of $\gamma$ in the annulus.
-Then $t(p)\le t(q)<T_k$, so $\gamma$ stays in the annulus near $p$ and $p$ is a local minimum of $t\circ\gamma$; this
-contradicts Lemma~\ref{lem:F}, in the interior if $t(p)>0$ and at the boundary $\sigma_k$ (where $\gamma$ would touch
-$\sigma_k$ from inside) if $t(p)=0$, $\Phi_k$ extending to small negative $t$.
+(i) \emph{No geodesic $c$ of $\tilde A$ has a self-intersection.} Otherwise, $c$ being an immersion, among the pairs
+$s<t$ in a compact parameter interval with $c(s)=c(t)$ there is one with $t-s$ least, and $c|_{[s,t]}$ is a Jordan
+curve, smooth except for one corner with exterior angle $\varepsilon\in(-\pi,\pi)$: $\varepsilon=\pm\pi$ would give
+$c'(t)=-c'(s)$, hence $c(s+u)=c(t-u)$ for all $u$ and $c'=-c'$ at the midpoint. Gauss-Bonnet on the disc it bounds
+gives $\int K=2\pi-\varepsilon>0$.
+
+(ii) \emph{No geodesic arc $c\colon[0,1]\to\tilde A$ has distinct endpoints on $\tilde\sigma$ and interior disjoint
+from $\tilde\sigma$.} Otherwise $c$, injective by (i), and the segment $s\subset\tilde\sigma$ between its endpoints
+form a Jordan curve bounding a disc $\Delta$. At an endpoint where $c$ crosses $\tilde\sigma$ transversally the
+exterior angle of $\Delta$ lies in $(0,\pi)$, as $\Delta$ lies in $\tilde A$; where $c$ is tangent to $\tilde\sigma$ it
+is $\pi$ (a cusp) or $0$. Along $s$ the boundary curves away from $\Delta$, by the convexity of $\sigma_0$, so
+Gauss-Bonnet gives $\int_\Delta K=2\pi-\varepsilon_0-\varepsilon_1+\int_sk_g>0$, with $k_g>0$ the curvature towards
+$C_{12}$.
+
+Suppose now that $\gamma$ meets $\Omega_0$. If $\gamma$ also meets $\sigma_0$, which it does if it meets $D$, let
+$(t_1,t_2)$ be a maximal parameter interval on which $\gamma$ lies in $\Omega_0$. Its endpoints are mapped to
+$\sigma_0$ (if $\gamma$ meets $\sigma_0$ only once, $t_2-t_1$ is the period), so a lift of $\gamma|_{[t_1,t_2]}$ to
+$\tilde A$ has its endpoints on $\tilde\sigma$, distinct by (i), and its interior off $\tilde\sigma$, against (ii).
+This also covers tangential contacts of $\gamma$ with $\sigma_0$. If $\gamma\subset\Omega_0$, then $\gamma$ is in the
+core class of $A$, since $\pi_1(A)\to\pi_1(P)$ is injective with image generated by $(12)$; so a lift
+$\tilde\gamma\colon\mathbb R\to\tilde A$ satisfies $\tilde\gamma(t+\ell)=T\tilde\gamma(t)$, with $\ell$ the length of
+$\gamma$ and $T$ a generator of the deck group. If $\gamma(s)=\gamma(t)$ with $0\le s<t<\ell$, then
+$\tilde\gamma(t)=T^k\tilde\gamma(s)=\tilde\gamma(s+k\ell)$ for some $k$, with $t\ne s+k\ell$, against (i). So $\gamma$
+is a simple closed curve. If $\overline D$ and $\bar a_3$ lay in the same component of $S^2\setminus\gamma$, the
+closure of the other component would be a disc in $A$ bounded by $\gamma$, which is not null-homotopic in $A$; so
+$\gamma$ separates them and bounds with $\sigma_0$ a compact annulus $A'\subset A$, on which Gauss-Bonnet gives
+$\int_{A'}K=\oint_{\sigma_0}k_g>0$. Each case contradicts (I), so $\gamma$ does not meet $\Omega_0$: $\gamma\subset
+\overline D$.
+
+\emph{Conclusion.} As $\gamma$ avoids $C_{12}$, $\gamma\subset\overline D\setminus\{C_{12}\}$, which (II) excludes.
 \end{proof}
 
-\paragraph{Stutters.} Condition (III) reduces to the normal geodesics of the equator arcs. Let $H$ be an open hemisphere
-and $j$ an equator arc. Suppose the normal geodesics $\nu_s$ of $j$ into $H$ (Fermi coordinates $g=dr^2+G^2ds^2$,
-$G''=-KG$, $G(0)=1$, $G'(0)=0$) form a diffeomorphism of $\{(s,r):0<r<r_{\rm exit}(s)\}$ onto $H$, with $G>0$ and
-$G'>0$. Then $r$ is $C^2$ on $H$, its level sets are convex towards decreasing $r$, and Lemma~\ref{lem:F} with $\tau=-r$
-excludes an interior maximum of $r$ on a geodesic arc in $H$, hence any stutter arc on $j$. Independently, Gauss-Bonnet
-limits the stutters that could occur: when the hemisphere's total positive curvature
-$\Pi_H=\int_HK^+\,dA$ is below $\pi$ there is no geodesic monogon in $H$ ($\int K=\pi+\varphi$), so a stutter arc is
-simple and bounds with the segment of $j$ between its endpoints (which contains no collision) a disc $B$ with
-$\int_BK=\theta_p+\theta_q$; both corner angles are then at most $\Pi_H$. For equal masses $K\le0$ and this recovers the
-absence of stutters \cite[Prop.~2.2]{KLM08}.
+\begin{proof}[Proof of Lemma~\ref{lem:barrier}]
+Let $\Omega$ be the union of the neighbourhoods in (b), minus $\{0\}$; it is open and contains
+$\overline D\setminus\{C_{12}\}$. With $r=|\zeta|$, $\partial_r\tau=-\tau_u/r<0$ on $\Omega$. On a ray from $0$ in $Q$,
+$\tau\to+\infty$ at $0$ ($\mathcal P$ is bounded near $0$) and $\tau<t_0$ where the ray leaves $Q$, by (a); let $r_*$ be the
+first radius with $\tau=t_0$. Then $\tau<t_0$ just beyond $r_*$; if $\tau\ge t_0$ somewhere further out, let $r_1$ be
+the infimum of such radii beyond $r_*$: $\tau(r_1)=t_0$ and $\tau<t_0$ on $(r_*,r_1)$, while $\partial_r\tau<0$ at
+$r_1$ makes $\tau>t_0$ just before $r_1$, a contradiction. So $\overline D$ meets each ray in $(0,r_*]$, and
+$\overline D=\{r\le\varrho(\theta)\}$ with $\varrho=r_*$ real-analytic by the implicit function theorem ($\tau$ is real-analytic on
+$Q\setminus\{0\}$ and $\partial_r\tau\ne0$ on $\sigma_0$). Hence $\overline D$ is a closed disc in the interior of $Q$,
+star-shaped, and $\sigma_0$ is the real-analytic polar graph $r=\varrho(\theta)$. $\overline D\subset Q$ contains no other
+collision. The collisions $C_{13}$, $C_{23}$ lie on the real axis on opposite sides of $0$ (the arcs $1$ and $2$ are
+shorter than $\pi$), and arc $3$ is the part of the real axis beyond them together with $\infty$; $Q$ is convex,
+contains $0$ and neither of them, so $Q$ misses arc $3$. On $\Omega$, $\mathrm{Hess}_g\tau(v,v)=|\zeta|^2T<0$ on level
+tangents, so the level sets, $\sigma_0$ among them, have geodesic curvature positive towards increasing $\tau$, i.e.\
+towards $C_{12}$; and by Lemma~\ref{lem:F} no geodesic arc in $\Omega$ has an interior local minimum of $\tau$. A closed
+geodesic in $\overline D\setminus\{C_{12}\}$ is a compact subset of $\Omega$ on which $\tau$ attains its minimum, so
+there is none.
+\end{proof}
 
-\paragraph{Numerical status.} At the five triples $(1,1,0.57)$, $(1,1,0.6)$, $(1,1,2)$, $(1,0.5,0.45)$,
-$(1,0.2,0.19)$, none of which has a waist at any end, (I) is proved and (II), (III) hold numerically, with $\sigma_0$
-and the chain taken from a curve-shortening flow started near the cuff.
+\begin{proof}[Proof of Lemma~\ref{lem:barrier0}]
+Let $\Omega$ be the union of the neighbourhoods in (b$'$), minus $\{0\}$. It is open, and $T<0$, $\tau_u>0$ on
+$\Omega$. Every point of $\{\tau\ge t_0\}$ other than $0$ lies in its own neighbourhood, so $\Omega$ contains
+$\overline D\setminus\{C_{12}\}$; as $\tau\to+\infty$ at $0$, this set contains a punctured disc about $0$. The value
+$T(0)$ is never used: we follow the proof of Lemma~\ref{lem:barrier} and check that each step evaluates (b$'$) only at
+points of $\Omega$.
 
-(I) is proved by interval arithmetic. In the stereographic chart $\zeta$ centred at a collision $C_{ij}$ the metric is
-$g=2U(1+|\zeta|^2)^{-2}|d\zeta|^2$, and with
-$F=|\zeta|^2U(1+|\zeta|^2)^{-2}=m_im_j/(2a_{ij}(1+|\zeta|^2))+V|\zeta|^2(1+|\zeta|^2)^{-2}$, where
-$r_{ij}^2=a_{ij}(1-c_{ij}\cdot w)$ and $V$ is the potential of the other two pairs, $F$ is rational, positive and smooth
-at $\zeta=0$, and $K<0$ if and only if $Q=F\,\Delta F-|\nabla F|^2>0$ (as $\log|\zeta|^2$ is harmonic). We enclose $Q$
-over boxes with second-order interval jets in outward-rounded IEEE arithmetic (only $+,-,\times,/$ and $\sqrt{}$, all
-correctly rounded), the masses and all derived constants being intervals. The boxes cover, in the chart of each
-collision, its Voronoi cell (the points no farther from it than from the other two), with adaptive refinement; a box is
-set aside when it lies wholly outside the cell or wholly inside the polygon $\sigma_0$. At all five triples every
-remaining box has $Q>0$ (between $1.7\cdot10^4$ and $9.3\cdot10^5$ boxes per triple), so $K<0$ on the whole region
-outside $\sigma_0$, the collisions $C_{13}$, $C_{23}$ included; with a small loop in place of $\sigma_0$ the same
-procedure fails, as it must. With the masses as wide intervals the same proof covers whole intervals of masses at
-once: with the single loop $\sigma_0$ of $(1,1,0.57)$, $K<0$ outside $\sigma_0$ for every mass triple $(1,1,m_3)$ with
-$0.567\le m_3\le1.07$ ($173$ mass intervals of width at most about $0.005$). On that range the loop is convex for the
-metric of each mass, encloses $C_{12}$ only and avoids arc $3$ (checked numerically at $300$ masses), so it is a
-loop $\sigma_0$ as in the conditions; for $m_3$ above about $1.077$ it is no longer convex. The test whether a box lies
-inside $\sigma_0$ uses floating point with a margin. Numerically, the maximum of $K$ outside
-$\sigma_0$, on a
-$400\times800$ grid away from caps of radius $0.01$ about the collisions, is between $-6.1\cdot10^{-4}$ and
-$-1.4\cdot10^{-5}$ (the last value at $(1,1,2)$ is attained at the edge of the caps about $C_{13}$ and $C_{23}$,
-where $\kappa_2\rho^2=-1.3\cdot10^{-5}$; the caps $10^{-3}\le\rho\le0.1$ about all three collisions are checked
-with (III) and have $K<0$, and below $10^{-3}$ Lemma~\ref{lem:K} applies), and $\sigma_0$ avoids arc $3$. (II): chains
-of $261$, $153$, $43$, $35$ and $659$ loops, polygons of $200$ points with positive discrete curvature, the loops
-saved whenever some point had moved a $g$-distance $0.01$ ($0.001$ at $(1,0.2,0.19)$, where the loops pass near the
-very curved end $23$); for every pair one $T_k$, all $200$ normals keep $G'\le-2.9\cdot10^{-4}$ on $[0,T_k]$, the
-parallels are simple and nested at $21$ times in $[0,T_k]$ (between the samples a pair of double points could only
-appear and disappear through a tangency of two sheets), the parallel at $T_k$ lies inside the next loop, and
-condition C holds out to the last loop. A sparser chain fails: the normals from the flat parts of a loop must then run
-until the slowest normal arrives and lose their convexity, which is why the hypothesis is stated with one time per
-loop. (III): on each of the three arcs, $160$ normals ($100$ from the arc outside caps of radius $0.05$ and $30$ from each
-cap down to $\rho=10^{-3}$) keep $G\ge1$ and $G'>0$ and leave the hemisphere in monotone order; the normals from inside
-a cap stay within $0.1$ of their collision, where $K<0$. The normals that run into the cap of another collision are
-followed further: each either crosses the equator inside the cap or goes down the end (at $\rho<0.01$, moving inwards
-at an angle too steep to turn back by the Clairaut relation of the near-cylinder end), and none returns to the
-hemisphere; at $(1,1,0.57)$, for instance, $10$, $10$ and $28$ normals per arc do so, $3$, $3$ and $4$ of them crossing
-the equator. Below $\rho=10^{-3}$ we rely on the near-cylinder form of Lemma~\ref{lem:E}, without a
-quantitative estimate. $\Pi_H$ is between $3.8\cdot10^{-4}$ and $1.5\cdot10^{-2}$. With a waist, at $(1,1,0.5)$, the
-same check fails on the two arcs ending at $C_{12}$ and passes on the third. The integrations are fixed-step
-fourth-order Runge-Kutta in arclength, each repeated with half the step, and both step sizes must pass. Conditions
-(II) and (III) are numerical evidence in double precision; making them rigorous, and covering all masses rather than
-these triples, is left open.
-The band just above $m^*$, where all margins vanish with $\kappa_2$, needs a separate argument.
+\emph{Star shape.} On a ray from $0$ the radii $r_*$ and $r_1$ of that proof are points with $\tau=t_0$, finite, so
+they are points of $\sigma_0\subset\Omega$, where $\partial_r\tau=-\tau_u/r<0$; the points between $0$ and $r_*$ have
+$\tau>t_0$ and also lie in $\Omega$. The argument is unchanged, and $\overline D=\{r\le\varrho(\theta)\}$.
 
-\paragraph{The whole mass triangle.} Beyond these triples we mapped the triangle numerically
-(Figure~\ref{fig:map}). At $741$ mass triples on a grid ($m_i=k_i/40$), we minimised the $g$-length over loops around
-$C_{12}$, star-shaped in the chart about $C_{12}$ with the logarithm of the radius a trigonometric polynomial of degree
-$12$, from three starting circles, with the other two collisions kept outside. By Theorem~\ref{thm:exist} a loop
-shorter than the cuff already gives a closed geodesic. Such a loop is found at exactly the $198$ triples with a waist at
-the end $12$, where the minimisation stops on the orbit; at the other $543$ every minimisation slides into the end with
-length above the cuff, and no local minimum away from the end appears. The search sees minimisers and local minima
-only, not closed geodesics of saddle type; the map comes from the research script \texttt{tools/words\_T0.py}
-and has no independent checker.
+\emph{Smoothness of $\sigma_0$.} Since $\tau\to+\infty$ at $0$, the closed set $\sigma_0=\{\tau=t_0\}$ has a positive
+distance from $0$; it is a compact subset of $Q\setminus\{0\}$, where $\tau$ is real-analytic, and $\partial_r\tau\ne0$
+on it. The implicit function theorem gives the real-analytic polar graph $r=\varrho(\theta)$ as before. The position
+statements (no other collision, arc $3$ missed) use only $Q$ and do not change.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=0.5\textwidth, axis equal image, hide axis, xmin=-0.05, xmax=1.05, ymin=-0.08, ymax=0.92]
-\addplot[black] table {fig/triangle.dat};
-\addplot[fill=red!15, draw=red] table {fig/waist_12.dat};
-\addplot[only marks, mark=*, mark size=0.7pt, red] table {fig/T0_yes.dat};
-\addplot[only marks, mark=*, mark size=0.5pt, gray] table {fig/T0_no.dat};
-\node[font=\scriptsize, anchor=north] at (axis cs:0,0) {$m_1$};
-\node[font=\scriptsize, anchor=north] at (axis cs:1,0) {$m_2$};
-\node[font=\scriptsize, anchor=south] at (axis cs:0.5,0.866) {$m_3$};
-\end{axis}
-\end{tikzpicture}
-\caption{The class $(12)$ over the mass triangle ($m_1+m_2+m_3=1$). Red dots: a loop shorter than the cuff was
-found (the class is realised); grey dots: every length minimisation slid into the end. Shaded: the waist region
-$m_3^2(m_1+m_2)^3<m_1^2m_2^2M$ of Corollary~\ref{cor:waist}.}
-\label{fig:map}
-\end{figure}
+\emph{Curvature.} At every point of $\Omega$, $\mathrm{Hess}_g\tau(v,v)=|\zeta|^2T<0$ for $v=(-\tau_\chi,\tau_u)$,
+which is non-zero as $\tau_u>0$. So every level set of $\tau$ in $\Omega$, $\sigma_0$ and those arbitrarily close to
+$C_{12}$ included, has $k_g>0$ towards $C_{12}$ at each of its points, strictly. No rate is available: when
+$T(0)=0$, (b$'$) gives no bound $k_g\ge\kappa|\zeta|^2$ near $C_{12}$, and none is claimed. None is used either:
+Lemma~\ref{lem:F} is pointwise, and Proposition~\ref{prop:G} needs only $k_g>0$ on the compact loop $\sigma_0$.
 
-\section{Verification}
+\emph{No closed geodesic.} Lemma~\ref{lem:F} applies on the open set $\Omega$: no geodesic arc in $\Omega$ has an interior
+local minimum of $\tau$. A closed geodesic $\gamma$ in $\overline D\setminus\{C_{12}\}$ is compact, so it has a
+positive distance from $0$ and is a compact subset of $\Omega$. Let $p$ be a point of $\gamma$ where $\tau\circ\gamma$
+is least. Lemma~\ref{lem:F} at $p$ uses only $T(p)<0$, $\tau_u(p)>0$ and that $\tau$ is $C^2$ near $p$, however close
+$p$ is to $0$, and it gives $\tau(\gamma(t))<\tau(p)$ for small $t\ne0$, a contradiction. So (II) holds.
+\end{proof}
 
-The supplement contains checkers that share no code with the research tools, each ending with ALL PASS:
-\begin{itemize}
-\item the initial conditions of the nine orbits of Table~\ref{tab:orbits} to full double precision, re-integrated with
-a fixed-step Runge-Kutta scheme (two step sizes) to confirm the invariants, the shape closure, the action and the
-syzygy word;
-\item the reversible search of Section~\ref{sec:orbits} at nineteen mass triples, in a regularised time and at two
-step sizes, with
-every sign change of the shooting function refined to tell a root from a jump between branches: a root at the start
-parameter of each of the nine orbits of Table~\ref{tab:orbits}, and none at the ten other triples;
-\item a symbolic check that the curvature criterion is equivalent to the mass condition, gives $8m^2-m-2=0$ for masses
-$(1,1,m)$, and is the limit at the collision of the sign function of \cite[(7.13)]{M05}; a configuration-space
-computation of the loop lengths around $C_{12}$ on both sides of the threshold, which also confirms the size of
-$\kappa_2$ through Corollary~\ref{cor:waist}; exact rational expansions of $K$ at a collision;
-\item for condition (I) at the five triples and on the family $(1,1,m)$, $0.567\le m\le1.07$, the
-interval-arithmetic proof described in Section~\ref{sec:converse}, with its negative control;
-\item for the converse at the five triples of Section~\ref{sec:converse}, the chains of convex loops and a checker with
-its own curvature formula, charts and integrator that re-checks Lemma~\ref{lem:K}, the absence of a waist at every
-end, (I), (II) in the form stated, condition C, (III) with the end normals, and $\Pi_H$, together with the negative
-control $(1,1,0.5)$.
-\end{itemize}
-Two further checkers recompute the traces and rotations of Table~\ref{tab:orbits} (the rotations also as half the
-enclosed solid angle) and the birth law: $A_4(m^*)$, $C$, the ratios quoted in Section~\ref{sec:orbits}, and
-$S<\min_\rho\ell$ at all nine masses.
+\begin{proof}[Proof of Lemma~\ref{lem:centre}]
+$T$ is real-analytic on a neighbourhood of $Q$, $\zeta=0$ included. Indeed \eqref{eq:T} contains $\mathcal P$ and its
+derivatives up to order $2$, $V$ and its first derivatives, and divides only by $(1+s)$ and by $F$, which is positive:
+$F\ge R^2/(2(1+s))$ as $V>0$. There is no division by $|\zeta|^2$: $\Psi$ and $\Psi_\chi$ are given by their explicit
+formulas, not as $EF/s$ and $\Theta F/s$. And $V$ is real-analytic away from $C_{13}$ and $C_{23}$, which are not in $Q$.
+Let $\zeta\in B_0\setminus\{0\}$. The segment $\{t\zeta:0\le t\le1\}$ lies in $B_0$, and Taylor's theorem with integral
+remainder gives
+\[
+  T(\zeta)=T(0)+\nabla T(0)\cdot\zeta+\int_0^1(1-t)\,\zeta^{\mathsf T}\,\mathrm{Hess}_\zeta T(t\zeta)\,\zeta\,dt .
+\]
+The middle term is $0$, and the integrand is continuous and negative on $[0,1]$ as $\zeta\ne0$; so
+$T(\zeta)<T(0)\le0$.
+\end{proof}
 
-The numerical searches, the symbolic and interval computations and the verification scripts were carried out with the
-assistance of a large language model. All results are reproducible from the scripts and certificates supplied; the
-checkers were written independently of the research code, so that they do not share the assumptions of the code that
-produced the results.
+\begin{proof}[Proof of Lemma~\ref{lem:centre11}]
+(i) At $\zeta=0$, $s=0$ and the operators $E$ and $\Theta$ vanish, so in \eqref{eq:T} $\tau_u=1$, $\tau_\chi=0$ and
+$H_{\chi\chi}(0)=\Theta^2\mathcal P(0)=0$ (as $\Theta^2=\xi^2\partial_\eta^2-2\xi\eta\,\partial_\xi\partial_\eta
++\eta^2\partial_\xi^2-\xi\partial_\xi-\eta\partial_\eta$). Hence $T(0)=p_u(0)=-\Psi(0)/(2F(0))$ with
+$\Psi(0)=2V_0-R^2$ and $F(0)=R^2/2$, i.e.\ $T(0)=1-2V_0/R^2$, independently of $\mathcal P$. For the masses $(1,1,m)$,
+$\mu_{12}=1/2$, $R^2=1$ and $V_0=m_3^2(m_1+m_2)^2/M=4m^2/(m+2)$, so $T(0,m)=1-8m^2/(m+2)=-(8m^2-m-2)/(m+2)$. The
+polynomial $q(m)=8m^2-m-2$ has the roots $(1\pm\sqrt{65})/16$, of which $m^*$ is the only positive one, and $q<0$ on
+$(0,m^*)$, $q>0$ on $(m^*,\infty)$. The checker of stage G verifies the identity again, in exact rational arithmetic
+from its own constants; an independent sympy derivation from the positions of the bodies, made in the review of
+stage G, gives the same rational function.
 
-\begin{thebibliography}{99}
-\bibitem{ACS12} A.~Albouy, H.~E.~Cabral, A.~A.~Santos, Some problems on the classical $n$-body problem,
-\emph{Celest. Mech. Dyn. Astr.} 113 (2012) 369-375, arXiv:1305.3191.
-\bibitem{BH99} M.~R.~Bridson, A.~Haefliger, \emph{Metric Spaces of Non-positive Curvature}, Springer, 1999.
-\bibitem{CGHLM24} R.~Calleja, C.~Garc\'ia-Azpeitia, O.~H\'enot, J.-P.~Lessard, J.~D.~Mireles James, From the Lagrange
-triangle to the figure eight choreography: proof of Marchal's conjecture, arXiv:2406.17564 (2024).
-\bibitem{DPS17} V.~Dmitra\v{s}inovi\'c, L.~V.~Petrovi\'c, M.~\v{S}uvakov, Periodic three-body orbits with vanishing
-angular momentum in the Jacobi-Poincar\'e strong potential, \emph{J. Phys. A} 50 (2017) 435102, arXiv:1710.03687.
-\bibitem{DM16} H.~R.~Dullin, R.~Montgomery, Syzygies in the two center problem, \emph{Nonlinearity} 29 (2016) 1212-1237,
-arXiv:1509.05220.
-\bibitem{Gor75} W.~B.~Gordon, Conservative dynamical systems involving strong forces, \emph{Trans. Amer. Math. Soc.}
-204 (1975) 113-135.
-\bibitem{Gor77} W.~B.~Gordon, A minimizing property of Keplerian orbits, \emph{Amer. J. Math.} 99 (1977) 961-971.
-\bibitem{KLM08} S.~R.~Kaplan, M.~Levi, R.~Montgomery, Making the moon reverse its orbit, or, stuttering in the planar
-three-body problem, \emph{Discrete Contin. Dyn. Syst. Ser. B} 10 (2008) 569-595.
-\bibitem{Kli78} W.~Klingenberg, \emph{Lectures on Closed Geodesics}, Springer, 1978.
-\bibitem{KS16} G.~S.~Krishnaswami, H.~Senapati, Curvature and geodesic instabilities in a geometrical approach to the
-planar three-body problem, \emph{J. Math. Phys.} 57 (2016) 102901, arXiv:1606.05091.
-\bibitem{LJL18} X.~Li, Y.~Jing, S.~Liao, Over a thousand new periodic orbits of a planar three-body system with unequal
-masses, \emph{Publ. Astron. Soc. Japan} 70 (2018) 64, doi:10.1093/pasj/psy057, arXiv:1709.04775.
-\bibitem{MM15} R.~Moeckel, R.~Montgomery, Realizing all reduced syzygy sequences in the planar three-body problem,
-\emph{Nonlinearity} 28 (2015) 1919-1935, arXiv:1412.2263.
-\bibitem{Mon96} R.~Montgomery, The geometric phase of the three-body problem, \emph{Nonlinearity} 9 (1996) 1341-1360,
-arXiv:dg-ga/9510005.
-\bibitem{Mon98} R.~Montgomery, The $N$-body problem, the braid group, and action-minimizing periodic solutions,
-\emph{Nonlinearity} 11 (1998) 363-376.
-\bibitem{M05} R.~Montgomery, Hyperbolic pants fit a three-body problem, \emph{Ergodic Theory Dynam. Systems} 25 (2005)
-921-947; arXiv:math/0405014 (``Fitting hyperbolic pants to a three-body problem'').
-\bibitem{Moo93} C.~Moore, Braids in classical dynamics, \emph{Phys. Rev. Lett.} 70 (1993) 3675-3679.
-\end{thebibliography}
+(ii) The reflection $\rho_\eta\colon\eta\mapsto-\eta$ of the chart is the reflection $w_3\mapsto-w_3$, an isometry of
+$g$ for all masses (Section~\ref{sec:ends}). For $m_1=m_2$ the reflection $\rho_\xi\colon\xi\mapsto-\xi$ is an isometry
+as well: it is the exchange of the bodies $1$ and $2$ composed with a mirror image, and it exchanges the terms of the
+pairs $13$ and $23$ in $V$. If $\mathcal P$ is even in $\xi$ and in $\eta$, both fix $\tau$. Let $\rho$ be one of them.
+In the coordinates $(u,\chi)$ it is $(u,\chi)\mapsto(u,-\chi)$ or $(u,\pi-\chi)$; from $\tau\circ\rho=\tau$,
+$\tau_u(\rho p)=\tau_u(p)$ and $\tau_\chi(\rho p)=-\tau_\chi(p)$, so $d\rho$ maps $v(p)=(-\tau_\chi(p),\tau_u(p))$ to
+$-v(\rho p)$. As $\rho$ is an isometry that fixes $\tau$, $\mathrm{Hess}_g\tau$ at $\rho p$ on $d\rho\,v(p)$ equals
+$\mathrm{Hess}_g\tau$ at $p$ on $v(p)$, and $|\zeta|$ is $\rho$-invariant; hence $T\circ\rho=T$ for $\zeta\ne0$, and
+by continuity everywhere. So $T$ is even in $\xi$ and in $\eta$. It is real-analytic at $0$ (proof of
+Lemma~\ref{lem:centre}), so $T_\xi(0,\eta)=0$ and $T_\eta(\xi,0)=0$; in particular $\nabla T(0)=0$.
+\end{proof}
 
 \end{document}

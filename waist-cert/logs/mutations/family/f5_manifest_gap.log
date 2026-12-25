@@ -1,0 +1,21 @@
+mutation f5_manifest_gap: manifest: entry [0.7, 0.75] removed; header re-hashed
+$ python verify/waist_family_check.py logs/mutations/family/certificates/f5_manifest_gap --entries none
+stage F, the family (1, 1, m): python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\logs\mutations\family\certificates\f5_manifest_gap; arguments ['--entries', 'none']
+STAGE F0: inputs; checker waist_family_check.py md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce; source md5 of the proof functions d3acbf440c1a4d74c88217ee5375db74; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}
+  header logs\mutations\family\certificates\f5_manifest_gap\HEADER.json: md5 daa93b27263205ab1eef9e1bfb0fe53a, sha256 756c52ca222e0de3558984e377326bd912b23a074bbbf3cc519540652ad5e308, 3 files
+    A057.json (tau): md5 d327b7e192cb31bb92d78c2440b532ac, sha256 a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a = header
+    A060.json (tau): md5 0affdd830178a97ba69aec093cea1fde, sha256 e62d4fd8bb992f3df702bba5491afda2aba57f6868c12104b232a3a7ac8c92af = header
+    manifest.json (manifest): md5 6742f4e303bdc026aded9e883bfac05c, sha256 5a579b5ca60646936c2826decf42f4ea4ea20d835535190c16e57c9572eb3dc1 = header
+    tau A057.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.1211609881747971; every xi-exponent even: True
+    tau A060.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.37872106038810344; every xi-exponent even: True
+  manifest manifest.json: claimed range m3 in [0.567, 1.22], 17 entries; tau files used: ['A057.json', 'A060.json']; listed but unused: []
+STAGE F0 PASS (0.3 s)
+STAGE F1: chaining of the mass endpoints, exact rationals; source md5 fb5b11d2839ef0f1c2bb917a362e8cca
+  sorted endpoints: 0.567, 0.568, 0.572, 0.578, 0.587, 0.6, 0.65, 0.7, 0.8, 0.85, 0.9, 0.95, 1., 1.05, 1.07, 1.12, 1.17, 1.22
+  [0.567, 1.22] is the union of the 17 closed entries, consecutive entries sharing exactly one endpoint (no gap, no overlap): False; gap (0.7, 0.75) = (7/10, 3/4)
+STAGE F1 FAIL (0.0 s)
+STAGE F2: every selected entry recomputed from scratch, (II') then (I); source md5 d3acbf440c1a4d74c88217ee5375db74; entries []
+STAGE F2 PASS
+  FAIL F1: gap (0.7, 0.75) = (7/10, 3/4)
+CHECK F FAIL stage F1: F1: gap (0.7, 0.75) = (7/10, 3/4) (0.8 s)
+exit code 1 (1 s); a mutation is rejected when the exit code is 1 and the last line is CHECK F FAIL

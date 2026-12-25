@@ -1,0 +1,58 @@
+mutation m10_C_root_box_dropped: checker copy logs/mutations/checker_m10/verify/waist_check.py: in stage C (check_I) the root box (i, j) = (32, 32) of the 64 x 64 grid of each chart square is dropped before the search, so it is never examined; certificates unchanged
+$ python logs/mutations/checker_m10/verify/waist_check.py certificates logs/mutations/run_mut --triples 1_0.5_0.45 --stages AC
+waist certificate checker: python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\certificates; run dir D:\nature-math\waist-cert\logs\mutations\run_mut; stages AC; triples ['1_0.5_0.45']
+STAGE A: inputs and facts about masses and collisions; code md5 02b5f86e6672612e135384d9f0124c3b (waist_check.py), stage source md5 bde50c1ed80c2f5a16992f2aeb044d88
+  header ..\..\..\certificates\HEADER.json: md5 6173d2b3299b11c67f6657c1d3794d21, sha256 4c98f8b2de778607f086c745b9d90f9749e13c112c3ee6341be18592fca8642a, 10 files
+    barrier_1_1_0.57.json: md5 e641025e0b71a4f54624d9cec193383b, sha256 f22fd9167ccd9ae681f3f2d87094e60f96c64b2e879c5e51ca13ee72b1c6902a = header
+    stutter_1_1_0.57.json: md5 7bc65ee1de66d60fb75df3ad00b8479b, sha256 e1542916f72b515fa20963fb1e5e0644613d527e3ee3eb022d3c555550243af8 = header
+    barrier_1_1_0.6.json: md5 feab908e7d68fcec725c86669de4c5e0, sha256 af41e680641f55e60d5ff7b680ff04083c8b091dc7ea2bafb89b4db3cab989b1 = header
+    stutter_1_1_0.6.json: md5 f500cb3502419f31f30a6350c47267cc, sha256 8bb554abfa76b1e9fdc42e24da5ac0feba55bcd87c1a4e3e00bf8f26314cf7d6 = header
+    barrier_1_1_2.json: md5 4802e7eb14adbdab6ac8cf2def2a3b51, sha256 ac0cf1ff5c06852121e9f32cdd05004bea43cc9296a60177e0442e140bb3d0b9 = header
+    stutter_1_1_2.json: md5 27f3953a8963b72ed8405af55842b05c, sha256 e1bc1ec96fd11e0dfe05258c526adcf523c406249fc369f2cb59eb30953e96f4 = header
+    barrier_1_0.5_0.45.json: md5 0d60707f5189cf18dd7a8a604b27dab8, sha256 257496a00051fc6672eadfa2c93b89f22bb69baedf0e6dd0da2ed1c9055c7f24 = header
+    stutter_1_0.5_0.45.json: md5 e6b368eec0b1d1638c71337325f4ac8b, sha256 0bf2d25bcab740702c84a94c87a76ac2d10c39c8c8889f3e32cc8bc2b4b070ad = header
+    barrier_1_0.2_0.19.json: md5 d899859606d6f8a8ed65f85c9005cfea, sha256 73ab7a4b8beccf76a8bad3e32a4c42aa6439a661d74a7e67f3756e3ab495c78e = header
+    stutter_1_0.2_0.19.json: md5 dc8c0845665bdfc4fbd98da1bd9e68af, sha256 de7d3dc8aee5c6af4828bdaf758e1c4244056ee0ddd28ad2ac62e6f707d884c0 = header
+  triple (1, 1, 0.57): barrier barrier_1_1_0.57.json, stutter stutter_1_1_0.57.json
+    masses in both certificates are the doubles nearest to (1, 1, 0.57); each interval [prev double, next double] used by the checker contains the decimal value exactly
+    exact (rational) facts: masses > 0: True; no waist at any end, m_k^2 (m_i + m_j)^3 > m_i^2 m_j^2 M: C12 yes (kappa_2 = -0.005681), C13 yes (kappa_2 = -4.390879), C23 yes (kappa_2 = -4.390879)
+    barrier: 1 piece(s), [10] terms, poles [], t0 = 0.1211609881747971; Q = [-2.0, 2.0] x [-2.0, 2.0] contains C12 = 0 in its interior: True; kreq = 0.002 >= 0: True
+    collisions in the chart about C12 (interval): C13 at xi in (2.1233869006434882, 2.123386900643584), C23 at xi in (-2.123386900643584, -2.1233869006434882), eta = 0; on opposite sides of C12: True
+    Sum m_i m_j b_ij = ((-7.605027718682324e-15, 7.43849426498855e-15), (-4.662936703425658e-15, 4.662936703425658e-15)) contains 0 and the weights m_i m_j a_ij > 0: True (the origin lies inside the triangle of the collisions, so every equator arc is shorter than pi)
+  triple (1, 1, 0.6): barrier barrier_1_1_0.6.json, stutter stutter_1_1_0.6.json
+    masses in both certificates are the doubles nearest to (1, 1, 0.6); each interval [prev double, next double] used by the checker contains the decimal value exactly
+    exact (rational) facts: masses > 0: True; no waist at any end, m_k^2 (m_i + m_j)^3 > m_i^2 m_j^2 M: C12 yes (kappa_2 = -0.053846), C13 yes (kappa_2 = -3.751187), C23 yes (kappa_2 = -3.751187)
+    barrier: 1 piece(s), [10] terms, poles [], t0 = 0.37872106038810344; Q = [-2.0, 2.0] x [-2.0, 2.0] contains C12 = 0 in its interior: True; kreq = 0.003 >= 0: True
+    collisions in the chart about C12 (interval): C13 at xi in (2.081665999466089, 2.081665999466177), C23 at xi in (-2.081665999466177, -2.081665999466089), eta = 0; on opposite sides of C12: True
+    Sum m_i m_j b_ij = ((-7.382983113757293e-15, 7.216449660063519e-15), (-4.662936703425658e-15, 4.662936703425658e-15)) contains 0 and the weights m_i m_j a_ij > 0: True (the origin lies inside the triangle of the collisions, so every equator arc is shorter than pi)
+  triple (1, 1, 2): barrier barrier_1_1_2.json, stutter stutter_1_1_2.json
+    masses in both certificates are the doubles nearest to (1, 1, 2); each interval [prev double, next double] used by the checker contains the decimal value exactly
+    exact (rational) facts: masses > 0: True; no waist at any end, m_k^2 (m_i + m_j)^3 > m_i^2 m_j^2 M: C12 yes (kappa_2 = -3.500000), C13 yes (kappa_2 = -0.128906), C23 yes (kappa_2 = -0.128906)
+    barrier: 1 piece(s), [10] terms, poles [], t0 = -4.8785314782857512; Q = [-1.3, 1.3] x [-1.3, 1.3] contains C12 = 0 in its interior: True; kreq = 0.01 >= 0: True
+    collisions in the chart about C12 (interval): C13 at xi in (1.4142135623730745, 1.4142135623731158), C23 at xi in (-1.4142135623731158, -1.4142135623730745), eta = 0; on opposite sides of C12: True
+    Sum m_i m_j b_ij = ((-1.2490009027033013e-14, 1.1435297153639114e-14), (-1.0658141036401504e-14, 1.0658141036401504e-14)) contains 0 and the weights m_i m_j a_ij > 0: True (the origin lies inside the triangle of the collisions, so every equator arc is shorter than pi)
+  triple (1, 0.5, 0.45): barrier barrier_1_0.5_0.45.json, stutter stutter_1_0.5_0.45.json
+    masses in both certificates are the doubles nearest to (1, 0.5, 0.45); each interval [prev double, next double] used by the checker contains the decimal value exactly
+    exact (rational) facts: masses > 0: True; no waist at any end, m_k^2 (m_i + m_j)^3 > m_i^2 m_j^2 M: C12 yes (kappa_2 = -0.602885), C13 yes (kappa_2 = -1.665030), C23 yes (kappa_2 = -36.053213)
+    barrier: 1 piece(s), [16] terms, poles [], t0 = -0.74698878888265563; Q = [-1.4, 1.4] x [-1.4, 1.4] contains C12 = 0 in its interior: True; kreq = 0.05 >= 0: True
+    collisions in the chart about C12 (interval): C13 at xi in (2.9439202887758484, 2.9439202887760474), C23 at xi in (-1.471960144387996, -1.4719601443879533), eta = 0; on opposite sides of C12: True
+    Sum m_i m_j b_ij = ((-5.606626274357041e-15, 5.162537064506979e-15), (-3.1641356201816965e-15, 3.1641356201816965e-15)) contains 0 and the weights m_i m_j a_ij > 0: True (the origin lies inside the triangle of the collisions, so every equator arc is shorter than pi)
+  triple (1, 0.2, 0.19): barrier barrier_1_0.2_0.19.json, stutter stutter_1_0.2_0.19.json
+    masses in both certificates are the doubles nearest to (1, 0.2, 0.19); each interval [prev double, next double] used by the checker contains the decimal value exactly
+    exact (rational) facts: masses > 0: True; no waist at any end, m_k^2 (m_i + m_j)^3 > m_i^2 m_j^2 M: C12 yes (kappa_2 = -0.914676), C13 yes (kappa_2 = -2.829284), C23 yes (kappa_2 = -1927.967820)
+    barrier: 1 piece(s), [38] terms, poles [-1.2096106376585989], t0 = -0.1215575148198193; Q = [-1.12, 1.95] x [-1.85, 1.85] contains C12 = 0 in its interior: True; kreq = 0.1 >= 0: True
+    collisions in the chart about C12 (interval): C13 at xi in (6.048053188292372, 6.0480531882936095), C23 at xi in (-1.2096106376586124, -1.2096106376585851), eta = 0; on opposite sides of C12: True
+    Sum m_i m_j b_ij = ((-3.691491556878646e-15, 3.7608804959177186e-15), (-1.332267629550188e-15, 1.332267629550188e-15)) contains 0 and the weights m_i m_j a_ij > 0: True (the origin lies inside the triangle of the collisions, so every equator arc is shorter than pi)
+    pole of P at xi = -1.2096106376585989, eta = 0; C23 enclosure (-1.2096106376586124, -1.2096106376585851) contains it: True (only 'pole outside Q' is required, stage D)
+STAGE A PASS (0.0 s)
+STAGE C (1, 0.5, 0.45): (I) K < 0 outside sigma_0; code md5 02b5f86e6672612e135384d9f0124c3b, stage source md5 464882f7b2903f08565c782d280710a8; input barrier_1_0.5_0.45.json md5 0d60707f5189cf18dd7a8a604b27dab8
+D:\nature-math\waist-cert\logs\mutations\checker_m10\verify\waist_check.py:65: RuntimeWarning: invalid value encountered in multiply
+  p = [self.lo * o.lo, self.lo * o.hi, self.hi * o.lo, self.hi * o.hi]
+  (I) chart of C12 (half-side 1.5): Q > 0 on 0 boxes, 3186 outside the cell, 909 inside D (tau > t0, interval), depth 0; all covered; the 4095 leaves partition the 64 x 64 root grid of the square exactly (integer check): False
+  (I) chart of C13 (half-side 1.5): Q > 0 on 209291 boxes, 5120 outside the cell, 7718 inside D (tau > t0, interval), depth 8; all covered; the 222129 leaves partition the 64 x 64 root grid of the square exactly (integer check): False
+  (I) chart of C23 (half-side 1.5): Q > 0 on 383837 boxes, 7108 outside the cell, 8190 inside D (tau > t0, interval), depth 9; all covered; the 399135 leaves partition the 64 x 64 root grid of the square exactly (integer check): False
+  (I) K < 0 on P minus D: NOT PROVED (593128 boxes, min Q.lo 2.828e-08, 34.5 s)
+STAGE C (1, 0.5, 0.45) FAIL (34.5 s)
+  FAIL C (1_0.5_0.45): (I) not proved: chart of C12: cover is not a partition of the square [-1.5, 1.5]^2: 1 gaps (tree nodes with no leaf and no children); leaf area 4095 != area of Q 4096 (units of the finest box); uncovered, e.g. (depth, i, j) [(0, 32, 32)]; chart of C13: cover is not a partition of the square [-1.5, 1.5]^2: 1 gaps (tree nodes with no leaf and no children); leaf area 268369920 != area of Q 268435456 (units of the finest box); uncovered, e.g. (depth, i, j) [(0, 32, 32)]; chart of C23: cover is not a partition of the square [-1.5, 1.5]^2: 1 gaps (tree nodes with no leaf and no children); leaf area 1073479680 != area of Q 1073741824 (units of the finest box); uncovered, e.g. (depth, i, j) [(0, 32, 32)]
+CHECK ALL FAIL stage C: C (1_0.5_0.45): (I) not proved: chart of C12: cover is not a partition of the square [-1.5, 1.5]^2: 1 gaps (tree nodes with no leaf and no children); leaf area 4095 != area of Q 4096 (units of the finest box); uncovered, e.g. (depth, i, j) [(0, 32, 32)]; chart of C13: cover is not a partition of the square [-1.5, 1.5]^2: 1 gaps (tree nodes with no leaf and no children); leaf area 268369920 != area of Q 268435456 (units of the finest box); uncovered, e.g. (depth, i, j) [(0, 32, 32)]; chart of C23: cover is not a partition of the square [-1.5, 1.5]^2: 1 gaps (tree nodes with no leaf and no children); leaf area 1073479680 != area of Q 1073741824 (units of the finest box); uncovered, e.g. (depth, i, j) [(0, 32, 32)] (34.6 s)
+exit code 1 (35 s); a mutation is rejected when the exit code is 1 and the last checker line is CHECK ALL FAIL

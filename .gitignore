@@ -6,3 +6,4 @@ __pycache__/
 *.synctex.gz
 words/out/**/*
 !words/out/**/.gitkeep
+!waist-cert/**/*.log

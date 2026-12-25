@@ -1,0 +1,13 @@
+r 0.9275 angle 5.0764: sympy S_cyl / r^2 = -1.122686458134e+01, checker T in [-1.122686458134e+01, -1.122686458133e+01] contains
+r 0.6117 angle 1.7957: sympy S_cyl / r^2 = -1.629100273214e+02, checker T in [-1.629100273214e+02, -1.629100273214e+02] contains
+r 0.1088 angle 2.4088: sympy S_cyl / r^2 = -1.105911345623e+01, checker T in [-1.105911345623e+01, -1.105911345623e+01] contains
+r 0.4952 angle 0.2845: sympy S_cyl / r^2 = -2.925561041119e+02, checker T in [-2.925561041119e+02, -2.925561041118e+02] contains
+r 0.1031 angle 6.2780: sympy S_cyl / r^2 = -1.081718718952e+01, checker T in [-1.081718718952e+01, -1.081718718952e+01] contains
+r 0.7611 angle 1.4735: sympy S_cyl / r^2 = -8.805639179548e+01, checker T in [-8.805639179549e+01, -8.805639179548e+01] contains
+r 0.5241 angle 6.1210: sympy S_cyl / r^2 = -3.562018642643e+02, checker T in [-3.562018642643e+02, -3.562018642643e+02] contains
+r 1.0285 angle 5.3045: sympy S_cyl / r^2 = -5.951629396465e-01, checker T in [-5.951629396472e-01, -5.951629396458e-01] contains
+r 0.4777 angle 3.0978: sympy S_cyl / r^2 = -2.844737411678e+02, checker T in [-2.844737411678e+02, -2.844737411678e+02] contains
+r 0.7876 angle 0.3820: sympy S_cyl / r^2 = -3.128956160331e+02, checker T in [-3.128956160331e+02, -3.128956160330e+02] contains
+r 0.6556 angle 1.7056: sympy S_cyl / r^2 = -1.468871214958e+02, checker T in [-1.468871214958e+02, -1.468871214958e+02] contains
+r 1.0088 angle 0.4035: sympy S_cyl / r^2 = -5.800874568484e+00, checker T in [-5.800874568487e+00, -5.800874568481e+00] contains
+max relative difference 6.34e-15

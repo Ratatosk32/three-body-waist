@@ -1,0 +1,27 @@
+{
+ "claim": "the family (1, 1, m3): waist-family/FAMILY.md section 8, (a)-(c), on the range of the manifest",
+ "checker": "verify/waist_family_check.py",
+ "files": [
+  {
+   "file": "A057.json",
+   "kind": "tau",
+   "source": "waist-family/taus/A057.json",
+   "sha256": "a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a"
+  },
+  {
+   "file": "A060.json",
+   "kind": "tau",
+   "source": "waist-family/taus/A060.json",
+   "sha256": "e62d4fd8bb992f3df702bba5491afda2aba57f6868c12104b232a3a7ac8c92af"
+  },
+  {
+   "file": "manifest.json",
+   "kind": "manifest",
+   "source": [
+    "waist-family/runs/final.json",
+    "waist-family/runs/ext.json"
+   ],
+   "sha256": "2e5f94bb6bdc0b8f35b43e88521c34707fa32567d317d7ea194e7e9e4626f5a1"
+  }
+ ]
+}

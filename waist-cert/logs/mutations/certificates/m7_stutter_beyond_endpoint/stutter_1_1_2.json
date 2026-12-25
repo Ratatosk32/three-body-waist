@@ -1,0 +1,39 @@
+{
+ "masses": [
+  1,
+  1,
+  2
+ ],
+ "hemisphere": "w3 > 0",
+ "family": "circles through two equator points: tau = dihedral angle at their chord, measured from the arc",
+ "arcs": [
+  {
+   "name": "arc 1 replaced: circles through C12 and a point t = 0.15 beyond C13 (towards C23)",
+   "points": [
+    "C12",
+    {
+     "beyond": "C13",
+     "toward": "C23",
+     "tan": 0.15
+    }
+   ],
+   "avoid": "C23"
+  },
+  {
+   "name": "arc 2 (C12-C23)",
+   "points": [
+    "C12",
+    "C23"
+   ],
+   "avoid": "C13"
+  },
+  {
+   "name": "arc 3 (C13-C23)",
+   "points": [
+    "C13",
+    "C23"
+   ],
+   "avoid": "C12"
+  }
+ ]
+}

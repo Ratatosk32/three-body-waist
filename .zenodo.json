@@ -1,5 +1,5 @@
 {
-  "title": "A waist at the binary collision: two-letter syzygy orbits of the strong-force three-body problem",
+  "title": "Waists at binary collisions and a mass threshold for two-letter orbits of the strong-force three-body problem",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -9,14 +9,17 @@
       "affiliation": "Independent researcher"
     }
   ],
-  "description": "<p>For the planar three-body problem with the strong-force potential U = sum m_i m_j / r_ij^2 at zero energy and zero angular momentum, the solutions are the geodesics of Montgomery's Jacobi-Maupertuis metric on the shape sphere minus the three binary collisions. We compute the leading curvature at a binary collision, K = kappa_2 rho^2 with kappa_2 in closed form, the leading coefficient of Montgomery's curvature formula at the collision. When kappa_2 &gt; 0, i.e. m_k^2 (m_i + m_j)^3 &lt; m_i^2 m_j^2 M, the end has a waist and the two-letter syzygy class (ij) is realised by a collision-free solution, periodic up to rotation, whose action lies below the cylinder's circumference. At most one end can have a waist; for masses (1, 1, m) the threshold is m* = (1 + sqrt 65)/16. We compute these orbits (all hyperbolic), show that they are born from the cylinder at the threshold with constants in closed form, give a Gauss-Bonnet proof for equal masses, and reduce the converse to three conditions, the first proved by interval arithmetic and the other two checked numerically; a map of the mass triangle agrees with the criterion at all grid points. The record contains the paper, an independent verification supplement with certificates and saved outputs, and the research code. The searches, computations and scripts were carried out with the assistance of a large language model.</p>",
+  "description": "<p>For the planar three-body problem with the strong-force potential U = sum m_i m_j / r_ij^2, Montgomery showed that the solutions with zero energy, zero angular momentum and constant moment of inertia are the geodesics of a complete metric on the shape sphere minus the three binary collisions, and that for equal masses the two-letter syzygy classes ...ijij..., the loops around a single binary collision, are not realised. We show that for unequal masses they can be. The curvature at a binary collision is K = kappa_2 rho^2 + O(rho^3) with kappa_2 in closed form. When kappa_2 &gt; 0 the end has a waist: the loops close to the collision are shorter than its asymptotic cylinder, and minimisation gives a collision-free solution, periodic up to rotation, with syzygy sequence exactly ...ijij.... At most one end, that of the two heaviest bodies, can have a waist. For masses (1, 1, m), 0 &lt; m &le; 3, the class (12) is realised if and only if m &lt; m* = (1 + sqrt 65)/16 (about 0.5664); the part m &ge; m* is computer-assisted, by interval arithmetic with the mass as a parameter. We also prove that for all masses no geodesic other than the collinear ones has stutters (repeated syzygy letters), by a maximum principle for the circles through two collisions.</p><p>The computer-assisted parts, the threshold for m* &le; m &le; 3 and the exclusion of the class (12) at five mass triples, two of them with unequal masses m_1 and m_2, are verified in outward-rounded interval arithmetic by three checkers that read the certificates as untrusted data and share no code with the programs that found them. The record contains the paper, the certificates, the checkers and their reference logs, the sympy derivations, containment and mutation tests, and a cross-check of the interval arithmetic in Arb on 120,639 accepted boxes, with no failure. The computed orbits, the approach of their actions to the birth law at the threshold (whose lower bound is proved), and the map of the mass triangle are numerical and labelled as such; the numerical checkers and the research code are included. The work was done with the assistance of an AI coding agent, as stated in the paper.</p>",
   "keywords": [
     "three-body problem",
     "strong force",
     "syzygy sequences",
     "Jacobi-Maupertuis metric",
     "closed geodesics",
-    "computer-assisted proof"
+    "binary collisions",
+    "computer-assisted proof",
+    "interval arithmetic",
+    "Arb"
   ],
   "license": "cc-by-4.0",
   "language": "eng"

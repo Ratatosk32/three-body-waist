@@ -1,0 +1,30 @@
+mutation g5b_centre_leaf_dropped: checker: check_centre drops the first proved piece of every round from its leaf list (a gap in the cover of B0 x mass interval); must fail the partition check
+$ python logs/mutations/band/checker_g5b_centre_leaf_dropped/verify/waist_band_check.py certificates/band
+stage G, the band [m*, 0.567] of the family (1, 1, m): python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\certificates\band
+STAGE G0: inputs; checker waist_band_check.py md5 9b10e00eda3e4355505912492d0d0752 sha256 f62425abffa4f1837486900afa95c2bc383246776f62911301f1494ed863fa63; source md5 of the proof functions 87863eea9599c315d1403c03c7f5e64a; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}, (c3) {'mindepth': 4, 'maxdepth': 10, 'max_rest': 20000}
+  header ..\..\..\..\certificates\band\HEADER.json: md5 b928caa6b1fec27b506792eca7590bc4, sha256 4658bd68dda32101f9edbc64c96f89d7076318e6ba6ce73d418bb63605f3251d, 2 files
+    B1.json (tau): md5 2d880d2e84fbbb2ed461256e09e8b6df, sha256 a9761005535b222b117b5b0336ea29dce2c763b9df2903832f6797b057c5f4d3 = header
+    manifest.json (manifest): md5 15d9f628a118fe54247d08d33c3028a4, sha256 4ce0b483289302cd9a503f223e78628db85f07be197ffcaa960d727491940880 = header
+    tau B1.json: 10 monomials [[0, 0], [0, 2], [0, 4], [0, 6], [2, 0], [2, 2], [2, 4], [4, 0], [4, 2], [6, 0]], t0 = -0.9420131447249447
+  manifest manifest.json: masses (m1, m2) = (1, 1), m3 in [0.56639, 0.567], kreq 0, rectangle [-1.6, 1.6, -2.0, 2.0], I_split 1, centre root cells i in [31, 33), j in [31, 33); claimed range [m*, 0.567]
+STAGE G0 PASS (0.5 s)
+  m3 in [0.56639, 0.567] (exact decimals) is enclosed by the floats [0.56639, 0.5670000000000001]; G3, G4 and G5 are certified on the whole float interval
+STAGE G1: (c1) T(0, m) <= 0, exact rational algebra, no floating point; source md5 2c1d7af0db34a1baba0bac499cb2a8a9
+  T(0, m) is computed by centre_T0_exact, a separate exact rational re-implementation of eq:T at zeta = 0, not by the checker's interval formulas (coeffs, chart_w_V, T_formula are not used here): it re-derives the pair constants c, a, b0 from m1, m2, m as rational functions of m (B^2 written as m_j^2/(M12^2 mu12)) and evaluates eq:T at r2 = 0, w0 = -1, w1 = 0, where tau_u = 1, tau_chi = 0, H_chichi = 0, so T = p_u = -Psi/(2F); with m1 = 1, m2 = 1: numerator ['0', '0', '16', '16', '-60', '-32'], denominator ['0', '0', '16', '16', '4'] (coefficients of 1, m, m^2, ...)
+  checked against the closed form T(0, m) = -(8 m^2 - m - 2)/(m + 2) (BAND.md; re-derived independently by sympy from the physical body positions in the stage G review, waist-greview/c1_identity.py), as the identity T(0, m) (m + 2) = -(8 m^2 - m - 2) of polynomials over Q: True; G3 also checks that the checker's interval T at zeta = 0 contains this exact value at both float mass ends
+  q(m) = 8 m^2 - m - 2 has q(0) = -2 < 0 < 8 = leading coefficient, so exactly one positive root m* = (1 + sqrt 65)/16, and for rational m > 0: T(0, m) <= 0 <=> q(m) >= 0 <=> m >= m*: True; q(0.56639) < 0 < q(0.566392), so 0.56639 < m* < 0.566392: True
+  at the ends of the mass interval: q(56639/100000) = -11179/1250000000 (< 0), q(567/1000) = 307/62500 (>= 0); T(0, 56639/100000) = 11179/3207987500, T(0, 567/1000) = -614/320875 (exact)
+  the centre statement is restricted to m in [m*, 567/1000]: for m in [56639/100000, m*) T(0, m) > 0 exactly, so T > 0 at points next to C12 (T is continuous) and (b') of Lemma 13' fails; nothing in this run is a claim for those masses, where the class (12) is realised (Theorem 7)
+STAGE G1 PASS (0.1 s)
+STAGE G2: (c2) grad T(0, m) = 0 by symmetry, checked on the input data; source md5 c67c011be7ac7d417b83a5105e8386e2
+  m1 = m2 (exact rationals 1, 1): True; every xi-exponent of P even: True; every eta-exponent even: True; the checker's enclosures of the pairs 13 and 23 have equal c, a, b0 and opposite b1 (bit for bit): True
+  hence V depends on zeta only through r2 = |zeta|^2 and w1 = -2 xi/(1 + r2), and xi -> -xi exchanges the two pair terms: V and P are even in xi and in eta, both reflections are isometries of g fixing tau, T is even in xi and in eta, and grad_zeta T(0, m) = 0 for every m
+STAGE G2 PASS (0.0 s)
+STAGE G3: (c3) Hess_zeta T negative definite and tau_u > 0 on B0 x [0.56639, 0.5670000000000001]; B0 = [-0.050000000000000044, 0.050000000000000044] x [-0.0625, 0.0625], the union of the root cells i in [31, 33), j in [31, 33) of the (II') grid; source md5 991af0fb2972d3032ab1abbcdbdde1de
+  0 in the interior of B0: True
+  (c3) cover: NOT a partition of B0 x mass interval [0.56639, 0.5670000000000001]: 1 gaps (nodes with no leaf and no children), e.g. (space depth, i, j, mass depth, k) [(4, 0, 0, 0, 0)]; sum of the exact leaf volumes / volume of the domain = 0.9990234375, not 1
+  (c3) NOT PROVED: 1024 pieces, 4 rounds, 0 mass splits, per round (round, proved, open) [(0, 0, 4), (1, 0, 16), (2, 0, 64), (3, 0, 256), (4, 1024, 0)]; on every proved piece T_xixi <= -0.6667, T_etaeta <= -0.7546, T_xixi T_etaeta - T_xieta^2 >= 0.4928, tau_u >= 1.0000; T <= 2.466e-03 on them (T(0, m) > 0 for m < m* is allowed here)
+STAGE G3 FAIL (0.7 s)
+  FAIL G3: (c3) not proved on B0 (the pieces do not partition B0 x mass interval)
+CHECK G FAIL stage G3: G3: (c3) not proved on B0 (the pieces do not partition B0 x mass interval) (1.4 s)
+exit code 1 (2 s); a mutation is rejected when the exit code is 1 and the last line is CHECK G FAIL

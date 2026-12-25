@@ -1,0 +1,5 @@
+1. Hess_g tau(v,v) from Christoffel symbols minus the conformal formula S: 0
+2. tau = -log|zeta|: S - ( -(zeta.grad F) / (2 F |zeta|^4) ) = 0
+3. r F_r / F - sin(rho) (2 cot rho + d_rho log U) = 0 ; at 7 sample rho: 0.e-139
+4. S_cyl (sympy differentiation of tau = u + |zeta|^2 P in (u, chi), psi = log(2F)/2) vs |zeta|^2 T (checker formula), 6 random polynomials P, V and points: max relative difference 0
+5. at zeta = 0: T(0) = (-2*V*a + c)/c  (= -Psi(0)/(2F(0)), Psi(0) = 2V(0) - c/a)

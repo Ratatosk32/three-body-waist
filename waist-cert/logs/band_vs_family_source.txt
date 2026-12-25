@@ -1,0 +1,127 @@
+verify\waist_family_check.py: md5 dbb11cd7d01b4dfdfcf0eca0dab3832d
+verify\waist_band_check.py: md5 dabc553b821cbc48cc7e2e82b369ba30
+byte-identical in both (55): = HERE, = INF, = LEAF_FIELDS, = LEAF_TYPES, = LN2, = NAMES, = ROOT, = SEARCH_I, = SEARCH_II, D1, Iv, Jet, P_value, T_and_tu, T_dm3, T_formula, T_mass_centred, Vm_jet, _down, _ingredients, _iv, _log_point, _up, base_jets, chart_w_V, check_I, check_cover, coeffs, coeffs_dm3, cover_text, dyadic_edges, evaluate_Q, exact_bounds, exact_volume, float_enclosure, frames, inside_D, iv_log, join_leaves, load_tau, mass_pieces, masses_iv, md5_file, md5_source, outside_cell, poly_derivs, refine, root_grid, sha256_file, split_space, symmetry_gate, take, tau_mv, tau_value, tiling
+changed (5): = CODE_NAMES, = ENTRY_KEYS, = PROOF_FUNCS, check_II, main
+stage F only, not in stage G (7): = CODE_DISCARDED, CODE_PROVED, CODE_OUTSIDE, CODE_IN_D, chain_exact, check_entry, parse_entries, stage_F0, stage_F1, stage_F2
+stage G only, new (28): = CENTRE_KEYS, = CODE_DISCARDED, CODE_PROVED, CODE_OUTSIDE, CODE_IN_D, CODE_CENTRE, = QSTAR, = SEARCH_C, J2, RatFn, TJ, V_taylor, centre_T0_at_floats, centre_T0_exact, centre_grids, centre_hessian, check_centre, gate_c1, gate_c2, hessian_ok, hessian_refuted, poly_add, poly_eval, poly_mul, poly_trim, reread_centre, stage_G0, stage_G1, stage_G2, stage_G3, stage_G4, stage_G5
+--- diff of = CODE_NAMES
+--- stage F
++++ stage G
+@@ -2 +2 @@
+-              CODE_IN_D: "inside D"}
++              CODE_IN_D: "inside D", CODE_CENTRE: "set aside as a root cell of the centre box B0"}
+--- diff of = ENTRY_KEYS
+--- stage F
++++ stage G
+@@ -1 +1 @@
+-ENTRY_KEYS = {"tau", "m", "kreq", "L", "I_split"}
++ENTRY_KEYS = {"tau", "m", "kreq", "L", "I_split", "centre_cells"}
+--- diff of = PROOF_FUNCS
+--- stage F
++++ stage G
+@@ -5 +5,4 @@
+-               float_enclosure, load_tau, check_entry]
++               float_enclosure, load_tau, J2, TJ, V_taylor, centre_hessian, hessian_ok, hessian_refuted, check_centre,
++               reread_centre, centre_T0_at_floats,
++               poly_trim, poly_add, poly_mul, poly_eval, RatFn, centre_T0_exact, gate_c1, gate_c2, centre_grids,
++               stage_G0, stage_G1, stage_G2, stage_G3, stage_G4, stage_G5]
+--- diff of check_II
+--- stage F
++++ stage G
+@@ -1 +1 @@
+-def check_II(m, tau, L, n0=64, maxdepth=16, max_rest=3_000_000, kreq=0.0, log=print):
++def check_II(m, tau, L, n0=64, maxdepth=16, max_rest=3_000_000, kreq=0.0, log=print, centre=None):
+@@ -51,0 +52,8 @@
++    n_centre = 0
++    if centre is not None:
++        ci0, ci1, cj0, cj1 = centre
++        cen = (I0 >= ci0) & (I0 < ci1) & (J0 >= cj0) & (J0 < cj1)
++        n_centre = int(cen.sum())
++        leaves.append(take(cen, CODE_CENTRE, SL, I0, J0, ML, KK, X0, X1, Y0, Y1, M0, M1))
++        keep = ~cen
++        X0, X1, Y0, Y1, M0, M1, SL, ML, I0, J0, KK = (a[keep] for a in (X0, X1, Y0, Y1, M0, M1, SL, ML, I0, J0, KK))
+@@ -124 +132 @@
+-               per_depth=per_depth, counter=counter)
++               per_depth=per_depth, counter=counter, n_centre=n_centre, gx=gx, gy=gy)
+@@ -137 +145,2 @@
+-        p = check_cover(join_leaves(leaves), gx, gy, mlo, mhi, (CODE_DISCARDED, CODE_PROVED))
++        p = check_cover(join_leaves(leaves), gx, gy, mlo, mhi,
++                        (CODE_DISCARDED, CODE_PROVED) + (() if centre is None else (CODE_CENTRE,)))
+--- diff of main
+--- stage F
++++ stage G
+@@ -3,2 +3,2 @@
+-    if not args or args[0].startswith("--"):
+-        print("usage: python verify/waist_family_check.py <family_certificate_dir> [--entries 0,9,17 | none]")
++    if len(args) != 1 or args[0].startswith("--"):
++        print("usage: python verify/waist_band_check.py <band_certificate_dir>")
+@@ -8,2 +8,2 @@
+-    print(f"stage F, the family (1, 1, m): python {platform.python_version()} numpy {np.__version__} "
+-          f"{platform.platform()}; certificates {certdir}; arguments {args[1:]}", flush=True)
++    print(f"stage G, the band [m*, 0.567] of the family (1, 1, m): python {platform.python_version()} numpy "
++          f"{np.__version__} {platform.platform()}; certificates {certdir}", flush=True)
+@@ -13,21 +13,2 @@
+-    inp, fails = stage_F0(certdir, log)
+-    if fails:
+-        for f in fails:
+-            log("  " + f)
+-        log(f"CHECK F FAIL stage F0: {fails[0]} ({time.time() - t:.1f} s)")
+-        sys.exit(1)
+-    man = inp["man"]
+-    n = len(man["entries"])
+-    sel = None
+-    if "--entries" in args:
+-        try:
+-            sel = parse_entries(args[args.index("--entries") + 1], n)
+-        except (IndexError, ValueError) as e:
+-            log(f"CHECK F FAIL: bad --entries ({e})")
+-            sys.exit(2)
+-    fails += stage_F1(man, log)
+-    fails += stage_F2(certdir, inp, sel, log)
+-    dt = time.time() - t
+-    claim = (f"for every m3 in [{man['cover'][0]}, {man['cover'][1]}] and masses (1, 1, m3), (a)-(c) of the family "
+-             f"proposition with the tau, rectangle and kappa = kreq of an entry containing m3")
+-    if fails:
++
++    def stop(fails):
+@@ -36 +17,2 @@
+-        log(f"CHECK F FAIL stage {', '.join(sorted({f.split(':')[0] for f in fails}))}: {fails[0]} ({dt:.1f} s)")
++        log(f"CHECK G FAIL stage {', '.join(sorted({f.split(':')[0] for f in fails}))}: {fails[0]} "
++            f"({time.time() - t:.1f} s)")
+@@ -38,4 +20,32 @@
+-    if sel is None:
+-        log(f"CHECK F PASS: {claim}; all {n} entries recomputed ({dt:.1f} s)")
+-    else:
+-        log(f"CHECK F PARTIAL PASS (entries {sel} of {n} recomputed; not a check of the whole claim) ({dt:.1f} s)")
++    inp, fails = stage_G0(certdir, log)
++    if fails:
++        stop(fails)
++    e = inp["man"]["entry"]
++    _, _, flo, fhi = exact_bounds(*e["m"])
++    mfl = (float(inp["m1"]), float(inp["m2"]), (flo, fhi))
++    log(f"  m3 in [{e['m'][0]}, {e['m'][1]}] (exact decimals) is enclosed by the floats [{flo!r}, {fhi!r}]; G3, G4 "
++        f"and G5 are certified on the whole float interval")
++    f1, below = stage_G1(inp, log)
++    f2 = stage_G2(inp, mfl, log)
++    if f1 or f2:
++        stop(f1 + f2)
++    f3, g3 = stage_G3(inp, mfl, log)
++    if f3:
++        stop(f3)
++    f4, _ = stage_G4(inp, mfl, g3, log)
++    if f4:
++        stop(f4)
++    f5 = stage_G5(inp, log)
++    if f5:
++        stop(f5)
++    m12 = inp["man"]["m12"]
++    if below:
++        log(f"  NO CLAIM for m3 in [{e['m'][0]}, m*): G3-G5 hold there too, but T(0, m3) > 0 (G1), so T > 0 near C12, "
++            f"(b') of Lemma 13' fails and the run proves nothing about those masses; the class (12) is realised "
++            f"there (Theorem 7)")
++    lo_txt = "m* = (1 + sqrt 65)/16" if below else e["m"][0]
++    log(f"CHECK G PASS: for masses ({m12[0]}, {m12[1]}, m3) and every m3 in [{lo_txt}, {e['m'][1]}]: (c1) T(0, m3) "
++        f"<= 0, (c2) grad T(0, m3) = 0, (c3) Hess T negative definite and tau_u > 0 on B0, tau < t0 on the boundary "
++        f"of the rectangle, T < 0 and tau_u > 0 on every (II') box not discarded, and K < 0 outside D, for the tau "
++        f"{e['tau']} (sha256 {inp['sha']}) and the rectangle {list(inp['L'])}; hence (a) and (b') of Lemma 13' and "
++        f"(I) of Proposition 12 ({time.time() - t:.1f} s)")

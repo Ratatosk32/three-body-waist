@@ -1,0 +1,2 @@
+sample points whose point enclosure of T, d_u tau or tau is not inside the box enclosure: 0 (must be 0)
+median (box enclosure width) / (sampled range of T) by box side: [(0.05, 4574.024744837884), (0.01, 94.59949364515217), (0.002, 9.901592465480359)]

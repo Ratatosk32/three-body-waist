@@ -1,0 +1,36 @@
+mutation f2_dm3_wrong_sign: checker copy: coeffs_dm3: d(A^2)/dm3 with the wrong sign; certificates unchanged
+$ python logs/mutations/family/checker_f2_dm3_wrong_sign/verify/waist_family_check.py certificates/family --entries 0
+stage F, the family (1, 1, m): python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\certificates\family; arguments ['--entries', '0']
+STAGE F0: inputs; checker waist_family_check.py md5 7da666d28f9b7be052fd6c9bbb5be606 sha256 d5375ff8686ade7b00307a3e77ed664040b4eafd4cb3a0f77ba7070a2a01eb55; source md5 of the proof functions 2cb2765ab8a8e7897d2135967803cf7b; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}
+  header ..\..\..\..\certificates\family\HEADER.json: md5 3dacb2fd6409b1df1530be80915e616a, sha256 e0da6dd6ec7a6df783ce4a27416ea28464fd566402eeecc0b5e25c8538f588b9, 3 files
+    A057.json (tau): md5 d327b7e192cb31bb92d78c2440b532ac, sha256 a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a = header
+    A060.json (tau): md5 0affdd830178a97ba69aec093cea1fde, sha256 e62d4fd8bb992f3df702bba5491afda2aba57f6868c12104b232a3a7ac8c92af = header
+    manifest.json (manifest): md5 dc07dd282b337253ea9906a72a45d51e, sha256 bf0bef7cf31fe945508b9bd00fed3d80e36e4ad9621cd9713b27bd9abff59c02 = header
+    tau A057.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.1211609881747971; every xi-exponent even: True
+    tau A060.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.37872106038810344; every xi-exponent even: True
+  manifest manifest.json: claimed range m3 in [0.567, 1.22], 18 entries; tau files used: ['A057.json', 'A060.json']; listed but unused: []
+STAGE F0 PASS (0.3 s)
+STAGE F1: chaining of the mass endpoints, exact rationals; source md5 fb5b11d2839ef0f1c2bb917a362e8cca
+  sorted endpoints: 0.567, 0.568, 0.572, 0.578, 0.587, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1., 1.05, 1.07, 1.12, 1.17, 1.22
+  [0.567, 1.22] is the union of the 18 closed entries, consecutive entries sharing exactly one endpoint (no gap, no overlap): True
+STAGE F1 PASS (0.0 s)
+STAGE F2: every selected entry recomputed from scratch, (II') then (I); source md5 2cb2765ab8a8e7897d2135967803cf7b; entries [0]
+[entry 1/18] m3 in [0.567, 0.568], tau A057.json (sha256 a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a)
+  m3 in [0.567, 0.568] (exact decimals, enclosed by [0.567, 0.5680000000000001]), m1 = m2 = 1; tau A057.json, 10 monomials, t0 = 0.1211609881747971; kreq 0.0005 (= 0.0005); rectangle (-1.6, 1.6, -2.0, 2.0); I_split 1; C23 by symmetry: True (m1 == m2 as floats: True, every xi-exponent of P even: True)
+  boundary ring of the rectangle [-1.6, 1.6] x [-2.0, 2.0] (16384 boxes): tau < t0 on all: True; max tau.hi 0.104480 vs t0 0.121161
+  C13, C23 in the chart at xi in [(2.1261262078757706, 2.1279224804856813), (-2.1279224804856813, -2.1261262078757706)]: outside the square (so D contains no other collision, and D, a star-shaped set in the square, misses arc 3 = the real axis beyond them): True
+D:\nature-math\waist-cert\logs\mutations\family\checker_f2_dm3_wrong_sign\verify\waist_family_check.py:62: RuntimeWarning: invalid value encountered in multiply
+  p = [self.lo * o.lo, self.lo * o.hi, self.hi * o.lo, self.hi * o.hi]
+  (II') cover: 528412 leaves partition rectangle x mass interval [0.567, 0.5680000000000001] exactly: integer tiling of the (space, mass) cells (space depth <= 6, mass depth <= 16, 21 rounds, no gap, no overlap), every box and mass interval is the float image of its cell, exact volume sum = volume of the domain; 2.8 s
+  (II') PROVED; 503916 boxes proved, 24496 discarded, 20 rounds (space level 4, 26424 mass splits), 293.4 s; T <= -7.5378e-05, tau_u >= 0.3063, k_g/r^2 >= 5.0000e-04 (acceptance: T.hi < 0, tau_u.lo > 0, -T.hi >= 0.0005 (sqrt(2F)|grad tau|^3).hi); on the boxes wholly in D: T <= -7.5378e-05, k_g/r^2 >= 5.0000e-04
+    worst box (xi, eta, side) (0.014062500000000012, 1.751953125, 0.0031250000000000028); per level [(0, 400, 0, 3696), (1, 2116, 2676, 9992), (2, 4636, 11284, 23952), (3, 4516, 39972, 50792), (4, 5164, 115940, 78752), (5, 4996, 293540, 8504), (6, 2652, 20152, 3404), (7, 16, 3880, 3080), (8, 0, 3596, 2620), (9, 0, 3304, 1968), (10, 0, 2148, 1788), (11, 0, 2552, 1032), (12, 0, 1372, 692), (13, 0, 872, 512), (14, 0, 600, 424), (15, 0, 512, 336), (16, 0, 392, 280), (17, 0, 308, 252), (18, 0, 304, 200), (19, 0, 288, 112), (20, 0, 224, 0)]
+  (I) chart of C12 (half-side 1.5): Q > 0 on 0 boxes, 3172 outside the cell, 924 inside D (tau > t0, interval), 0 rounds, 0 mass splits so far; all covered; cover: 4096 leaves partition the square [-1.5, 1.5]^2 x mass interval [0.567, 0.5680000000000001] exactly: integer tiling of the (space, mass) cells (space depth <= 0, mass depth <= 0, 1 rounds, no gap, no overlap), every box and mass interval is the float image of its cell, exact volume sum = volume of the domain; 0.0 s; root grid identical to check_family's X0 + 2 Lk / n0: True
+  (I) chart of C13 (half-side 1.5): Q > 0 on 31764 boxes, 3954 outside the cell, 12664 inside D (tau > t0, interval), 16 rounds, 26964 mass splits so far; all covered; cover: 48382 leaves partition the square [-1.5, 1.5]^2 x mass interval [0.567, 0.5680000000000001] exactly: integer tiling of the (space, mass) cells (space depth <= 5, mass depth <= 13, 17 rounds, no gap, no overlap), every box and mass interval is the float image of its cell, exact volume sum = volume of the domain; 0.2 s; root grid identical to check_family's X0 + 2 Lk / n0: True
+  (I) chart of C23: not run. m1 = m2, so the pairs 13 and 23 have equal c, a, b0 and opposite b1, V is even in w1, and the reflection w1 -> -w1 (xi -> -xi in the chart about C12: the swap 1 <-> 2 composed with the mirror image) is an isometry of g exchanging the frames, hence the cells, of C13 and C23; tau is even in xi, so it fixes D. It maps the cell of C13 minus D onto the cell of C23 minus D
+  (I) K < 0 outside D: PROVED on 1 equal subinterval(s) (31764 boxes, min Q.lo 7.283e-09, 14.0 s)
+  entry 0 [0.567, 0.568]: PROVED (307.5 s)
+  over the 1 proved entries: k_g/r^2 >= 5.0000e-04, T <= -7.5378e-05, tau_u >= 0.3063, min Q.lo 7.283e-09; boxes (II') 503916, (I) 31764; leaves checked (II') 528412, (I) 52478; 5.1 min
+  tau A057.json: proved on 1 entries; kreq ['0.0005']; tau_u >= 0.3063; rectangles [(-1.6, 1.6, -2.0, 2.0)]
+STAGE F2 PASS
+CHECK F PARTIAL PASS (entries [0] of 18 recomputed; not a check of the whole claim) (308.2 s)
+exit code 0 (308 s); a mutation is rejected when the exit code is 1 and the last line is CHECK F FAIL

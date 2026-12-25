@@ -1,0 +1,11 @@
+mutation f4b_tau_corrupted_no_rehash: the same corrupted A057.json, header not re-hashed
+$ python verify/waist_family_check.py logs/mutations/family/certificates/f4b_tau_corrupted_no_rehash --entries 0
+stage F, the family (1, 1, m): python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\logs\mutations\family\certificates\f4b_tau_corrupted_no_rehash; arguments ['--entries', '0']
+STAGE F0: inputs; checker waist_family_check.py md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce; source md5 of the proof functions d3acbf440c1a4d74c88217ee5375db74; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}
+  header logs\mutations\family\certificates\f4b_tau_corrupted_no_rehash\HEADER.json: md5 3dacb2fd6409b1df1530be80915e616a, sha256 e0da6dd6ec7a6df783ce4a27416ea28464fd566402eeecc0b5e25c8538f588b9, 3 files
+    A057.json (tau): md5 61c4f5bdd048b0fafe3d81bd9fcb6ae5, sha256 c9680fbc17c5bbbacfca20ca8d66df6b89738ab190eaa55880ec41af2e13f377 != header a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a
+    A060.json (tau): md5 0affdd830178a97ba69aec093cea1fde, sha256 e62d4fd8bb992f3df702bba5491afda2aba57f6868c12104b232a3a7ac8c92af = header
+    manifest.json (manifest): md5 dc07dd282b337253ea9906a72a45d51e, sha256 bf0bef7cf31fe945508b9bd00fed3d80e36e4ad9621cd9713b27bd9abff59c02 = header
+  F0: sha256 of A057.json is c9680fbc17c5bbbacfca20ca8d66df6b89738ab190eaa55880ec41af2e13f377, header says a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a
+CHECK F FAIL stage F0: F0: sha256 of A057.json is c9680fbc17c5bbbacfca20ca8d66df6b89738ab190eaa55880ec41af2e13f377, header says a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a (0.5 s)
+exit code 1 (1 s); a mutation is rejected when the exit code is 1 and the last line is CHECK F FAIL

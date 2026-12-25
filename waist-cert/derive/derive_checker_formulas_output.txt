@@ -1,0 +1,4 @@
+1. N for phi = (1/2) log 2F(xi, s) - (1/2) log s (F1 = dF/dxi at fixed s, F2 = dF/ds) minus the checker's 1 + ab/s + B: 0
+2. checker's F_xi|s and F_s against sympy differentiation of F = beta0/(1+s) + V s/(1+s)^2: 0 0
+3. checker's Q (first principles: U from the paper's affine r_ij^2) vs the closed form N of section 2 with beta_k from verify_converse.py's coefficients and chart, 3 triples x 3 arcs x 3 charts x 20 points: max rel diff 1.70e-11
+ALL ZERO

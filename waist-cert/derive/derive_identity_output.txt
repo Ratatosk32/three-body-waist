@@ -1,0 +1,7 @@
+1. Hess_g tau(v, v) - (b - a)^3 eta N / |P|^4 for a general conformal factor phi(xi, eta): 0
+2. N for U = (1+s) Sum beta_k/|zeta-c_k|^2 minus the closed form (symbolic beta_k, c_k, a, b): 0
+3. chordal identity 1 - p.w = 2|zeta - c'|^2/((1+s)(1+c'^2)) for the chart w(zeta) and p = w(c'): 0 ; |w| = 1: 0
+4. r_k^2 = a_k + b_k.w (paper's coefficients): |b_k| - a_k: [0, 0, 0] ; Sum m_i m_j b_k = [0, 0, 0] ; Sum m_i m_j a_k - M = 0
+   so with b_k = -a_k c_k: Sum (m_i m_j a_k) c_k = 0, positive weights, origin inside the collision triangle
+5. sign: the complement-arc tau (sigma = -1) has Hess = -(b-a)^3 eta N/|P|^4: 0
+ALL ZERO

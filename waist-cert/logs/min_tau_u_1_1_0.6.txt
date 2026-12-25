@@ -1,0 +1,1 @@
+barrier_1_1_0.6.json: (II') proved True, min d_u tau.lo 0.2900302952497889, max T.hi -0.00020787252651249482, min k 0.003002428653402152

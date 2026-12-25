@@ -1,0 +1,83 @@
+stage F stitch: certificates D:\nature-math\waist-cert\certificates\family; checker verify\waist_family_check.py md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce; stitch family_stitch.py sha256 a85079c2ae97b160b727d7efae8016c9cace51322691edb29c567ec65884b8d6
+  This is a stitch of logs written by the checker itself, not a single run: every entry's F2 result is taken from a log of the frozen checker whose entry inputs equal the final manifest's, or recomputed now by the checker.
+STAGE F0: inputs; checker waist_family_check.py md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce; source md5 of the proof functions d3acbf440c1a4d74c88217ee5375db74; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}
+  header certificates\family\HEADER.json: md5 3f5ac4fc5751d3686f673c62a72545f9, sha256 1df400ac2b54cc823ea63286d0ad7454a393cc32a4d9cc88723571ad518b307a, 7 files
+    A057.json (tau): md5 d327b7e192cb31bb92d78c2440b532ac, sha256 a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a = header
+    A060.json (tau): md5 0affdd830178a97ba69aec093cea1fde, sha256 e62d4fd8bb992f3df702bba5491afda2aba57f6868c12104b232a3a7ac8c92af = header
+    B2.json (tau): md5 7ca4a53c59af322512e54bceb577a13b, sha256 3181b3f2ce2d3fb56879b13c950884cb591b21e076c71a1528b5c52d77255ba9 = header
+    C1.json (tau): md5 a671c5732dd50eb5b00cd312759fac02, sha256 7f94957ea0b201ddcc1fea0b1183df7ff7e210d42a113a62900100315711e72c = header
+    C3.json (tau): md5 950b937a74614de39ad110a6cddfe458, sha256 da81191bb9a560107526fc2de62c3a77f81fe5145241870a376c39e914667e1e = header
+    C4.json (tau): md5 a2a12b406db38a94ab74f83b6bbb0c7e, sha256 95d2c89cc0c91a770c96c134c66c26e6b395b2fbc9057b3f64b90aec3e4579cb = header
+    manifest.json (manifest): md5 d4e244268a35095329a7f00be6c877dd, sha256 1509cfd584386f9522c618a76facbf3d3d4a2ece7226d4fc931484031edfb40a = header
+    tau A057.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.1211609881747971; every xi-exponent even: True
+    tau A060.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.37872106038810344; every xi-exponent even: True
+    tau B2.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = -4.878531478285751; every xi-exponent even: True
+    tau C1.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = -5.983955021961481; every xi-exponent even: True
+    tau C3.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = -13.36125751660661; every xi-exponent even: True
+    tau C4.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = -2.8042161910668786; every xi-exponent even: True
+  manifest manifest.json: claimed range m3 in [0.567, 3.0], 43 entries; tau files used: ['A057.json', 'A060.json', 'B2.json', 'C1.json', 'C3.json', 'C4.json']; listed but unused: []
+STAGE F0 PASS (0.1 s)
+STAGE F1: chaining of the mass endpoints, exact rationals; source md5 fb5b11d2839ef0f1c2bb917a362e8cca
+  sorted endpoints: 0.567, 0.568, 0.572, 0.578, 0.587, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1., 1.05, 1.07, 1.12, 1.17, 1.22, 1.22078, 1.22156, 1.24156, 1.26156, 1.27156, 1.32156, 1.38156, 1.46156, 1.56156, 1.66156, 1.76156, 1.86156, 1.96156, 2.06156, 2.16156, 2.2, 2.26, 2.34, 2.44, 2.54, 2.64, 2.74, 2.84, 2.94, 3.
+  [0.567, 3.0] is the union of the 43 closed entries, consecutive entries sharing exactly one endpoint (no gap, no overlap): True
+STAGE F1 PASS (0.0 s)
+STITCH DERIV: derivative-containment test started on these certificates (PID 25740), output logs\stitch\deriv_containment_output.txt
+STITCH F2a: checker logs read: 10
+  log interim\logs\shard1.txt: sha256 a1f647bd416c3bab843635b0547a60ef2c3ea8791e3be48e9acc92a93c8863fb, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 8 entry results; last line: CHECK F PARTIAL PASS (entries [0, 4, 5, 10, 13, 14, 16, 22] of 26 recomputed; not a check of the whole claim) (4459.8 s)
+  log interim\logs\shard2.txt: sha256 45c3db4eaac1cb3cd38f4b3f5e967cbdc06bac2d98bb86636686d874768c0c89, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 9 entry results; last line: CHECK F PARTIAL PASS (entries [2, 3, 7, 9, 11, 18, 20, 21, 23] of 26 recomputed; not a check of the whole claim) (5193.2 s)
+  log interim\logs\shard3.txt: sha256 a6c253e09d6ebd744a4dfbfe32f2859d04dfa908bfcfc5ac010b392d134e3194, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 9 entry results; last line: CHECK F PARTIAL PASS (entries [1, 6, 8, 12, 15, 17, 19, 24, 25] of 26 recomputed; not a check of the whole claim) (5408.4 s)
+  log interim\logs\shard4.txt: sha256 5420d3ca4a5a6c8f23b08df4e5a5a93cc02f6b5c72bba87f6a0c4004842fd47f, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 3 entry results; last line: CHECK F PARTIAL PASS (entries [27, 29, 34] of 38 recomputed; not a check of the whole claim) (1282.1 s)
+  log interim\logs\shard5.txt: sha256 57cde8a4039eb6243b65ca6e4b7e54e3e14ddb9303d076078ee52e3e925af01e, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 3 entry results; last line: CHECK F PARTIAL PASS (entries [28, 30, 35] of 38 recomputed; not a check of the whole claim) (1299.1 s)
+  log interim\logs\shard6.txt: sha256 f00b500fa44871c752f5d312238fbdea8ba87ded9a623fa26aaff77a5b4c787b, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 3 entry results; last line: CHECK F PARTIAL PASS (entries [26, 31, 37] of 38 recomputed; not a check of the whole claim) (1430.9 s)
+  log interim\logs\shard7.txt: sha256 06c680c26737650e08166a5256ed9fa701d3cfa10af8e4b65273da667f3d600e, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 3 entry results; last line: CHECK F PARTIAL PASS (entries [32, 33, 36] of 38 recomputed; not a check of the whole claim) (1281.2 s)
+  log interim\logs\shard8.txt: sha256 f2a184b211c88c345745e389f1b6e0e0431ea994e9a740302d41d901975897b3, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 2 entry results; last line: CHECK F PARTIAL PASS (entries [38, 41] of 42 recomputed; not a check of the whole claim) (1406.0 s)
+  log interim\logs\shard9.txt: sha256 c100260f70f2c31fe7982c1536a0073d330b8f01731a71ed7a825e5dd4f59a5b, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 2 entry results; last line: CHECK F PARTIAL PASS (entries [39, 40] of 42 recomputed; not a check of the whole claim) (1382.5 s)
+  log logs\stitch\new_shard1_20261225-123315.txt: sha256 ac85735dec97059be94faa917d8fdb08380b79c9c4502e0ebe9585a2a7d9ba1f, checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce, 1 entry results; last line: CHECK F PARTIAL PASS (entries [42] of 43 recomputed; not a check of the whole claim) (418.8 s)
+STITCH F2b: entries without a checker log: none
+STITCH DERIV: logs\stitch\deriv_containment_output.txt sha256 8fffa420b5249e548bdec621b34b3deb26b92a659f23cfcee1b6f22468bf726d; DERIVATIVE CONTAINMENT PASS: 0 of 41424 high-precision values outside the checker's enclosures (394 s); frozen checker: True; every tau of the manifest tested: True
+STITCH F2c: per entry (q, m3, tau, result, source log, (II') boxes / mass splits, (I) boxes, T <=, tau_u >=, k_g/r^2 >=, min Q.lo, time)
+  0 [0.567, 0.568] A057.json: PROVED in interim\logs\shard1.txt; 485960 / 8192, 31764, -7.5649e-05, 0.3063, 5.0000e-04, 7.283e-09, 259.2 s
+  1 [0.568, 0.572] A057.json: PROVED in interim\logs\shard3.txt; 527600 / 39252, 97540, -1.4699e-04, 0.3063, 1.0000e-03, 9.607e-09, 293.4 s
+  2 [0.572, 0.578] A057.json: PROVED in interim\logs\shard2.txt; 533880 / 52324, 147514, -1.4880e-04, 0.3063, 1.0000e-03, 1.989e-10, 311.3 s
+  3 [0.578, 0.587] A057.json: PROVED in interim\logs\shard2.txt; 577340 / 101992, 196272, -1.3417e-04, 0.3063, 1.0000e-03, 1.008e-09, 370.9 s
+  4 [0.587, 0.6] A057.json: PROVED in interim\logs\shard1.txt; 654036 / 187012, 272862, -1.2543e-04, 0.3063, 1.0000e-03, 3.483e-09, 454.0 s
+  5 [0.6, 0.65] A060.json: PROVED in interim\logs\shard1.txt; 888668 / 642312, 900692, -6.1476e-05, 0.2907, 1.0000e-03, 2.457e-09, 885.3 s
+  6 [0.65, 0.7] A060.json: PROVED in interim\logs\shard3.txt; 787604 / 553864, 862484, -6.6465e-05, 0.2907, 1.0000e-03, 1.794e-09, 816.4 s
+  7 [0.7, 0.75] A060.json: PROVED in interim\logs\shard2.txt; 739600 / 510568, 835172, -7.1373e-05, 0.2907, 1.0000e-03, 2.740e-09, 770.0 s
+  8 [0.75, 0.8] A060.json: PROVED in interim\logs\shard3.txt; 694756 / 465880, 806910, -7.7352e-05, 0.2907, 1.0000e-03, 8.287e-09, 690.9 s
+  9 [0.8, 0.85] A060.json: PROVED in interim\logs\shard2.txt; 678656 / 446956, 794410, -8.2980e-05, 0.2907, 1.0000e-03, 1.937e-09, 672.7 s
+  10 [0.85, 0.9] A060.json: PROVED in interim\logs\shard1.txt; 678364 / 440720, 777692, -8.7494e-05, 0.2907, 1.0000e-03, 2.161e-09, 650.8 s
+  11 [0.9, 0.95] A060.json: PROVED in interim\logs\shard2.txt; 686604 / 440432, 760748, -9.2811e-05, 0.2907, 1.0000e-03, 3.885e-10, 593.1 s
+  12 [0.95, 1.] A060.json: PROVED in interim\logs\shard3.txt; 708104 / 452040, 758442, -9.7241e-05, 0.2907, 1.0000e-03, 4.838e-09, 623.8 s
+  13 [1., 1.05] A060.json: PROVED in interim\logs\shard1.txt; 741628 / 474088, 740372, -1.0108e-04, 0.2907, 1.0000e-03, 6.892e-10, 627.1 s
+  14 [1.05, 1.07] A060.json: PROVED in interim\logs\shard1.txt; 399880 / 127528, 315334, -1.1668e-04, 0.2907, 1.0000e-03, 3.364e-09, 296.2 s
+  15 [1.07, 1.12] A060.json: PROVED in interim\logs\shard3.txt; 821288 / 530876, 767906, -9.8980e-05, 0.2909, 1.0000e-03, 7.393e-09, 698.5 s
+  16 [1.12, 1.17] A060.json: PROVED in interim\logs\shard1.txt; 902940 / 590620, 735662, -9.5079e-05, 0.2909, 1.0000e-03, 5.222e-09, 883.8 s
+  17 [1.17, 1.22] A060.json: PROVED in interim\logs\shard3.txt; 1046220 / 697920, 751954, -9.4458e-05, 0.2909, 1.0000e-03, 7.272e-11, 973.8 s
+  18 [1.22, 1.22078] B2.json: PROVED in interim\logs\shard2.txt; 794840 / 1684, 2037606, -1.2544e-04, 0.2959, 1.0000e-03, 3.756e-11, 954.0 s
+  19 [1.22078, 1.22156] B2.json: PROVED in interim\logs\shard3.txt; 795000 / 2120, 1986544, -1.2564e-04, 0.2959, 1.0000e-03, 1.506e-11, 808.3 s
+  20 [1.22156, 1.24156] C1.json: PROVED in interim\logs\shard2.txt; 30288 / 2336, 2590618, -1.3880e+00, 1.0000, 1.0000e-02, 5.031e-11, 756.7 s
+  21 [1.24156, 1.26156] C1.json: PROVED in interim\logs\shard2.txt; 30308 / 2548, 2538912, -1.4412e+00, 1.0000, 1.0000e-02, 1.874e-10, 578.3 s
+  22 [1.26156, 1.27156] C1.json: PROVED in interim\logs\shard1.txt; 29040 / 1556, 1421690, -1.4975e+00, 1.0000, 1.0000e-02, 6.220e-12, 403.1 s
+  23 [1.27156, 1.32156] C3.json: PROVED in interim\logs\shard2.txt; 94020 / 22700, 741788, -8.4967e-02, 1.0000, 3.0000e-03, 1.042e-08, 185.7 s
+  24 [1.32156, 1.38156] C3.json: PROVED in interim\logs\shard3.txt; 97948 / 28764, 895560, -9.7463e-02, 1.0000, 3.0000e-03, 8.924e-10, 224.0 s
+  25 [1.38156, 1.46156] C3.json: PROVED in interim\logs\shard3.txt; 106764 / 39572, 1228890, -8.5306e-02, 1.0000, 3.0000e-03, 3.208e-09, 279.0 s
+  26 [1.46156, 1.56156] C3.json: PROVED in interim\logs\shard6.txt; 110016 / 45028, 1447198, -9.8209e-02, 1.0000, 3.0001e-03, 1.419e-09, 379.8 s
+  27 [1.56156, 1.66156] C3.json: PROVED in interim\logs\shard4.txt; 100544 / 36588, 1582926, -1.2085e-01, 1.0000, 3.0007e-03, 1.698e-09, 408.1 s
+  28 [1.66156, 1.76156] C3.json: PROVED in interim\logs\shard5.txt; 99552 / 35740, 1577064, -1.3178e-01, 1.0000, 3.0000e-03, 3.504e-11, 401.5 s
+  29 [1.76156, 1.86156] C3.json: PROVED in interim\logs\shard4.txt; 95540 / 31824, 1662702, -1.5074e-01, 1.0000, 3.0000e-03, 1.613e-09, 422.1 s
+  30 [1.86156, 1.96156] C3.json: PROVED in interim\logs\shard5.txt; 94792 / 31060, 1630586, -1.3455e-01, 1.0000, 3.0000e-03, 2.669e-09, 414.6 s
+  31 [1.96156, 2.06156] C3.json: PROVED in interim\logs\shard6.txt; 94200 / 30524, 1741964, -1.4233e-01, 1.0000, 3.0002e-03, 3.713e-09, 408.1 s
+  32 [2.06156, 2.16156] C3.json: PROVED in interim\logs\shard7.txt; 94688 / 30968, 1765862, -1.9530e-01, 1.0000, 3.0001e-03, 3.488e-09, 440.4 s
+  33 [2.16156, 2.2] C3.json: PROVED in interim\logs\shard7.txt; 70312 / 6496, 737830, -3.4070e-01, 1.0000, 3.0000e-03, 7.477e-09, 175.6 s
+  34 [2.2, 2.26] C4.json: PROVED in interim\logs\shard4.txt; 379064 / 33964, 1327104, -6.2491e-04, 0.2518, 3.0000e-03, 3.061e-10, 451.5 s
+  35 [2.26, 2.34] C4.json: PROVED in interim\logs\shard5.txt; 393820 / 50444, 1464612, -6.8744e-04, 0.2518, 3.0000e-03, 4.629e-09, 482.7 s
+  36 [2.34, 2.44] C4.json: PROVED in interim\logs\shard7.txt; 416244 / 74832, 1916428, -6.6613e-04, 0.2518, 3.0000e-03, 2.515e-09, 664.9 s
+  37 [2.44, 2.54] C4.json: PROVED in interim\logs\shard6.txt; 404592 / 65216, 1931066, -6.2169e-04, 0.2518, 3.0000e-03, 5.511e-11, 642.6 s
+  38 [2.54, 2.64] C4.json: PROVED in interim\logs\shard8.txt; 397320 / 59268, 2078624, -6.2996e-04, 0.2518, 3.0000e-03, 4.099e-09, 701.1 s
+  39 [2.64, 2.74] C4.json: PROVED in interim\logs\shard9.txt; 392152 / 54360, 2047510, -6.1552e-04, 0.2518, 3.0000e-03, 1.854e-10, 691.2 s
+  40 [2.74, 2.84] C4.json: PROVED in interim\logs\shard9.txt; 388404 / 50488, 2053932, -5.1747e-04, 0.2518, 3.0000e-03, 3.640e-09, 691.0 s
+  41 [2.84, 2.94] C4.json: PROVED in interim\logs\shard8.txt; 389320 / 50536, 2073916, -6.9315e-04, 0.2518, 3.0000e-03, 1.923e-09, 704.5 s
+  42 [2.94, 3.] C4.json: PROVED in logs\stitch\new_shard1_20261225-123315.txt; 358548 / 19800, 1323898, -5.6841e-04, 0.2518, 3.0000e-03, 5.240e-08, 418.5 s
+  checker time summed over the entries: 392.6 min; stitch wall time 395.4 s
+STITCH F PASS: for every m3 in [0.567, 3.0] and masses (1, 1, m3), (a)-(c) of the family proposition with the tau, rectangle and kappa = kreq of an entry containing m3; F0 and F1 run now; F2 of all 43 entries by the checker md5 dbb11cd7d01b4dfdfcf0eca0dab3832d (43 from earlier checker logs, 0 recomputed now); derivative containment PASS

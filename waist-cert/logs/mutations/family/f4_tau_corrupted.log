@@ -1,0 +1,32 @@
+mutation f4_tau_corrupted: A057.json: coefficient of eta^2 multiplied by 1.3 (-0.47237151312609055 -> -0.6140829670639177); header re-hashed, so only the recomputation can catch it
+$ python verify/waist_family_check.py logs/mutations/family/certificates/f4_tau_corrupted --entries 0
+stage F, the family (1, 1, m): python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\logs\mutations\family\certificates\f4_tau_corrupted; arguments ['--entries', '0']
+STAGE F0: inputs; checker waist_family_check.py md5 dbb11cd7d01b4dfdfcf0eca0dab3832d sha256 0ae91d2e1f6b93accf8675cb390e7c43aedaa279e4647de6c94b304e991f46ce; source md5 of the proof functions d3acbf440c1a4d74c88217ee5375db74; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}
+  header logs\mutations\family\certificates\f4_tau_corrupted\HEADER.json: md5 ee07f64317b7577b0a1b4c80e60799fa, sha256 510435166bc19c4657f0c85c947f20053fc249d9b2cc9a7769eec5e5f9beaefc, 3 files
+    A057.json (tau): md5 61c4f5bdd048b0fafe3d81bd9fcb6ae5, sha256 c9680fbc17c5bbbacfca20ca8d66df6b89738ab190eaa55880ec41af2e13f377 = header
+    A060.json (tau): md5 0affdd830178a97ba69aec093cea1fde, sha256 e62d4fd8bb992f3df702bba5491afda2aba57f6868c12104b232a3a7ac8c92af = header
+    manifest.json (manifest): md5 dc07dd282b337253ea9906a72a45d51e, sha256 bf0bef7cf31fe945508b9bd00fed3d80e36e4ad9621cd9713b27bd9abff59c02 = header
+    tau A057.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.1211609881747971; every xi-exponent even: True
+    tau A060.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.37872106038810344; every xi-exponent even: True
+  manifest manifest.json: claimed range m3 in [0.567, 1.22], 18 entries; tau files used: ['A057.json', 'A060.json']; listed but unused: []
+STAGE F0 PASS (0.2 s)
+STAGE F1: chaining of the mass endpoints, exact rationals; source md5 fb5b11d2839ef0f1c2bb917a362e8cca
+  sorted endpoints: 0.567, 0.568, 0.572, 0.578, 0.587, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1., 1.05, 1.07, 1.12, 1.17, 1.22
+  [0.567, 1.22] is the union of the 18 closed entries, consecutive entries sharing exactly one endpoint (no gap, no overlap): True
+STAGE F1 PASS (0.0 s)
+STAGE F2: every selected entry recomputed from scratch, (II') then (I); source md5 d3acbf440c1a4d74c88217ee5375db74; entries [0]
+[entry 1/18] m3 in [0.567, 0.568], tau A057.json (sha256 c9680fbc17c5bbbacfca20ca8d66df6b89738ab190eaa55880ec41af2e13f377)
+  m3 in [0.567, 0.568] (exact decimals, enclosed by [0.567, 0.5680000000000001]), m1 = m2 = 1; tau A057.json, 10 monomials, t0 = 0.1211609881747971; kreq 0.0005 (= 0.0005); rectangle (-1.6, 1.6, -2.0, 2.0); I_split 1; C23 by symmetry: True (m1 == m2 as floats: True, every xi-exponent of P even: True)
+  boundary ring of the rectangle [-1.6, 1.6] x [-2.0, 2.0] (16384 boxes): tau < t0 on all: True; max tau.hi 0.104223 vs t0 0.121161
+  C13, C23 in the chart at xi in [(2.1261262078757706, 2.1279224804856813), (-2.1279224804856813, -2.1261262078757706)]: outside the square (so D contains no other collision, and D, a star-shaped set in the square, misses arc 3 = the real axis beyond them): True
+D:\nature-math\waist-cert\verify\waist_family_check.py:62: RuntimeWarning: invalid value encountered in multiply
+  p = [self.lo * o.lo, self.lo * o.hi, self.hi * o.lo, self.hi * o.hi]
+  (II') NOT PROVED; 1880 boxes proved, 3036 discarded, 1 rounds (space level 1, 4 mass splits), 1.4 s; T <= -4.0754e-04, tau_u >= 0.6701, k_g/r^2 >= 6.8863e-04 (acceptance: T.hi < 0, tau_u.lo > 0, -T.hi >= 0.0005 (sqrt(2F)|grad tau|^3).hi); on the boxes wholly in D: T <= -4.0754e-04, k_g/r^2 >= 6.8863e-04
+    worst box (xi, eta, side) (0.6125, 0.515625, 0.02499999999999991); per level [(0, 2212, 48, 1836), (1, 824, 1832, 4680)]
+    certified counterexample, search stopped: box centre (-0.43749999999999994, -1.046875), side 0.025, mass [0.567, 0.5680000000000001], certainly in D (tau.lo - t0 = +2.467e-02); T over the piece in [+2.2177e-02, +1.1713e+00], tau_u in [+1.3568, +1.5191], T at the mid mass 0.5675 in [+2.4654e-02, +1.1688e+00]; box contains C12: False
+    4680 boxes not proved at r in (0.02000976324197766, 1.5145163470973169), angle in (-3.131262442549915, 3.131262442549915), a failed box contains C12: True; e.g. (xi, eta, T.hi) [(-1.4875, -0.109375, 27.14584785252377), (-1.4875, -0.046875, 20.934740680429037), (-1.4875, 0.015625, 18.077898582999605), (-1.4875, 0.078125, 23.971210854795878), (-1.4875, 0.140625, 30.412473329492133)]
+  entry 0 [0.567, 0.568]: NOT PROVED: (II') not proved (certified counterexample), a failed box contains C12 (1.4 s)
+STAGE F2 FAIL
+  FAIL F2: entry 0 [0.567, 0.568]: (II') not proved (certified counterexample), a failed box contains C12
+CHECK F FAIL stage F2: F2: entry 0 [0.567, 0.568]: (II') not proved (certified counterexample), a failed box contains C12 (1.7 s)
+exit code 1 (2 s); a mutation is rejected when the exit code is 1 and the last line is CHECK F FAIL

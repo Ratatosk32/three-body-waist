@@ -1,0 +1,23 @@
+g1_p20_plus_0.3: CHECK G FAIL stage G3: G3: (c3) not proved on B0 (certified counterexample) (1.6 s)
+g2_A057: CHECK G FAIL stage G3: G3: (c3) not proved on B0 (certified counterexample) (1.7 s)
+g3_upper_below_mstar: CHECK G FAIL stage G1: G1: (c1) gate: T(0, m) <= 0 holds for no m in [0.5663, 0.56639] (the upper end is below m* = (1 + sqrt 65)/16), or the identity failed (1.1 s)
+g3b_claim_below_mstar: CHECK G FAIL stage G1: G1: manifest claim ['0.56639', '0.567'] is not the range the gate allows, ['m*', '0.567'] (1.2 s)
+g4_odd_xi_term: CHECK G FAIL stage G2: G2: (c2) gate: m1 != m2, or a monomial of P odd in xi or in eta, or the pair enclosures not symmetric (0.9 s)
+g4b_odd_eta_term: CHECK G FAIL stage G2: G2: (c2) gate: m1 != m2, or a monomial of P odd in xi or in eta, or the pair enclosures not symmetric (0.8 s)
+g4c_unequal_masses: CHECK G FAIL stage G1, G2: G1: (c1) gate: T(0, m) <= 0 holds for no m in [0.56639, 0.567] (the upper end is below m* = (1 + sqrt 65)/16), or the identity failed (0.8 s)
+g5a_centre_leaves_dropped: CHECK G FAIL stage G4: G4: (II') not proved on the rectangle minus B0: B0 and the leaves do not partition rectangle x mass interval (7.3 s)
+g5b_centre_leaf_dropped: CHECK G FAIL stage G3: G3: (c3) not proved on B0 (the pieces do not partition B0 x mass interval) (1.4 s)
+g5c_set_aside_larger: CHECK G FAIL stage G4: G4: the set-aside cells differ from the B0 of G3 (9.4 s)
+g6_hash_corrupted: CHECK G FAIL stage G0: G0: sha256 of B1.json is a12c18d4ef15ab57484fab3af8e1e8d8bc964f84ef2bda9c4af4255c0a1285f3, header says a9761005535b222b117b5b0336ea29dce2c763b9df2903832f6797b057c5f4d3 (0.6 s)
+rA_third_order_factor: CHECK G PASS: for masses (1, 1, m3) and every m3 in [m* = (1 + sqrt 65)/16, 0.567]: (c1) T(0, m3) <= 0, (c2) grad T(0, m3) = 0, (c3) Hess T negative definite and tau_u > 0 on B0, tau < t0 on the boundary of the rectangle, T < 0 and tau_u > 
+rA_third_order_factor containment: CENTRE CONTAINMENT FAIL: 3690 of 22400 values or box pairs outside or disjoint (228 s)
+rB1_B0_larger_in_G3: CHECK G FAIL stage G3: G3: (c3) re-read pass failed: the leaves do not partition the B0 re-built from the manifest x mass interval (2.1 s)
+rB1_B0_larger_in_G3 containment: CENTRE CONTAINMENT PASS: 0 of 22400 values or box pairs outside or disjoint (235 s)
+rB2_B0_shrunk_in_G3_eval: CHECK G FAIL stage G3: G3: (c3) re-read pass failed: on 1024 of 1024 leaves the re-evaluated enclosures of T, Txx, Txy, Tyy, det, tu differ from the enclosures the search accepted (the search did not evaluate the box and mass interval it re
+rB2_B0_shrunk_in_G3_eval containment: CENTRE CONTAINMENT FAIL: 241 of 22400 values or box pairs outside or disjoint (235 s)
+rC_det_sign: CHECK G PASS: for masses (1, 1, m3) and every m3 in [m* = (1 + sqrt 65)/16, 0.567]: (c1) T(0, m3) <= 0, (c2) grad T(0, m3) = 0, (c3) Hess T negative definite and tau_u > 0 on B0, tau < t0 on the boundary of the rectangle, T < 0 and tau_u > 
+rC_det_sign containment: CENTRE CONTAINMENT FAIL: 255 of 22400 values or box pairs outside or disjoint (237 s)
+rD_J2_sq_xx: CHECK G PASS: for masses (1, 1, m3) and every m3 in [m* = (1 + sqrt 65)/16, 0.567]: (c1) T(0, m3) <= 0, (c2) grad T(0, m3) = 0, (c3) Hess T negative definite and tau_u > 0 on B0, tau < t0 on the boundary of the rectangle, T < 0 and tau_u > 
+rD_J2_sq_xx containment: CENTRE CONTAINMENT FAIL: 525 of 22400 values or box pairs outside or disjoint (245 s)
+rF_G3_midpoint_mass_only: CHECK G FAIL stage G3: G3: (c3) re-read pass failed: on 1024 of 1024 leaves the re-evaluated enclosures of T, Txx, Txy, Tyy, det, tu differ from the enclosures the search accepted (the search did not evaluate the box and mass interval it re
+rF_G3_midpoint_mass_only containment: CENTRE CONTAINMENT PASS: 0 of 22400 values or box pairs outside or disjoint (232 s)

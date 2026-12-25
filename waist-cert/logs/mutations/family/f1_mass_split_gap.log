@@ -1,0 +1,31 @@
+mutation f1_mass_split_gap: checker copy: the upper child of every mass split starts at c + (a1 - c)/4 instead of c, so (c, c + (a1 - c)/4) is never examined; certificates unchanged
+$ python logs/mutations/family/checker_f1_mass_split_gap/verify/waist_family_check.py certificates/family --entries 0
+stage F, the family (1, 1, m): python 3.11.4 numpy 2.4.6 Windows-10-10.0.26200-SP0; certificates D:\nature-math\waist-cert\certificates\family; arguments ['--entries', '0']
+STAGE F0: inputs; checker waist_family_check.py md5 e24f3ac906fb7ffbaa69facdcc6d6834 sha256 3b5c8178605856517a724d48fb3502fc209d67ffa10912d83d05decf7267eefa; source md5 of the proof functions 4f39791018970ab477645d7a63362916; search (II') {'n0': 64, 'maxdepth': 16, 'max_rest': 3000000}, (I) {'n0': 64, 'maxdepth': 14, 'max_rest': 400000}
+  header ..\..\..\..\certificates\family\HEADER.json: md5 3dacb2fd6409b1df1530be80915e616a, sha256 e0da6dd6ec7a6df783ce4a27416ea28464fd566402eeecc0b5e25c8538f588b9, 3 files
+    A057.json (tau): md5 d327b7e192cb31bb92d78c2440b532ac, sha256 a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a = header
+    A060.json (tau): md5 0affdd830178a97ba69aec093cea1fde, sha256 e62d4fd8bb992f3df702bba5491afda2aba57f6868c12104b232a3a7ac8c92af = header
+    manifest.json (manifest): md5 dc07dd282b337253ea9906a72a45d51e, sha256 bf0bef7cf31fe945508b9bd00fed3d80e36e4ad9621cd9713b27bd9abff59c02 = header
+    tau A057.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.1211609881747971; every xi-exponent even: True
+    tau A060.json: 10 monomials [(0, 0), (0, 2), (0, 4), (0, 6), (2, 0), (2, 2), (2, 4), (4, 0), (4, 2), (6, 0)], t0 = 0.37872106038810344; every xi-exponent even: True
+  manifest manifest.json: claimed range m3 in [0.567, 1.22], 18 entries; tau files used: ['A057.json', 'A060.json']; listed but unused: []
+STAGE F0 PASS (0.3 s)
+STAGE F1: chaining of the mass endpoints, exact rationals; source md5 fb5b11d2839ef0f1c2bb917a362e8cca
+  sorted endpoints: 0.567, 0.568, 0.572, 0.578, 0.587, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1., 1.05, 1.07, 1.12, 1.17, 1.22
+  [0.567, 1.22] is the union of the 18 closed entries, consecutive entries sharing exactly one endpoint (no gap, no overlap): True
+STAGE F1 PASS (0.0 s)
+STAGE F2: every selected entry recomputed from scratch, (II') then (I); source md5 4f39791018970ab477645d7a63362916; entries [0]
+[entry 1/18] m3 in [0.567, 0.568], tau A057.json (sha256 a1af1a43524d2fd57c65f62cacf99bef16d8faafee1d2042bab630e29d047a7a)
+  m3 in [0.567, 0.568] (exact decimals, enclosed by [0.567, 0.5680000000000001]), m1 = m2 = 1; tau A057.json, 10 monomials, t0 = 0.1211609881747971; kreq 0.0005 (= 0.0005); rectangle (-1.6, 1.6, -2.0, 2.0); I_split 1; C23 by symmetry: True (m1 == m2 as floats: True, every xi-exponent of P even: True)
+  boundary ring of the rectangle [-1.6, 1.6] x [-2.0, 2.0] (16384 boxes): tau < t0 on all: True; max tau.hi 0.104480 vs t0 0.121161
+  C13, C23 in the chart at xi in [(2.1261262078757706, 2.1279224804856813), (-2.1279224804856813, -2.1261262078757706)]: outside the square (so D contains no other collision, and D, a star-shaped set in the square, misses arc 3 = the real axis beyond them): True
+D:\nature-math\waist-cert\logs\mutations\family\checker_f1_mass_split_gap\verify\waist_family_check.py:62: RuntimeWarning: invalid value encountered in multiply
+  p = [self.lo * o.lo, self.lo * o.hi, self.hi * o.lo, self.hi * o.hi]
+  (II') cover: NOT a partition of rectangle x mass interval [0.567, 0.5680000000000001]: 5532 leaves whose box x mass interval is not the image of their integer cell, e.g. leaf (1, 24, 60, 1, 1) has box [-1.0, -0.9750000000000001] x [-0.125, -0.09375] x mass [0.567625, 0.5680000000000001], its cell gives [-1.0, -0.9750000000000001] x [-0.125, -0.09375] x [0.5675, 0.5680000000000001]; sum of the exact leaf volumes / volume of the domain = 0.9978562848264118, not 1
+  (II') NOT PROVED; 483300 boxes proved, 24496 discarded, 17 rounds (space level 4, 5532 mass splits), 296.5 s; T <= -7.5715e-05, tau_u >= 0.3063, k_g/r^2 >= 5.0000e-04 (acceptance: T.hi < 0, tau_u.lo > 0, -T.hi >= 0.0005 (sqrt(2F)|grad tau|^3).hi); on the boxes wholly in D: T <= -7.5715e-05, k_g/r^2 >= 5.0000e-04
+    worst box (xi, eta, side) (-0.04218750000000004, -1.748046875, 0.0031250000000000028); per level [(0, 400, 0, 3696), (1, 2116, 2632, 10036), (2, 4636, 11408, 23916), (3, 4516, 40624, 50092), (4, 5164, 117084, 76232), (5, 4996, 291280, 5740), (6, 2652, 17224, 804), (7, 16, 1344, 480), (8, 0, 788, 260), (9, 0, 444, 124), (10, 0, 192, 64), (11, 0, 92, 44), (12, 0, 44, 44), (13, 0, 60, 28), (14, 0, 40, 16), (15, 0, 24, 8), (16, 0, 12, 4), (17, 0, 8, 0)]
+  entry 0 [0.567, 0.568]: NOT PROVED: (II') not proved (296.5 s)
+STAGE F2 FAIL
+  FAIL F2: entry 0 [0.567, 0.568]: (II') not proved
+CHECK F FAIL stage F2: F2: entry 0 [0.567, 0.568]: (II') not proved (297.2 s)
+exit code 1 (298 s); a mutation is rejected when the exit code is 1 and the last line is CHECK F FAIL
