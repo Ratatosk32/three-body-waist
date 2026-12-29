@@ -8,8 +8,9 @@ the latest version.
 
 Preprint: [arXiv:2612.42198](https://arxiv.org/abs/2612.42198) [math.DS].
 
-Version 1.1.1 stores seven certificate files (`band/B1.json` and the six family barriers) byte-exact, with the CRLF line
-endings their recorded sha256 values were computed on, so stages F and G pass their hash checks on every clone. No
+Since version 1.1.2 every file under `waist-cert/` is stored byte-exact (`.gitattributes`: `waist-cert/** -text`), with
+the bytes its recorded hashes were computed on, so the hashes in the paper, the READMEs, the headers and the logs
+match on every clone and platform (versions 1.1 and 1.1.1 had line-ending mismatches in some of them). No
 certificate, hash, checker or result changed since version 1.1.
 
 ## Results
