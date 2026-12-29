@@ -22,5 +22,13 @@
     "Arb"
   ],
   "license": "cc-by-4.0",
-  "language": "eng"
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2612.42198",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    }
+  ]
 }

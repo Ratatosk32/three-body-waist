@@ -6,6 +6,12 @@ The paper is in [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`). Co
 on Zenodo under the concept DOI [10.5281/zenodo.24115325](https://doi.org/10.5281/zenodo.24115325), which resolves to
 the latest version.
 
+Preprint: [arXiv:2612.42198](https://arxiv.org/abs/2612.42198) [math.DS].
+
+Version 1.1.1 stores seven certificate files (`band/B1.json` and the six family barriers) byte-exact, with the CRLF line
+endings their recorded sha256 values were computed on, so stages F and G pass their hash checks on every clone. No
+certificate, hash, checker or result changed since version 1.1.
+
 ## Results
 
 For the planar three-body problem with the strong-force potential U = sum m_i m_j / r_ij^2, the solutions with zero
